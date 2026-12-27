@@ -85,7 +85,11 @@ export function giftImage(canvas, surface, maxWidth = 1600, quality = 92) {
   return sheet.toBuffer("image/webp", quality);
 }
 
-export async function giftPage(front, back, sheen, glints, frame, relief, cuts=[], petals=null) {
+export async function giftPage(front, back, sheen, glints, frame, relief, cuts=[], petals=null,viewer="") {
+  // Only a known, encoded recipe may leave this offline page on an explicit click.
+  const href = typeof viewer==="string"&&viewer.length<=8192&&/^#gift\/(?:v1|z1)\/[A-Za-z0-9_-]+$/.test(viewer)
+    ? "https://wingletter-atelier.xuan770728.chatgpt.site/"+viewer : "";
+  const online = href ? '<a class="viewer" rel="noreferrer" href="'+href+'">进入蝶笺观赏台　·　编辑与送展 ↗</a>' : "";
   // Only these known geometry profiles are allowed into the HTML attribute.
   const profile = typeof frame === "string" && /^(?:minuit|noir|alba|salon[0-7])$/.test(frame) ? frame : "legacy";
   const optics = await readFile(new URL("turntable.css", assets), "utf8");
@@ -144,6 +148,7 @@ ${optics}
 #rainbow,#glints{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask-image:var(--mask);mask-image:var(--mask)}
 #rainbow{opacity:.05;--mask:linear-gradient(109deg,transparent calc(var(--spot) - 29%),#000 var(--spot),transparent calc(var(--spot) + 30%))}
 #glints{opacity:0;--mask:linear-gradient(107deg,transparent calc(var(--spark) - 8%),#000 var(--spark),transparent calc(var(--spark) + 8%))}
+.viewer{font-size:15px;letter-spacing:.06em;display:inline-flex;align-items:center;justify-content:center;min-height:42px;color:#f5e8cf;text-underline-offset:5px}
 footer{display:grid;gap:14px;justify-items:center;text-shadow:0 2px 8px #020203;line-height:1.6;color:#f3f2ee}
 #hint{font-size:14px;letter-spacing:.09em;text-indent:.09em;margin:0}
 .controls{display:flex;gap:12px;align-items:center}
@@ -186,7 +191,7 @@ main{grid-template-columns:1fr}
 </div>
 </div>
 <footer><div class="measure" aria-hidden="true"><span id="left" class="on">正面</span><span class="track"><i id="bead"></i></span><span id="right">背面</span></div>
-<div class="controls"><p id="hint">慢拖看角度 · 快滑翻面</p><button type="button" id="flip">翻面</button><button type="button" id="straighten">回正</button></div></footer>
+<div class="controls"><p id="hint">慢拖看角度 · 快滑翻面</p><button type="button" id="flip">翻面</button><button type="button" id="straighten">回正</button></div>${online}</footer>
 </main>
 <script>${script}</script>
 </body>

@@ -1,8 +1,8 @@
 import {loupe} from './loupe.mjs'
 import {photograph} from './photograph.mjs'
-import {night,nocturneHTML} from './nocturne.mjs'
+import {night,nocturneHTML} from './nocturne.mjs?v=86'
 import {specimen} from './specimen.mjs'
-import {exhibit,galleryHTML} from './exhibition.mjs'
+import {exhibit,galleryHTML} from './exhibition.mjs?v=86'
 import {captions} from './model.mjs'
 import {deskPreview} from './desk-preview.mjs'
 import {openBench} from './bench.mjs'
@@ -12,7 +12,8 @@ import {facetLamp} from './facets.mjs'
 import {releaseArtwork,trimSheets,prepareSpecimen,plantCount,wingKey,gemCount,facetField,iridescence,isReady,preparePiece,preload,render,thumbnail,tone} from './paint.mjs'
 import {studies,jewelStudy,prismStudy,examples} from './letters.mjs'
 import {freshPiece,savedDraft} from './starting.mjs'
-import {openGift,readDelivery} from './giving.mjs'
+import {openViewer,viewerHash,readDelivery} from './giving.mjs?v=86'
+import {readWorks,receiveGift,createWork,originOf,shelves,backupWorks,restoreWorks,combineWorks} from './my-works.mjs'
 const root=document.querySelector('#wing')
 const $=(sel,scope=document)=>scope.querySelector(sel)
 const $$=(sel,scope=document)=>[...scope.querySelectorAll(sel)]
@@ -46,7 +47,12 @@ const btn=(id,label,style='',ic='')=>'<button type="button" class="button '+styl
 const eyebrow=t=>'<span class="eyebrow">'+t+'</span>'
 const thumb=(what,key)=>'<canvas aria-hidden="true" width="144" height="144" data-thumb="'+what+':'+key+'"></canvas>'
 const line=s=>'<p class="hint">'+s+'</p>'
-const storage=()=>store('vault',[])
+// Access localStorage lazily so private browsing restrictions cannot stop the viewer.
+const local={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)}
+const storage=()=>readWorks(local)
+function setFragment(hash=''){
+ if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash)
+}
 let piece=null,view='home',section=0,selected=-1,flipped=false,current=null,hist=[],timer,activePiece=null,list=[],stopGallery=null
 let editId=null
 const draft=()=>savedDraft(store('draft',null))
@@ -79,7 +85,7 @@ function download(blob,name){
 let idle=0,turn=null,revision=0
 const mark='<svg viewBox="0 0 52 42" width="43" height="38" fill="none" stroke="currentColor" stroke-width="1.05"><defs><g id="lobe"><path d="M25.8 19C18 8 3 2 1.8 4.5S4 24 15.8 23C6 25 8 37 14 37s10-5 12-17ZM26 21Q15 17 1.8 4.5M26 21Q13 18 11 31M26 21Q18 24 14 37M26 21Q25 9 20 4M9 9Q8 17 17 18"/></g></defs><use href="#lobe"/><use href="#lobe" transform="translate(52 0) scale(-1 1)"/><path stroke-width="1.6" d="M26 15v15"/></svg>'
 function mount(){
- root.innerHTML='<header class="mast"><div class="bar"><button class="mark" data-action="home" aria-label="蝶笺制作台">'+mark+'<span>蝶笺</span><i>Wingletter</i></button><nav>'+btn('home','制作台')+btn('gallery','展厅')+btn('vault','私藏')+'</nav></div></header><div id="content"></div><footer><a href="/gift">邀请小机</a><button data-action="about">关于蝶笺</button>'+btn('file','导入作品','quiet','mail')+'<a href="/LICENSE.txt">开源许可</a></footer><dialog id="dialog" aria-label="蝶笺操作"></dialog><div id="toast" role="status"></div>'
+ root.innerHTML='<header class="mast"><div class="bar"><button class="mark" data-action="home" aria-label="蝶笺制作台">'+mark+'<span>蝶笺</span><i>Wingletter</i></button><nav>'+btn('home','制作台')+btn('gallery','展厅')+btn('vault','我的作品')+'</nav></div></header><div id="content"></div><footer><a href="/gift">邀请小机</a><button data-action="about">关于蝶笺</button>'+btn('file','导入作品','quiet','mail')+'<a href="/LICENSE.txt">开源许可</a></footer><dialog id="dialog" aria-label="蝶笺操作"></dialog><div id="toast" role="status"></div>'
  $('#dialog').onclick=e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)close()}}
 }
 function retire(area){
@@ -89,6 +95,7 @@ function retire(area){
  }
 }
 function navigate(name,content){
+ cardsObserver?.disconnect();cardsObserver=null
  $('.loupe[open]')?.close();stopGallery?.();stopGallery=null
  finishAdjustment(false);clearPreview()
  retire($('#content'))
@@ -132,7 +139,7 @@ async function begin(id,replace=false){
  if(!start)return
  const bench=start.dataset.bench==='true'
  if(id&&draft()&&!replace){
-  popup('上次的草稿还在',line('选用新蝶会替换这台设备上未封存的草稿。可以先继续草稿并封存它。')+
+  popup('上次的草稿还在',line('选用新蝶会替换这台设备上未完成的草稿。可以先继续草稿并保存作品。')+
     '<div class="pair">'+btn('resume','继续草稿','primary')+btn('begin:'+id,'用新蝶替换')+'</div>')
   return
  }
@@ -296,14 +303,40 @@ function bindPlate(){
  })
 }
 
-function receive(text){
- try{const p=readDelivery(text);show({piece:p,source:'letter'})}
+async function receive(text){
+ const rev=revision
+ try{
+  const p=await readDelivery(text,openViewer)
+  if(rev===revision){setFragment();show(receiveGift(local,p))}
+ }
  catch(e){if($('#invalid'))$('#invalid').textContent=e.message;else toast(e.message)}
 }
+async function importGiftFile(file){
+ const rev=revision
+ if(/\.zip$/i.test(file.name)){
+  const {readGiftArchive}=await import('./gift-archive.mjs')
+  const works=await readGiftArchive(file)
+  if(rev!==revision)return
+  if(works.length===1){setFragment();return show(receiveGift(local,works[0].piece))}
+  const group=combineWorks(storage(),works)
+  if(group.added&&!save('vault',group.rows))return
+  vault();toast('读到 '+works.length+' 件作品，新收入 '+group.added+' 件。')
+  return
+ }
+ if(file.size>131072)throw Error('配方不能超过 128 KB。')
+ const text=await file.text()
+ if(revision===rev)await receive(text)
+}
 function readFile(){
- const f=document.createElement('input');f.type='file';f.accept='.json,.txt,application/json,text/plain'
- f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>131072)return toast('文件不能超过 128 KB')
- try{receive(await file.text())}catch{toast('文件读取失败。')}}
+ const f=document.createElement('input');f.type='file';f.accept='.json,.txt,.zip,application/json,text/plain,application/zip'
+ f.onchange=async()=>{
+  const file=f.files[0];if(!file)return
+  try{await importGiftFile(file)}catch(e){
+   const err=$('#invalid')
+   if(err)err.textContent=e.message
+   else toast(e.message)
+  }
+ }
  f.click()
 }
 const tabs=['选蝶','补翅','拼贴','装裱','写信']
@@ -385,7 +418,7 @@ function silverTray(active){
 }
 function edit(p,id=null,idx=0){
  piece=normalize(clone(p));section=idx;hist=[];editId=id;reveal(piece.species)
- navigate('editor','<section class="editor"><div class="desk"><div class="scene">'+plate()+tools()+'</div><div class="deskmeta">'+btn('undo','撤销','quiet','undo')+btn('surprise','灵感一作','quiet','spark')+btn('export','留影','quiet','art')+btn('seal','封存','primary','save')+'</div></div><section class="panel"><div class="tabs">'+tabs.map((t,i)=>btn('tab:'+i,t)).join('')+'</div><div id="options"></div></section></section>')
+ navigate('editor','<section class="editor"><div class="desk"><div class="scene">'+plate()+tools()+'</div><div class="deskmeta">'+btn('undo','撤销','quiet','undo')+btn('surprise','灵感一作','quiet','spark')+btn('export','留影','quiet','art')+btn('seal','完成','primary','save')+'</div></div><section class="panel"><div class="tabs">'+tabs.map((t,i)=>btn('tab:'+i,t)).join('')+'</div><div id="options"></div></section></section>')
  bindPlate();draw();options()
 }
 
@@ -483,7 +516,7 @@ function options(){
  (piece.items.length?'<div class="layers">'+piece.items.map((e,i)=>'<button class="pick" aria-pressed="'+(i===selected)+'" data-action="layer:'+i+'">'+(i+1)+' '+stickers[e.kind]+'</button>').join('')+'</div>':'')+
  (a?'<div class="adjust"><div class="row">'+btn('under',a.under?'移到蝶上':'垫在蝶下','quiet')+btn('duplicate','复制','quiet','copy')+btn('remove','移除','quiet','trash')+'</div>'+slider('size','大小',a.size,.04,.72,.01)+slider('angle','转角',a.angle,-360,360,1)+slider('x','横向',a.x,0,1,.01)+slider('y','纵向',a.y,0,1,.01)+'</div>':'')+shelf('sticker')
  }else if(section===3){
- el.innerHTML='<h2>装裱与题名</h2><label>作品名'+input('title','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label><h3>正面题签</h3>'+choices('caption',captions)+'<h3>衬底</h3>'+choices('paper',piece.frame==='minuit'?{...paper,night:'夜蓝丝绒'}:paper,'paper')+'<h3>相框</h3>'+choices('frame',frames,'frame')+line(piece.frame==='minuit'?'选「夜蓝丝绒」可使用月影银框的绒面衬底。':piece.frame==='auto'?'按蝶色和修补材料选了「'+frames[selectFrame(piece)]+'」。':'封存时保留这只相框。')
+ el.innerHTML='<h2>装裱与题名</h2><label>作品名'+input('title','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label><h3>正面题签</h3>'+choices('caption',captions)+'<h3>衬底</h3>'+choices('paper',piece.frame==='minuit'?{...paper,night:'夜蓝丝绒'}:paper,'paper')+'<h3>相框</h3>'+choices('frame',frames,'frame')+line(piece.frame==='minuit'?'选「夜蓝丝绒」可使用月影银框的绒面衬底。':piece.frame==='auto'?'按蝶色和修补材料选了「'+frames[selectFrame(piece)]+'」。':'完成时保留这只相框。')
  }else{
  el.innerHTML='<h2>背面的信</h2>'+line('背面会随你落笔更新。点「翻回」看正面。')+'<label>想写的话'+area('note','留一句只有收信人懂的话…',120,piece.note)+'</label><label>落款'+input('signature','你的名字或小机的名字',18,piece.signature)+'</label>'+choices('ink',ink)+'<div class="row"><h3>亲笔签绘</h3>'+btn('erase','清空笔迹','quiet')+'</div><canvas id="pen" width="860" height="232" aria-label="在这里手写签名或画画"></canvas>'+line('在上方空白处手写或涂鸦，参展时背面默认私藏。')
  handwriting()
@@ -548,33 +581,62 @@ function addItem(kind,copyItem=false){
  selected=piece.items.length-1;changed();options();$('#options').scrollTop=0
 }
 function seal(){
- popup('封存这只蝶','<label>作品名'+input('finalTitle','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label>'+line('将用「'+frames[selectFrame(piece)]+'」装裱，保存在此浏览器的私藏中。送展需另行确认。')+'<div class="feedback"></div><div class="pair">'+btn('keep',editId?'更新私藏':'收入私藏','primary','save')+(editId?btn('keepcopy','另存新作'):'')+'</div>')
+ popup('完成作品','<label>作品名'+input('finalTitle','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label>'+line('将用「'+frames[selectFrame(piece)]+'」装裱，存到本浏览器的「我的作品」。送展需另行确认。')+'<div class="feedback"></div><div class="pair">'+btn('keep',editId?'更新并观赏':'保存并观赏','primary','save')+(editId?btn('keepcopy','另存新作'):'')+'</div>')
 }
 function keep(asCopy){
- const p=normalize({...piece,title:$('#finalTitle')?.value||(piece.title==='无题'?species[piece.species][0]:piece.title)})
- const id=(view==='editor'&&!asCopy&&editId)||(crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('')),rec={id,piece:p,source:'mine',createdAt:new Date().toISOString()}
- if(save('vault',[rec,...storage().filter(e=>e.id!==id)])){
-  if(view==='editor')save('draft',null)
-  show(rec);toast('已装裱，收入本机私藏。')
+ const editing=view==='editor'
+ const p=normalize({...piece,title:editing?($('#finalTitle')?.value||(piece.title==='无题'?species[piece.species][0]:piece.title)):piece.title})
+ const id=editing&&!asCopy&&editId?editId:undefined
+ const rec=createWork(p,editing||current?.source==='trial'?'made':current?.source==='letter'?'gift':'saved',id)
+ let old
+ try{old=storage()}catch{return feedback('暂时无法读取本机作品，请先导出配方。')}
+ if(save('vault',[rec,...old.filter(e=>e.id!==rec.id)])){
+  if(editing)save('draft',null)
+  show(rec);toast('已保存到「我的作品」。')
  }
+}
+async function shareWork(){
+ const target=piece,rev=revision
+ let hash
+ try{hash=await viewerHash(target)}
+ catch{
+  if(rev===revision)popup('这件作品的配方较大',line('请导出配方，私下发给收件人。对方在「我的作品」点「打开回信」即可导入。')+btn('json','导出含背面的配方','primary','download'))
+  return
+ }
+ if(rev!==revision||target!==piece)return
+ popup('分享作品链接',line('链接包含未加密的背面文字、落款和笔迹。拿到链接的人都能阅读，打开后会存入对方浏览器的「我的作品」。请只在私聊里发送。')+
+  '<textarea readonly rows="3" id="work-url" aria-label="作品网址">'+html(location.origin+'/'+hash)+'</textarea><div class="feedback" role="status"></div>'+btn('copywork','复制作品链接','primary','copy'))
+}
+function privateActions(entry){
+ const saved=entry.source==='mine'
+ const status=saved?'已存入本浏览器的「我的作品」':'浏览器未能保存，请先导出配方或保留原链接'
+ return '<p class="work-status" role="status">'+status+'</p>'+
+  '<div class="stack work-actions">'+btn('send','添加进展厅','primary','art')+
+  btn('edit','继续制作','','pen')+btn('worklink','分享作品','','share')+
+  btn('export','保存图片','','download')+btn('vault','我的作品','','book')+'</div>'+
+  '<div class="work-more">'+btn('json','导出配方','quiet')+
+  (saved?btn('delete','移除作品','quiet'):btn('keep','重新保存','quiet'))+'</div>'
 }
 function show(entry){
  current=entry;piece=normalize(entry.piece)
  const mine=entry.source==='mine',publicWork=entry.source==='gallery'
- if(publicWork&&!entry.showBack)piece.privateBack=true
- const from={trial:'手工试作 · 收入私藏后保留',mine:'我的私藏',gallery:'共享展厅',letter:'小机的回信',sample:'馆藏示例'}[entry.source]
+ const personal=mine||entry.source==='letter'
+ if(mine&&!(entry.received&&location.hash.startsWith('#gift/')))setFragment('#mine/'+encodeURIComponent(entry.id))
+ if(publicWork){setFragment('#exhibit/'+encodeURIComponent(entry.id));if(!entry.showBack)piece.privateBack=true}
+ const from=personal?'观赏台　·　'+(entry.received||entry.origin==='gift'?'小机的回信':originOf(entry)==='made'?'我的创作':'我的收藏'):
+   {trial:'手工试作 · 保存后保留',gallery:'共享展厅',sample:'馆藏示例'}[entry.source]
  const owner=publicWork&&store('keys',{})[entry.id]
  navigate('show','<section class="showcase"><div class="feature">'+plate()+tools()+'</div><div class="details">'+eyebrow(from)+'<h1>'+html(piece.title)+'</h1><p class="byline">'+(entry.author?'署名　'+html(entry.author)+'<br>':'')+species[piece.species][0]+'　·　'+frames[selectFrame(piece)]+'</p>'+
  (entry.source==='sample'&&['rose','ice','midnight','moon','herbarium'].some(k=>studies[k].species===piece.species&&studies[k].title===piece.title)?'<div class="sample-garden case-choices" aria-label="深框馆藏">'+['rose','ice','midnight','moon','herbarium'].map((k,i)=>'<a href="#'+k+'" aria-current="'+(studies[k].title===piece.title?'page':'false')+'">'+['蔷薇','雪落','夜航','月亮','春日'][i]+'</a>').join('')+'</div>':'')+
  (entry.source==='sample'&&editions.some(id=>studies[id].title===piece.title)?silverTray(piece.title):entry.source==='sample'&&[studies.atelier.title,studies.ember.title,prismStudy.title].includes(piece.title)?'<div class="sample-garden" aria-label="花房手作">'+[['atelier',studies.atelier],['ember',studies.ember],['prism',prismStudy]].map(([id,s])=>'<a href="#'+id+'" aria-current="'+(piece.title===s.title?'page':'false')+'">'+html(s.title)+'</a>').join('')+'</div>':entry.source==='sample'&&(piece.repair==='manual'||isBotanical(piece.repair))?'<div class="sample-garden" aria-label="花叶样本">'+Object.entries({...botanicals,frost:'手工'}).map(([k,name])=>'<a href="#'+k+'" aria-current="'+((piece.repair==='manual'?'frost':piece.repair)===k?'page':'false')+'">'+name+'</a>').join('')+'</div>':'')+
- (entry.source==='letter'?line('点「翻面」读信。链接包含背面全文，请只在私聊中传递。'):piece.repair==='manual'?line('手工补翅 · '+piece.patch.length+' 枚拼片'):'')+
- (piece.privateBack?line('上传者把背面的信留给了自己。'):'')+
- '<div class="stack">'+(['sample','trial','letter'].includes(entry.source)&&piece.damage!=='none'?btn('trial','逐枚调整','primary','pen'):'')+(publicWork?btn('permalink','复制展签链接','primary','share'):mine?btn('send','署名送展','primary','art'):btn('keep','收入私藏',piece.damage==='none'?'primary':'','save'))+
- (mine?btn('gallery','去看展厅','','art'):'')+
- (!publicWork?btn('edit',mine?'重新编辑':'前往制作台','','pen'):'')+
- btn('export','保存图片','','download')+
- (publicWork?(owner?btn('withdraw','撤下展品','quiet'):btn('report','举报作品','quiet')):btn('json','导出含背面的配方','quiet','copy'))+
- (mine?btn('delete','删除私藏','quiet'):'')+'</div>'+(entry.source==='letter'?'<a class="button quiet" href="/gift">邀请小机再送一只 ↗</a>':btn(publicWork?'gallery':mine?'vault':entry.source==='sample'?'samples':'vault','返回'+(publicWork?'展厅':mine?'私藏':entry.source==='sample'?'馆藏示例':'私藏'),'quiet'))+'</div></section>')
+ (personal?privateActions(entry):
+  (piece.repair==='manual'?line('手工补翅 · '+piece.patch.length+' 枚拼片'):'')+
+  (piece.privateBack?line('上传者把背面的信留给了自己。'):'')+
+  '<div class="stack">'+(!publicWork&&piece.damage!=='none'?btn('trial','逐枚调整','primary','pen'):'')+
+  (publicWork?btn('permalink','复制展签链接','primary','share'):btn('keep','存入我的作品',piece.damage==='none'?'primary':'','save'))+
+  (!publicWork?btn('edit','前往制作台','','pen'):'')+btn('export','保存图片','','download')+
+  (publicWork?(owner?btn('withdraw','撤下展品','quiet'):btn('report','举报作品','quiet')):btn('json','导出含背面的配方','quiet','copy'))+
+  '</div>'+btn(publicWork?'gallery':entry.source==='sample'?'samples':'vault','返回'+(publicWork?'展厅':entry.source==='sample'?'馆藏示例':'我的作品'),'quiet'))+'</div></section>')
  bindPlate();draw()
 }
 async function api(method='GET',path='',data){
@@ -585,7 +647,7 @@ async function api(method='GET',path='',data){
  return value
 }
 function send(){
- popup('署名送展','<p>《'+html(piece.title)+'》的正面、标题和署名将对所有展厅访客可见。</p><label>展厅署名'+input('author','写一个公开的名字',32,store('author',''))+'</label><label class="check"><input id="both" type="checkbox">同时公开背面的文字、落款和笔迹</label>'+line('默认只送正面。撤展密钥保存在本机，发布后可以备份。')+'<div class="feedback" role="alert"></div>'+btn('post','确认送展','primary','art'))
+ popup('添加进展厅','<p>《'+html(piece.title)+'》的正面、标题和署名将对所有展厅访客可见。</p><label>展厅署名'+input('author','写一个公开的名字',32,store('author',''))+'</label><label class="check"><input id="both" type="checkbox">同时公开背面的文字、落款和笔迹</label>'+line('默认只送正面。撤展密钥保存在本机，发布后可以备份。')+'<div class="feedback" role="alert"></div>'+btn('post','确认送展','primary','art'))
 }
 let receipt=null
 async function post(){
@@ -605,7 +667,7 @@ function share(){
  copy(location.origin+'/#exhibit/'+current.id,'已复制这件展品的链接。')
 }
 function confirmWithdraw(withKey){
- popup('撤下展品',(withKey?area('token','粘贴撤展凭证',280,'',3):line('确认从公共展厅移除《'+html(piece.title)+'》吗？私藏会保留。'))+'<div class="feedback"></div>'+btn('takeDown','确认撤展','primary'))
+ popup('撤下展品',(withKey?area('token','粘贴撤展凭证',280,'',3):line('确认从公共展厅移除《'+html(piece.title)+'》吗？「我的作品」里的原件会保留。'))+'<div class="feedback"></div>'+btn('takeDown','确认撤展','primary'))
 }
 async function takeDown(){
  let pair
@@ -616,28 +678,75 @@ async function takeDown(){
  const keys=store('keys',{});delete keys[pair.id];save('keys',keys)
  gallery();toast('已撤展。')
 }
-function itemGrid(records,kind,append=false){
+let shelfFilter='all',cardsObserver=null
+function itemGrid(records){
  const g=$('#grid')
- if(!append){g.innerHTML='';list=[]}
- records.forEach((entry)=>{
-  const id=list.length
-  list.push({...entry,source:kind})
-  const b=document.createElement('button');b.className='card';b.dataset.action='show:'+id
-  b.innerHTML='<canvas width="430" height="430" aria-hidden="true"></canvas><strong>'+html(entry.piece.title)+'</strong><small>'+html(entry.author||species[entry.piece.species]?.[0]||'')+(entry.author?' · '+(entry.showBack?'可翻阅':'仅正面'):'')+'</small>'
+ g.innerHTML='';list=records.map(e=>({...e,source:'mine'}))
+ const paint=async b=>{
+  const entry=records[+b.dataset.index]
+  try{
+   const p=normalize(entry.piece)
+   await preparePiece(p)
+   if(b.isConnected)render($('canvas',b),p)
+  }catch{if(b.isConnected)$('small',b).textContent='轻触作品重新查看'}
+ }
+ if(typeof IntersectionObserver!=='undefined'){
+  cardsObserver=new IntersectionObserver((changes,observer)=>{
+   for(const c of changes)if(c.isIntersecting&&c.target.isConnected){observer.unobserve(c.target);paint(c.target)}
+  },{rootMargin:'320px'})
+ }
+ records.forEach((entry,id)=>{
+  const b=document.createElement('button')
+  b.className='card';b.dataset.action='show:'+id;b.dataset.index=id
+  const label=shelves[originOf(entry)]
+  b.innerHTML='<canvas width="430" height="430" aria-hidden="true"></canvas><strong>'+html(entry.piece?.title)+'</strong><small>'+label+'　·　'+html(species[entry.piece?.species]?.[0]||'蝶笺')+'</small>'
   g.append(b)
-  const paint=async()=>{try{const p=normalize(entry.piece);await preparePiece(p);if(b.isConnected)render($('canvas',b),p)}catch{if(b.isConnected)$('small',b).textContent='轻触作品重新查看'}}
-  if(typeof IntersectionObserver!=='undefined'){
-   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();paint()}},{rootMargin:'320px'});io.observe(b)
-  }else paint()
+  if(cardsObserver)cardsObserver.observe(b);else paint(b)
  })
 }
-function catalog(name,kind){
- return '<section class="catalog"><div class="row"><div>'+eyebrow(kind==='mine'?'PRIVATE COLLECTION':'THE EXHIBITION')+'<h1>'+name+'</h1></div>'+btn('new','新作','primary','plus')+'</div>'
+function vault(filter='all'){
+ setFragment('#mine')
+ let rows
+ try{rows=storage()}catch{
+  navigate('vault','<div class="empty"><h2>暂时无法读取我的作品</h2>'+line('请允许浏览器使用本机储存，或重新打开收到的作品链接。')+btn('file','打开回信','','mail')+'</div>')
+  return
+ }
+ shelfFilter=Object.hasOwn(shelves,filter)?filter:'all'
+ const select=k=>k==='all'?rows:rows.filter(e=>originOf(e)===k)
+ const tabs=Object.entries(shelves).map(([k,label])=>{
+  const n=select(k).length
+  if(!n&&k==='saved'&&shelfFilter!==k)return ''
+  return '<button type="button" class="button quiet'+(k===shelfFilter?' active':'')+'" aria-pressed="'+(k===shelfFilter)+'" data-action="shelf:'+k+'">'+label+' <span>'+n+'</span></button>'
+ }).join('')
+ navigate('vault','<section class="catalog works"><div class="row"><div>'+eyebrow('WINGLETTER　/　COLLECTION')+'<h1>我的作品</h1></div>'+btn('new','新作','primary','plus')+'</div>'+
+  '<div class="work-tools">'+btn('file','打开回信','quiet','mail')+btn('move','备份与迁移','quiet','download')+
+  (draft()?btn('resume','继续草稿','quiet','pen'):'')+'</div>'+
+  '<p class="hint">作品保存在当前浏览器。换设备或清除数据前，请先备份。</p>'+
+  '<div class="subnav" role="group" aria-label="按来源筛选">'+tabs+'</div><div id="grid"></div></section>')
+ itemGrid(select(shelfFilter))
+ if(!list.length){
+  const label=shelfFilter==='gift'?'还没收到小机的蝶笺':shelfFilter==='made'?'来做第一只蝴蝶吧':'这里还没有作品'
+  $('#grid').innerHTML='<div class="empty"><h2>'+label+'</h2>'+line('在制作台完成作品，或点开小机送来的链接，蝴蝶就会留在这里。')+
+   '<div class="pair">'+btn('home','去制作台','','pen')+'<a class="button" href="/gift">邀请小机 ↗</a></div></div>'
+ }
 }
-function vault(){
- navigate('vault',catalog('我的私藏','mine')+'<div class="row wrap">'+line('仅保存在本浏览器，清除数据前记得导出。')+btn('file','导入配方','quiet','mail')+'</div>'+(draft()?btn('resume','继续上次的草稿','','pen'):'')+'<div id="grid"></div></section>')
- itemGrid(storage(),'mine')
- if(!list.length)$('#grid').innerHTML='<div class="empty"><h2>这里还没有标本</h2>'+line('在制作台封存一只蝴蝶，或者导入小机送来的作品。')+btn('home','去制作台','','pen')+'</div>'
+function transferWorks(){
+ popup('备份与迁移',line('导出本浏览器里的全部作品，包含背面信件，请私下保管。备份不包含草稿和撤展凭证。')+
+  line('换浏览器后，在「我的作品」选择导入备份。合并时会跳过相同作品，保留现有内容。')+
+  '<div class="feedback" role="status"></div><div class="pair">'+btn('save-works','导出备份','','download')+btn('load-works','导入备份','primary')+'</div>')
+}
+function loadBackup(){
+ const f=document.createElement('input');f.type='file';f.accept='.json,application/json'
+ f.onchange=async()=>{
+  const file=f.files[0]
+  if(!file)return
+  if(file.size>16*1024*1024)return feedback('请选择小于 16 MB 的作品备份。')
+  try{
+   const count=restoreWorks(local,await file.text())
+   vault();toast(count?'已合并 '+count+' 件作品。':'这些作品已在本浏览器中。')
+  }catch{feedback('无法合并，请检查备份文件或浏览器储存空间。现有作品已保留。')}
+ }
+ f.click()
 }
 function inspect(entry,rect,restoreFocus){
  current=entry;piece=normalize(entry.piece)
@@ -780,7 +889,7 @@ async function exportView(side=flipped,crop=null,impression=null){
 }
 function continuePiece(){
  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)
- edit(piece,current.source==='mine'?current.id:null,piece.damage!=='none'?1:0)
+ edit(piece,current.source==='mine'&&current.origin!=='gift'&&!current.received?current.id:null,piece.damage!=='none'?1:0)
 }
 async function handle(key){
  finishAdjustment()
@@ -793,8 +902,8 @@ async function handle(key){
  case 'flip':turn?.flip();break
  case 'straighten':turn?.straighten();break
  case 'close':close();break
- case 'file':popup('导入作品',area('reply','粘贴小机送你的链接、蝶笺码或作品配方…',131072,'',5)+'<div class="feedback" role="alert" id="invalid"></div><div class="pair">'+btn('read','打开作品','primary','mail')+btn('pickfile','选择文件')+'</div>'+line('仅在当前浏览器中打开，不会自动上传。'));break
- case 'read':receive($('#reply').value);break
+ case 'file':popup('导入作品',area('reply','粘贴作品链接、蝶笺码或 piece.json 的内容…',131072,'',5)+'<div class="feedback" role="alert" id="invalid"></div><div class="pair">'+btn('read','打开作品','primary','mail')+btn('pickfile','选 JSON 或 ZIP')+'</div>'+line('可直接选含配方的赠礼 ZIP，只读取其中的 JSON。打开后自动存入本浏览器的「我的作品」，不会上传。'));break
+ case 'read':await receive($('#reply').value);break
  case 'pickfile':readFile();break
  case 'test':show({piece:examples[1],source:'sample'});break
  case 'new':home();break
@@ -817,7 +926,7 @@ async function handle(key){
    if(view!=='show'||piece!==src)return
    if(src.frame==='auto'&&selectFrame(src)!==selectFrame(next))next.frame=selectFrame(src)
    show({piece:next,source:'trial'})
-   toast('已修改预览，点「收入私藏」保留这份新作。')
+   toast('已修改预览，点「存入我的作品」保留这份新作。')
   })
   break
  }
@@ -848,9 +957,19 @@ async function handle(key){
  case 'show':show(list[+k]);break
  case 'export':await exportView();break
  case 'json':download(new Blob([JSON.stringify(normalize(piece),null,0)],{type:'application/json'}),'Wingletter.json');break
- case 'delete':popup('删除私藏',line('仅删除此设备上的这件私藏。若已参展，展厅中的作品请另行撤展。')+btn('destroy','确认删除','primary'));break
+ case 'worklink':await shareWork();break
+ case 'copywork':await copy($('#work-url').value,'已复制，请在私聊中发送。');break
+ case 'delete':popup('移除作品',line('仅从这个浏览器移除《'+html(piece.title)+'》。已发布的展品需要另行撤展。')+btn('destroy','确认删除','primary'));break
  case 'destroy':if(save('vault',storage().filter(x=>x.id!==current.id)))vault();break
  case 'vault':vault();break
+ case 'shelf':vault(k);break
+ case 'move':transferWorks();break
+ case 'save-works':{
+  const rows=storage()
+  if(!rows.length)return feedback('还没有可备份的作品。')
+  download(new Blob([backupWorks(rows)],{type:'application/json'}),'Wingletter-works.json');break
+ }
+ case 'load-works':loadBackup();break
  case 'gallery':await gallery();break
  case 'wall':gallery(collectionMode,true);break
  case 'night':gallery(collectionMode);break
@@ -865,21 +984,31 @@ async function handle(key){
  case 'takeDown':await takeDown();break
  case 'report':popup('举报作品',line('确认将这件作品标记给展厅管理员审核？')+btn('flag','确认举报','primary'));break
  case 'flag':await api('POST','/report',{id:current.id});close();toast('已提交举报。');break
- case 'about':popup('关于蝶笺','<p>Wingletter 是一间开放源码的数字标本室。每件作品都可以完整、残缺，或者被另一种材料补好。</p>'+line('「微距」与艺术图样为 AI 创作，带学名的蝶种是独立绘制的物种插画，均不作物种鉴定。私藏和草稿保留在当前浏览器。展厅只接收你确认上传的作品。')+'<a class="button primary" href="/LICENSE.txt">查看开源许可 · MIT</a>');break
+ case 'about':popup('关于蝶笺','<p>Wingletter 是一间开放源码的数字标本室。每件作品都可以完整、残缺，或者被另一种材料补好。</p>'+line('「微距」与艺术图样为 AI 创作，带学名的蝶种是独立绘制的物种插画，均不作物种鉴定。我的作品和草稿保留在当前浏览器。展厅只接收你确认上传的作品。')+'<a class="button primary" href="/LICENSE.txt">查看开源许可 · MIT</a>');break
  }
 }
 async function route(){
  const sample=location.hash.slice(1)
+ if(sample==='mine')return vault()
+ if(sample.startsWith('mine/')){
+   let record
+   try{record=storage().find(e=>encodeURIComponent(e.id)===sample.slice(5))}catch{}
+   if(record)return show({...record,source:'mine'})
+   vault();toast('这件作品不在当前浏览器中，请打开原赠礼链接或导入配方。');return
+ }
  if(sample==='open'){
    history.replaceState(history.state,'',location.pathname+location.search)
    home()
    return handle('file')
  }
  if(sample==='gift'||sample.startsWith('gift/')){
+   const hash=location.hash,rev=revision
    try{
-     const gift=openGift(location.hash)
-     return show({piece:gift,source:'letter'})
+     const gift=await openViewer(hash)
+     if(rev!==revision||hash!==location.hash)return
+     return show(receiveGift(local,gift))
    }catch(err){
+     if(rev!==revision||hash!==location.hash)return
      navigate('loading','<div class="empty"><div><h2>还没能拆开这封蝶笺</h2><p>'+html(err.message)+'</p>'+btn('file','粘贴完整回信','primary','mail')+'<p><a href="/gift">重新邀请小机</a></p></div></div>')
      return
    }
@@ -916,6 +1045,9 @@ async function start(){
   handle(b.dataset.action).catch(err=>feedback(err.message||'操作未完成，请重试。'))
  })
  window.addEventListener('hashchange',route)
+ window.addEventListener('storage',e=>{
+  if(view==='vault'&&e.key==='wl.vault'&&!$('#dialog').open)vault(shelfFilter)
+ })
  await route()
  document.fonts?.addEventListener('loadingdone',()=>{fontVersion++;if(activePiece)flipped?drawBack():prewarm()})
 }

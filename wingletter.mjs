@@ -21,7 +21,8 @@ const help = `蝶笺 · Wingletter
   node wingletter.mjs render <配方.json|-> <新目录> [--size 2400] [--font 中文字体文件]
 
 list 的 --kind 也可用 paper、frames、captions、damage、materials、ink、paveSize、paveTone、paveStyle、botanySize、botanyPalette、botanyStyle。
-配方可通过标准输入 - 传入。render 写入离线翻转礼物 gift.html、front.png、back.png、piece.json。
+默认用 link 输出原站观赏台网址，直接作为可点击的 Markdown 链接私下送出。可通过标准输入 - 传入配方。
+render 可另写离线附件和配方。生成 work-link.txt 时，先把其中网址作为可点击链接发给用户。
 图像依赖仅在首次渲染前安装一次。具体操作见 AI.md。`;
 
 class FriendlyError extends Error {}
@@ -224,15 +225,24 @@ async function draw(piece, directory, options) {
   const plate = canvas.createCanvas(1440, 1440), relief = canvas.createCanvas(1440, 1440);
   const petals = painter.silverBase(piece) ? canvas.createCanvas(1440, 1440) : null;
   painter.render(plate, piece, false, -1, relief, petals);
-  const letter = await giftPage(giftImage(canvas, plate), embedded[1], sheen, null, selectFrame(piece), giftImage(canvas, relief), cuts, petals && giftImage(canvas, petals));
+  const {viewerHash,publicStudio}=await import(new URL("./public/giving.mjs",project));
+  let hash="";
+  try { hash=await viewerHash(piece); } catch { /* Keep large artworks available offline. */ }
+  const letter = await giftPage(giftImage(canvas, plate), embedded[1], sheen, null, selectFrame(piece), giftImage(canvas, relief), cuts, petals && giftImage(canvas, petals),hash);
   // Never overwrite a previous gift. The output folder is private on POSIX.
   await mkdir(directory, { mode: 0o700 });
   const files = ["front.png", "back.png", "piece.json", "gift.html"];
   const values = [...images, JSON.stringify(piece, null, piece.repair === "manual" ? 0 : 2) + "\n", letter];
+  if (hash) {
+    files.push("work-link.txt");
+    values.push(publicStudio+hash+"\n");
+  }
   for (let i = 0; i < files.length; i++) {
     await writeFile(resolve(directory, files[i]), values[i], { mode: 0o600, flag: "wx" });
   }
-  console.log(JSON.stringify({ files, size }));
+  console.log(JSON.stringify({ files,size,delivery: hash?
+    "默认交付 work-link.txt 中的完整网址。把网址作为可点击的 Markdown 链接私下发给收件人，每件作品一个链接。仅按需附离线文件。":
+    "配方较大。请附 piece.json 并给出 https://wingletter-atelier.xuan770728.chatgpt.site/#open 供收件人导入。"}));
 }
 
 async function main() {
@@ -261,10 +271,10 @@ async function main() {
   if (command === "link") {
     if(args.length!==1)fail("请提供一个配方文件或标准输入。");
     const piece=await readPiece(args[0],model);
-    const {packGift}=await import(new URL("./public/giving.mjs",project));
+    const {viewerHash,publicStudio}=await import(new URL("./public/giving.mjs",project));
     let hash;
-    try { hash=packGift(piece); } catch { fail("配方超出链接长度限制，请用 render 交付附件。"); }
-    console.log("https://wingletter-atelier.xuan770728.chatgpt.site/"+hash);
+    try { hash=await viewerHash(piece); } catch { fail("配方超出链接长度限制。请附配方 JSON 与 "+publicStudio+"#open 供收件人导入。"); }
+    console.log(publicStudio+hash);
     return;
   }
   if (command !== "check" && command !== "render") fail("请使用 inspire、list、check、link、render 或 --help。");

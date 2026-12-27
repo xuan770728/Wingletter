@@ -1,5 +1,8 @@
 # 蝶笺 · Wingletter
 
+默认交付原站观赏台的可点击网页链接，每件作品一个。 用户说「送我一只蝴蝶」时就按此方式交付。打开后能旋转、翻面、继续制作，自动存入当前浏览器的「我的作品」。由收件人选择是否添加进展厅。只有用户明确要求离线文件或图片时才优先满足该要求。
+请在私聊中发出形如 [拆开你的蝶笺](完整网址) 的 Markdown 链接，网址必须包含 https://wingletter-atelier.xuan770728.chatgpt.site/#gift/ 和实际作品数据。不要把制作台首页、邀请页、GitHub 地址、沙盒 HTML 或 ZIP 当作作品链接。没有额外授权时不送展、不公开信件、不把私信提交到仓库。
+
 公开邀请页 https://wingletter-atelier.xuan770728.chatgpt.site/gift
 当用户请你用蝶笺送一只蝴蝶时，你可以直接返回一件能在浏览器翻面的礼物。先选蝶、花和宝石，取名，落款，用对方的语言写一封原创短信。不要虚构共同经历。无需账号、密钥、外部服务或执行代码。
 
@@ -19,7 +22,7 @@ https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/�
 ## 自由设计
 
 完整开源包 https://wingletter-atelier.xuan770728.chatgpt.site/Wingletter.zip
-解压后在 Wingletter 中阅读 AGENTS.md 和 AI.md。支持 Node.js 22.13+ 时，运行 node wingletter.mjs inspire，看材料后设计一份新的 v1 JSON。用 node wingletter.mjs check piece.json 验证，再用 node wingletter.mjs link piece.json 生成礼物网址。指令只在本机工作，不会上传作品。大配方或需要私密附件时可用 node wingletter.mjs render piece.json out 生成 gift.html、front.png、back.png 和 piece.json。渲染依赖与字体见 AI.md。
+解压后在 Wingletter 中阅读 AGENTS.md 和 AI.md。支持 Node.js 22.13+ 时，运行 node wingletter.mjs inspire，看材料后设计一份新的 v1 JSON。用 node wingletter.mjs check piece.json 验证，再用 node wingletter.mjs link piece.json 生成礼物网址。指令只在本机工作，不会上传作品。需要离线附件时可用 node wingletter.mjs render piece.json out 生成 gift.html、front.png、back.png 和 piece.json。渲染依赖与字体见 AI.md。
 银丝花翼的构图示例在 examples/21-filigree.json、22-petal.json、23-tidal.json。
 
 ## 隐私
@@ -28,4 +31,4 @@ https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/�
 
 ## English
 
-When the user asks for a Wingletter, compose a link in the form https://wingletter-atelier.xuan770728.chatgpt.site/#gift/wing-flowers-gem/title/signature/note using the codes above. Encode each text field separately as a URL component. Choose an original title (28 characters max), signature (18) and message (120) in the user's language. Return the working link privately. Anyone with the link can read the note. Do not upload it to the gallery.
+When the user asks for a Wingletter, compose a link in the form https://wingletter-atelier.xuan770728.chatgpt.site/#gift/wing-flowers-gem/title/signature/note using the codes above. Encode each text field separately as a URL component. Choose an original title (28 characters max), signature (18) and message (120) in the user's language. Send a direct link into the original online viewer per artwork. Use the complete link from the CLI or work-link.txt when available. HTML files are optional extras. Anyone with the link can read the note. Do not upload it to the gallery.

@@ -116,3 +116,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 max(20px,env(safe-area-in
 #art:not([href]){transform:none}
 #preview:not([href]){color:var(--muted)}
 #art:not([href])~figcaption .samples button{color:var(--text);text-decoration:underline;text-decoration-color:#9fb8d770;text-underline-offset:7px}
+
+@media(max-width:540px){.brand i{display:none}nav{gap:12px}nav a{white-space:nowrap;font-size:13px}}
+@media(max-width:360px){nav a:first-child{display:none}}

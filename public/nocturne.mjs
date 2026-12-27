@@ -16,7 +16,7 @@ export function nocturneHTML(mode){
  '<div class="moon-nav"><button data-moon="menu" aria-controls="moon-menu" aria-expanded="false">'+filters[mode]+glyph('M5 9l7 7 7-7',14)+'</button>'+
  '<button data-action="wall" aria-label="切换到展墙总览">'+glyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',17)+'展墙</button></div></header>'+
  '<div id="moon-menu" hidden>'+Object.entries(filters).map(([k,v])=>'<button data-action="'+(k==='all'?'gallery':k)+'" aria-pressed="'+(mode===k)+'">'+v+'</button>').join('')+
- '<button data-action="vault">从私藏送展 ↗</button>'+(mode==='own'?'<button data-action="restore">凭证撤展</button>':'')+'</div>'+
+ '<button data-action="vault">从我的作品送展 ↗</button>'+(mode==='own'?'<button data-action="restore">凭证撤展</button>':'')+'</div>'+
  '<div class="moon-status" role="status">正在布展…</div>'+
  '<div class="night-label" hidden><div class="moon-step">'+command('prev','上一件',direction)+'<button data-moon="closer" class="titleplate"><span class="moon-no"></span><b></b><small></small></button>'+command('next','下一件',direction)+'</div>'+
  '<div class="moon-tips">滑动换展品　·　点蝶走近</div><div class="moon-zoom" hidden>'+command('out','退回全景','‹　全景')+command('take','取下观赏','取下观赏　↗')+'</div></div></section>'
@@ -304,7 +304,7 @@ export function night(el,{mode,samples,getPage,paint,inspect}){
    }
    cursor=after;offline=false
    status.hidden=!!works.length
-   if(!works.length)status.innerHTML='还没有送展的作品。<button data-action="vault">去私藏挑一只 ↗</button>'
+   if(!works.length)status.innerHTML='还没有送展的作品。<button data-action="vault">去我的作品挑一只 ↗</button>'
   }catch{
    if(!alive)return
    offline=true

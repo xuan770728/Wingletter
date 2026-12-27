@@ -103,7 +103,7 @@ export function exhibit(el,{mode,samples,getPage,paint,inspect}){
   if(offline){
    notice.innerHTML=(items.length?'暂时离线，正在展出馆藏。':'展厅暂时未连接。')+control('retry','重新连接')
   }else if(!items.length){
-   notice.innerHTML='这台设备还没有在展的作品。<button data-action="vault">去私藏选一只</button>'
+   notice.innerHTML='这台设备还没有在展的作品。<button data-action="vault">去我的作品选一只</button>'
   }
   const borrowed=items.filter(e=>e.source==='sample').length
   const collection=borrowed===items.length?'馆藏示例':borrowed?'访客作品 '+(items.length-borrowed)+' · 馆藏 '+borrowed:'访客作品'

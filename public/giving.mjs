@@ -60,18 +60,18 @@ export function openGift(hash){
  if(parts.length!==4)fail()
  return composeGift(...parts.map(field))
 }
-export function readDelivery(input){
+export function readDelivery(input,open=openGift){
  const raw=String(input).trim()
  if(raw.length>131072)fail()
  // Some chat clients copy Markdown rather than just the destination.
  const markdown=raw.match(/^\[[^\]\n]*\]\((https?:\/\/[^\s]+)\)$/i)
  const text=markdown?markdown[1]:raw
- if(text.startsWith('蝶笺/'))return openGift('#gift/'+text.slice(3))
- if(text.startsWith('#gift/'))return openGift(text)
+ if(text.startsWith('蝶笺/'))return open('#gift/'+text.slice(3))
+ if(text.startsWith('#gift/'))return open(text)
  if(/^https?:\/\//i.test(text)){
   const at=text.indexOf('#gift/')
   if(at<0)fail()
-  return openGift(text.slice(at))
+  return open(text.slice(at))
  }
  return decode(text)
 }
@@ -82,4 +82,43 @@ export function packGift(raw){
  const hash='#gift/v1/'+token
  if(hash.length>limit)throw Error('配方太长，请改用附件。')
  return hash
+}
+
+// Long handmade recipes can exceed the link lengths handled by chat clients.
+// Modern browsers and Node share the same native gzip streams. Old short
+// designs and uncompressed v1 links remain readable with no network request.
+export const publicStudio='https://wingletter-atelier.xuan770728.chatgpt.site/'
+export async function viewerHash(raw){
+ const p=normalize(raw)
+ const bytes=new TextEncoder().encode(JSON.stringify(p))
+ if(bytes.length>131072)fail()
+ if(bytes.length>1000&&typeof CompressionStream!=='undefined'){
+  const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))
+  const zipped=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(zipped.length<bytes.length&&zipped.length<=6137){
+   const token=btoa(String.fromCharCode(...zipped)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+   return '#gift/z1/'+token
+  }
+ }
+ return packGift(p)
+}
+
+export async function openViewer(hash){
+ if(!hash.startsWith('#gift/z1/'))return openGift(hash)
+ const token=hash.slice(9)
+ if(hash.length>limit||!/^[\w-]+$/.test(token))fail()
+ if(typeof DecompressionStream==='undefined')throw Error('请用新版 Safari 或 Chrome 拆开这封蝶笺。')
+ try{
+  const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),s=>s.charCodeAt(0))
+  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+  const result=new Uint8Array(131072)
+  let size=0
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   if(size+value.length>result.length){await reader.cancel();fail()}
+   result.set(value,size);size+=value.length
+  }
+  return normalize(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(result.subarray(0,size))))
+ }catch{fail()}
 }

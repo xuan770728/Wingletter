@@ -21,6 +21,9 @@ Thumbs.db
 /gifts/
 gift.html
 !public/gift.html
+work-link.txt
+Wingletter-works*.json
+Wingletter.json
 front.png
 back.png
 piece.json
