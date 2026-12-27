@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "title": "掬一捧碎光",
+  "species": "m_6_2",
+  "frame": "noir",
+  "paper": "night",
+  "damage": "right",
+  "repair": "crystal",
+  "paveSize": "medium",
+  "paveTone": "ice",
+  "paveStyle": "full",
+  "paveSeed": 0,
+  "ink": "coffee",
+  "note": "把它向窗边转一点点。\n看见了吗，刚才亮的是另一颗。",
+  "signature": "拾光人",
+  "scale": 0.78,
+  "items": [
+    {
+      "kind": "diamond",
+      "x": 0.219,
+      "y": 0.68,
+      "size": 0.083,
+      "angle": -13,
+      "under": false
+    },
+    {
+      "kind": "diamond",
+      "x": 0.18,
+      "y": 0.749,
+      "size": 0.043,
+      "angle": 31,
+      "under": false
+    }
+  ],
+  "strokes": []
+}

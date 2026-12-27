@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "title": "月亮的另一面",
+  "species": "lilac",
+  "frame": "silver",
+  "paper": "mist",
+  "damage": "right",
+  "repair": "sky",
+  "ink": "coffee",
+  "note": "今晚抬头看。缺的那半边月亮，被我借来给你补翅膀了。",
+  "signature": "守夜人",
+  "scale": 0.82,
+  "items": [
+    {
+      "kind": "moon",
+      "x": 0.22,
+      "y": 0.71,
+      "size": 0.16,
+      "angle": 28,
+      "under": false
+    },
+    {
+      "kind": "spray",
+      "x": 0.74,
+      "y": 0.65,
+      "size": 0.39,
+      "angle": 58,
+      "under": true
+    }
+  ],
+  "strokes": []
+}

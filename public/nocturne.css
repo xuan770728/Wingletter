@@ -1,0 +1,77 @@
+#wing[data-view=night]{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#0a1118}
+#wing[data-view=night] :is(.mast,footer),#wing[data-view=night]:after{display:none}
+#wing[data-view=night] #content{width:100%;max-width:none;position:relative;display:block;margin:0;min-height:0;overflow:hidden}
+.nocturne{color:#f4eee3;position:absolute;inset:0;isolation:isolate;font-family:var(--song);letter-spacing:.08em}
+.sky-court,.orangery,.moonbeam,.lagoon,.airdust,.orrery,.sky-court:after{position:absolute;inset:0;pointer-events:none}
+.sky-court{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;overflow:hidden}
+.sky-court:active{cursor:grabbing}
+.orangery{background:#142532 url('/art/palais.webp') 50% 54% / max(100%,105dvh) 100% no-repeat;will-change:transform}
+.moonbeam{background:linear-gradient(121deg,transparent 45%,#d7ecff05 51%,#deedff0b 55%,transparent 56% 58%,#e8f4ff08 59%,transparent 64%),radial-gradient(ellipse at 52% 44%,#9fc7db22,transparent 45%)}
+.lagoon{top:82.4%;width:100%;height:17.6%}
+.moon-plate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky-court::after{content:'';background:linear-gradient(#02071091,transparent 18% 65%,#0007126b 87%,#050b11aa),radial-gradient(ellipse 91% 76% at 50% 46%,transparent 43%,#04080c70 92%);z-index:1}
+.airdust{overflow:hidden}
+.airdust i{position:absolute;width:1.5px;height:1.5px;border-radius:50%;background:#fff4cf;box-shadow:8vw 23vh 1px #ffd6a1,14vw 27vh 5px 1px #ffeba9,20vw 57vh 0 #f5cd97,40vw 24vh 2px #fff,57vw 62vh 3px 1px #f9c791,73vw 19vh 2px #fedba8,82vw 71vh 1px #f6cd8b,90vw 46vh 3px 1px #e5faff;opacity:.55}
+.airdust i:nth-child(2){left:-14%;top:10%;opacity:.28}
+.airdust i:nth-child(3){left:6%;top:-7%;opacity:.33}
+.orrery{isolation:isolate;contain:layout paint}
+.nocturne .locket{position:absolute;border-radius:50%;color:inherit;cursor:zoom-in;touch-action:none;pointer-events:auto;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.locket:focus-visible{outline:1px solid #f4dead;outline-offset:6px}
+.locket.miss:after{content:'取下查看';font-size:12px;color:white}
+.locket>*{pointer-events:none;display:none}
+.flat .locket{background:#294052;border:2px solid #b28d59}
+.flat .locket>*{display:block;width:76%;height:76%;margin:auto}
+.moon-top{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(17px,env(safe-area-inset-top)) 4.2vw 0;pointer-events:none;text-shadow:0 1px 7px #02060e}
+.moon-top button,.moon-step button,#moon-menu button,.moon-zoom button,.moon-status button{color:inherit;min-height:44px;letter-spacing:.08em;font:inherit;text-shadow:0 1px 7px #03090f;pointer-events:auto}
+.moon-top button,.moon-nav,.moon-zoom{display:flex;align-items:center;gap:7px}
+.moon-nav{gap:clamp(18px,2.7vw,41px)}
+.moon-brand{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;letter-spacing:.29em;text-indent:.29em;text-align:center}
+.moon-brand i{display:block;color:#e7d7bc;letter-spacing:.065em;font:italic 16px var(--serif);margin:2px 0 0}
+#moon-menu{position:absolute;right:4.2vw;top:calc(max(17px,env(safe-area-inset-top)) + 53px);padding:10px 16px;background:#0d1721f2;border:1px solid #dfd0b73d;border-radius:10px;box-shadow:0 10px 46px #04090f55;z-index:3}
+#moon-menu button{display:block;width:100%;font-size:15px;padding-inline:12px}
+#moon-menu [aria-pressed=true]{color:#f3d096}
+#moon-menu button[data-action="vault"]{border-top:1px solid #c8b3815c}
+.moon-status{position:absolute;top:70%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-shadow:0 1px 6px #02060f;text-align:center}
+.moon-status button{padding-inline:12px;color:#f2d3a0}
+.night-label{position:absolute;inset:auto 0 max(2.4dvh,env(safe-area-inset-bottom));text-align:center;pointer-events:none;text-shadow:0 1px 12px #040a13}
+.moon-step{width:min(490px,94vw);display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;margin:auto}
+.moon-step [data-moon=next] svg{transform:scaleX(-1)}
+.moon-step button:not(.titleplate){color:#eadbc3;min-height:62px;display:grid;place-items:center}
+.moon-step button:not(.titleplate):disabled{visibility:hidden}
+.moon-step .titleplate{min-width:0;width:100%;font-weight:400;cursor:zoom-in}
+.titleplate>*{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.titleplate .moon-no{color:#eedab7;font:14px var(--serif);letter-spacing:.17em;display:flex;align-items:center;justify-content:center;gap:11px}
+.moon-no:after,.moon-no:before{content:'';width:46px;height:1px;background:linear-gradient(90deg,transparent,#dcc8a8a8)}
+.moon-no:after{transform:scaleX(-1)}
+.titleplate b{margin:6px auto 4px;font:400 clamp(21px,3.4dvh,37px)/1.35 var(--song);letter-spacing:.14em;text-indent:.14em}
+.titleplate small{font:14px var(--song);color:#eae3d7;letter-spacing:.16em}
+.moon-tips,.moon-zoom{min-height:46px;display:flex;align-items:center;justify-content:center;margin-top:6px;font-size:13px;color:#dddde0;letter-spacing:.15em}
+.moon-zoom{gap:9vw;font-size:16px;color:#f6e3c3}
+@media(max-width:690px){
+ .moon-top{font-size:14px;letter-spacing:.03em;padding-top:max(9px,env(safe-area-inset-top))}
+ .moon-brand{position:static;transform:none;text-indent:0;letter-spacing:.17em;font-size:17px;margin-right:auto}
+ .moon-brand i{font-size:14px;text-align:left}
+ .moon-top>button:first-child{font-size:0;width:27px}
+ .moon-top>button:first-child svg{width:21px}
+ .moon-nav{gap:4.5vw}.moon-top button{gap:4px}
+ .night-label{bottom:max(2.8dvh,env(safe-area-inset-bottom))}
+ .moon-step{grid-template-columns:53px minmax(0,1fr) 53px}
+ .moon-tips,.moon-zoom{margin-top:1dvh}
+ .sky-court::after{background:linear-gradient(#05101cc4,transparent 15% 68%,#0409127a 88%,#02070ec9)}
+}
+@media(max-height:700px){
+ .titleplate b{font-size:21px;margin:3px auto}
+ .titleplate small,.moon-tips{font-size:12px}
+ .night-label{bottom:max(1dvh,env(safe-area-inset-bottom))}
+ .moon-tips,.moon-zoom{margin:0;min-height:35px}
+ .moon-top{padding-top:max(6px,env(safe-area-inset-top))}
+}
+@media(max-height:520px){
+ .titleplate b{font-size:17px;max-width:44vw}
+ .titleplate small,.titleplate .moon-no,.moon-brand i{display:none}
+ .moon-step button:not(.titleplate){min-height:38px}
+ .moon-step{width:52vw}
+ .moon-tips,.moon-zoom{min-height:24px;margin:0}
+ .moon-zoom button{min-height:30px}
+ .moon-top{font-size:13px}
+}

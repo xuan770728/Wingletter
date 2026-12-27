@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "title": "林间手札",
+  "species": "m_1_0",
+  "frame": "auto",
+  "paper": "chalk",
+  "damage": "left",
+  "repair": "leaves",
+  "botanyStyle": "full",
+  "botanySize": "medium",
+  "botanyPalette": "spring",
+  "botanySeed": 16,
+  "botanyFlowers": [],
+  "botanyLeaves": [],
+  "ink": "coffee",
+  "note": "我路过一片树林，风正好从你那边吹过来。\n你看，每一片小叶子都记着它的方向。",
+  "signature": "林间来信",
+  "scale": 0.95,
+  "items": [],
+  "strokes": []
+}

@@ -1,0 +1,147 @@
+/* Side-lit glass cases on a warm plaster wall. */
+#wing[data-view=gallery]{
+ --porcelain:#f9f9f6;--rail:#292b27;--metal:#735a3c;
+ background:var(--porcelain);color:var(--rail);
+ min-height:0;height:100vh;height:100dvh;overflow:hidden
+}
+#wing[data-view=gallery] :is(footer,.plate-caption),#wing[data-view=gallery]:after{display:none}
+#wing[data-view=gallery] .mast{background:var(--porcelain);border-bottom:1px solid #30281f19}
+#wing[data-view=gallery] .bar{height:clamp(54px,8dvh,74px)}
+#wing[data-view=gallery] .mark,#wing[data-view=gallery] .mast .button[aria-pressed=true]{color:var(--rail)}
+#wing[data-view=gallery] .mark :is(svg,i){color:#786448}
+#wing[data-view=gallery] .mast nav .button{color:#5a5854}
+#wing[data-view=gallery] .mast nav .button[aria-pressed=true]:after{background:#796246}
+#wing[data-view=gallery] #content{width:100%;max-width:none;display:block;position:relative;min-height:0;flex:1;margin:0;padding:0}
+#wing .museum{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;isolation:isolate}
+.museum-filter,.museum-filter>div,.walkway>div{display:flex;align-items:center;justify-content:space-between}
+.museum-filter{padding:0 clamp(18px,4.3vw,84px);background:var(--porcelain);z-index:1}
+.museum-filter>div{gap:clamp(15px,3.2vw,46px)}
+.museum-filter button{font-size:14px;color:#68675f;letter-spacing:.075em;min-height:48px}
+.museum-filter button[aria-pressed=true]{color:#21211e;font-weight:550}
+.museum-filter>button{color:#725d3d}
+/* One perspective root. Never put an opacity, filter or clipping group
+   between this camera and the acrylic panes: those flatten the scene. */
+.room-window{position:relative;overflow:hidden;isolation:isolate;background:#47372b;touch-action:none;cursor:grab;perspective-origin:50% 50%;-webkit-user-select:none;user-select:none}
+.room-window:active{cursor:grabbing}
+.room-info{position:absolute;left:0;right:0;bottom:16%;pointer-events:none}
+.room-info button{pointer-events:auto}
+.room-window::after{position:absolute;inset:-1px;content:"";pointer-events:none;background:linear-gradient(#190d091f,transparent 10% 90%,#20140c26),radial-gradient(ellipse at 50% 49%,transparent 46%,#180b031a 92%)}
+.room-set,.rig,.salon{position:absolute;inset:0;transform-style:preserve-3d}
+.room-set{transform-origin:50% 50%;transition:transform .83s cubic-bezier(.22,.74,.15,1)}
+.room-set.panning{transition:none}
+.room-set,.salon,.rig,.room-light,.floor{pointer-events:none}
+.salon>button.wall-piece,.wall-piece :is(.lucite,.edge-w,.edge-e,.edge-s,.edge-n,.panel-back){pointer-events:auto}
+.room-light{position:absolute;inset:-28% -24%;transform:translateZ(calc(var(--side)*-1.008));
+ background:radial-gradient(ellipse 14% 36% at 30% 41%,#ffdaa350,transparent),radial-gradient(ellipse 18% 39% at 67% 63%,#ffe8be44,transparent),linear-gradient(#30190882,#eadbc411 48%,#24100775),url('/art/ginkgo.webp') center / cover;
+ filter:saturate(.59) brightness(.87)}
+.floor{position:absolute;top:96%;left:-95%;width:290%;height:140%;transform-origin:50% 0;transform:translateZ(calc(var(--side)*-1.002)) rotateX(90deg);
+ background:linear-gradient(180deg,#231910 0,#5d4a3b 2%,#594c40 6%,#948377 36%,#41362e),
+ url('/art/nave.webp') center bottom/100% 600%;background-blend-mode:multiply;box-shadow:inset 0 2px 5px #d7b58170}
+.rod{position:absolute;top:0;width:0;height:0;transform-style:preserve-3d}
+.rod i,.wall-piece .socket{
+ position:absolute;width:calc(var(--side)*.064);margin-left:calc(var(--side)*-.032);display:block;
+ background:linear-gradient(90deg,#17110e 0%,#34251b 9%,#584233 22%,#836750 34%,#543d2d 40%,#35251c 65%,#231814 90%,#392c20);
+ box-shadow:inset 0 3px 5px #1209039c,inset 0 -3px 4px #2b140875}
+.rod-shade{position:absolute;top:-52%;height:220%;width:calc(var(--side)*.064);
+ transform:translateZ(calc(var(--side)*-1));background:#1b0f045c;filter:blur(calc(var(--side)*.042))}
+.cube-shade{position:absolute;top:0;width:var(--side);height:var(--side);
+ background:linear-gradient(110deg,#271c1059,#170d06a6);filter:blur(calc(var(--side)*.048));
+ box-shadow:calc(var(--side)*.06) calc(var(--side)*.12) calc(var(--side)*.17) #26130847}
+.wall-piece{
+ --edge:calc(var(--side)*.5);--depth:calc(var(--side)*.348);--width:max(.8px,calc(var(--side)*.008));
+ display:block;appearance:none;position:absolute;width:var(--side);height:var(--side);
+ overflow:visible;transform-style:preserve-3d;cursor:zoom-in;touch-action:none;
+ background:transparent;border-radius:0;outline-offset:3px;-webkit-touch-callout:none}
+.wall-piece>*{position:absolute;inset:0;display:block;pointer-events:none;user-select:none}
+.wall-piece .panel-back{transform:translateZ(calc(var(--depth)*-1));
+ background:radial-gradient(ellipse at 54% 79%,#fffefb,#f7f4eb 46%,#e9e4db 76%,#b4a799 106%);
+ border:var(--width) solid #fffdf3b3;
+ box-shadow:inset 0 calc(var(--side)*.09) calc(var(--side)*.135) #3c27133d,inset 1px -1px 3px #eeeae4,1px 2px 2px #36200d66}
+.wall-piece .peg{inset:49% auto auto 49%;width:2%;height:2%;border-radius:50%;background:#625849;transform:translateZ(calc(var(--side)*-.07))}
+.wall-piece .socket{left:50%;right:auto;width:14%;height:6%;margin-left:-7%;border-radius:23% 23% 30% 30%;border-block:1px solid #2114099e;
+ box-shadow:inset 0 1px 1px #d2b58898,0 1px 1px #301c0c6b;transform:translateZ(.1px)}
+.wall-piece .high{top:-6%;bottom:auto}
+.wall-piece .low{top:auto;bottom:-6%}
+.wall-piece .socket:before{content:"";position:absolute;width:131%;left:-15.5%;height:53%;top:0;background:inherit;border-radius:32%;box-shadow:0 1px 1px #150a0373,inset 0 .6px #fae8ca70}
+.wall-piece .high:before{top:auto;bottom:0}
+.wall-piece :is(.edge-n,.edge-s,.edge-e,.edge-w){
+ border:var(--width) solid #fffef6b8;
+ box-shadow:inset 0 0 calc(var(--side)*.045) #fffefd9c,0 0 .9px #301d1040;
+ background:linear-gradient(110deg,#fffcef61,#fffdf43f 47%,#ede3d447)}
+.wall-piece :is(.edge-n,.edge-s){height:69.6%;top:15.2%;bottom:auto}
+.wall-piece :is(.edge-e,.edge-w){width:69.6%;left:15.2%;right:auto}
+.wall-piece .edge-n{transform:rotateX(90deg) translateZ(var(--edge));
+ background:linear-gradient(0deg,#81736591,#e6e0d78f 78%,#fffffaf0)}
+.wall-piece .edge-s{transform:rotateX(-90deg) translateZ(var(--edge));
+ background:linear-gradient(180deg,#fffefced,#fffef9bd 73%,#dfdaceab)}
+.wall-piece .edge-e{transform:rotateY(90deg) translateZ(var(--edge));background:linear-gradient(90deg,#fffefa87,#f9efe539 24%,#b3a69973 99%)}
+.wall-piece .edge-w{transform:rotateY(-90deg) translateZ(var(--edge));background:linear-gradient(90deg,#e3dbcc94,#f5f1e82e 66%,#fffcf871)}
+.wall-piece .lucite{transform:translateZ(var(--depth));
+ border:var(--width) solid #fffff9cd;
+ background:linear-gradient(var(--gleam),#fffdfa40,#fffefa11 23%,#fffefa04 24% 69%,#fffdfa12 70%,#fffdf621);
+ box-shadow:inset 0 0 0 .65px #fffcfdb8,inset 0 0 calc(var(--side)*.03) #ffdca62b,0 0 .7px .6px #2c201521}
+.wall-piece .lucite:before{position:absolute;content:"";left:1.1%;top:.3%;right:1%;height:2%;background:linear-gradient(90deg,transparent,#fffefaaa 20% 54%,transparent)}
+.wall-piece canvas{opacity:0;transition:opacity .35s;max-width:none}
+.wall-piece.hung canvas{opacity:1}
+.wall-piece :is(.spec-l,.spec-r){top:10%;width:40%;height:80%;bottom:auto;right:auto}
+.wall-piece .spec-l{left:calc(10% + .5px);transform-origin:100% 50%;transform:translateZ(calc(var(--side)*-.099)) rotateY(10deg)}
+.wall-piece .spec-r{left:calc(50% - .5px);transform-origin:0 50%;transform:translateZ(calc(var(--side)*-.099)) rotateY(-13deg)}
+/* Keep the selected butterfly at close-up raster density on composited
+   mobile layers. The hinge is at the centre of the box at both scales. */
+.wall-piece[aria-pressed=true] :is(.spec-l,.spec-r){width:160%;height:320%;top:-110%}
+.wall-piece[aria-pressed=true] .spec-l{left:calc(-110% + .5px);transform:translateZ(calc(var(--side)*-.099)) rotateY(10deg) scale(.25)}
+.wall-piece[aria-pressed=true] .spec-r{transform:translateZ(calc(var(--side)*-.099)) rotateY(-13deg) scale(.25)}
+.wall-piece .pin-shadow{top:20%;left:13%;bottom:auto;right:auto;width:77%;height:78%;filter:blur(calc(var(--side)*.014));transform:translateZ(calc(var(--side)*-.342)) skew(-4deg)}
+.wall-piece.hung .pin-shadow{opacity:.38}
+.wall-piece.lost .lucite::after{content:'近看';position:absolute;inset:38% 0 auto;font:13px var(--song);color:#34291e}
+.wall-piece:focus-visible{outline:2px solid #fff7cb}
+@media(hover:hover){.wall-piece:hover .lucite{border-color:white;box-shadow:inset 0 0 calc(var(--side)*.085) #fffdf7bf,0 0 1px 1px #fff7e6b8}}
+.walkway{text-align:center;background:var(--porcelain);padding:0 3vw env(safe-area-inset-bottom);z-index:1}
+.walkway>div{margin:auto;max-width:620px;min-height:clamp(70px,10.4dvh,105px);gap:10px}
+.walkway button{flex:none;min-width:48px;min-height:46px;display:grid;place-items:center;font:16px var(--song);letter-spacing:.06em}
+.wall-count,.wall-focus b{font:500 17px var(--serif);letter-spacing:.11em}
+.wall-hint,.wall-focus small{display:block;font-size:13px;letter-spacing:.12em;color:#66635e;margin-top:5px}
+.wall-focus>div{min-width:0}
+.wall-focus :is(b,small){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wall-notice{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);white-space:nowrap;background:#fffef9ed;color:#4d4941;padding:4px 12px;font-size:14px;line-height:2.3;box-shadow:0 4px 16px #44352a0c}
+.wall-notice button{margin-left:.8em;text-decoration:underline;text-underline-offset:3px}
+#wing .inspection{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;background:transparent;
+ color:#fff9ed;border-radius:0;overflow:hidden;box-shadow:none;overscroll-behavior:contain}
+#wing .inspection::backdrop{background:#141310}
+#wing #content:has(.inspection[open]) :is(.nocturne,.museum){visibility:hidden}
+.take-frame{height:100%;display:grid;grid-template-rows:auto 1fr auto;text-align:center;align-items:center;
+ padding:env(safe-area-inset-top) clamp(15px,5vw,80px) env(safe-area-inset-bottom)}
+.take-nav{display:flex;align-items:center;justify-content:space-between;min-height:clamp(52px,9dvh,94px)}
+.take-nav button{min-height:46px;font-size:15px;letter-spacing:.08em}
+.take-frame .in-hand{margin:auto;width:min(88vw,65dvh,890px)}
+#wing .inspection .mount{width:100%;margin:0;filter:none}
+#wing .inspection .view-tools{margin:22px auto 0;display:flex;justify-content:center;align-items:center}
+.take-name{padding-bottom:clamp(17px,4.6dvh,50px)}
+.take-name h2{font:400 clamp(22px,3.1dvh,37px) var(--song);letter-spacing:.15em;line-height:1.4}
+.take-name div{font:14px var(--song);color:#e5d9c7;margin-top:7px;letter-spacing:.09em}
+.take-name>*{max-width:85vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:auto}
+#wing .case-choices{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#wing .case-choices a{padding-inline:0;font-size:14px}
+@media(max-width:620px){
+ .museum-filter{padding:0 4.4vw}
+ .museum-filter>div{gap:4vw}
+ .museum-filter button{font-size:clamp(11px,3.34vw,14px);min-height:44px;letter-spacing:.015em}
+ .walkway button{font-size:14px}
+ .wall-hint,.wall-focus small{font-size:12px;letter-spacing:.06em}
+ .wall-count,.wall-focus b{font-size:16px}
+ .wall-notice{font-size:12px}
+}
+@media(max-height:560px){
+ #wing[data-view=gallery] .bar{height:44px}
+ .museum-filter button{min-height:34px;font-size:13px}
+ .walkway>div{min-height:54px}
+ .wall-count,.wall-focus b{font-size:15px}
+ .wall-hint,.wall-focus small{font-size:11px;margin-top:2px}
+ .take-frame .in-hand{width:min(70vw,69dvh)}
+ .take-name{padding-bottom:9px}
+ .take-name h2{font-size:17px}
+ .take-name div{margin-top:1px;font-size:11px}
+ #wing .inspection .view-tools{position:absolute;bottom:12%;right:1%;display:flex;flex-direction:column;gap:0;height:auto}
+ #wing .inspection .inscribe{display:none}
+}
+@media(prefers-reduced-motion:reduce){.room-set,.wall-piece,.wall-piece canvas{transition:none}}

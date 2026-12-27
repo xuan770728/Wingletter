@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "title": "在五月发芽",
+  "species": "emerald",
+  "frame": "auto",
+  "paper": "ivory",
+  "damage": "left",
+  "repair": "wood",
+  "ink": "coffee",
+  "note": "等你路过的那天，恰好开花。",
+  "signature": "南风",
+  "scale": 0.95,
+  "items": [
+    {
+      "kind": "lavender",
+      "x": 0.8,
+      "y": 0.67,
+      "size": 0.36,
+      "angle": 0,
+      "under": true
+    }
+  ],
+  "strokes": []
+}

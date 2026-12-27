@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "title": "借一扇窗",
+  "species": "raven",
+  "frame": "auto",
+  "paper": "ivory",
+  "damage": "rb",
+  "repair": "rose",
+  "ink": "coffee",
+  "note": "把窗子安在翅膀上。这样，不管飞到哪里，你都能在地上找到一小块彩色的光。",
+  "signature": "造窗人",
+  "scale": 0.95,
+  "items": [],
+  "strokes": []
+}

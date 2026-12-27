@@ -1,0 +1,111 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+import {handle} from '../server/node.mjs'
+import {normalize} from '../core/model.mjs'
+import {studies} from '../public/letters.mjs'
+import {composeGift,openGift,readDelivery,packGift} from '../public/giving.mjs'
+import {invitation,bindCopy} from '../public/invitation.mjs'
+
+const origin='https://wingletter-atelier.xuan770728.chatgpt.site'
+const base=new URL('../',import.meta.url)
+const kit=existsSync(new URL('wingletter.mjs',base))?base:new URL('opensource/',base)
+const cli=fileURLToPath(new URL('wingletter.mjs',kit))
+const example={title:'海上来信',signature:'小舟',note:'今晚的海面上，有一小片月光在等你。'}
+const path='sea-snow-opal/'+Object.values(example).join('/')
+
+test('all 48 short designs make complete deterministic v1 recipes and never mutate the collection',()=>{
+ const before=JSON.stringify(studies),results=new Set()
+ for(const wing of ['ice','rose','sea'])for(const flowers of ['mist','pink','iris','snow'])for(const stone of ['blue','ruby','jade','opal']){
+  const id=wing+'-'+flowers+'-'+stone
+  const p=composeGift(id,...Object.values(example))
+  const link=new URL(origin+'/#gift/'+id+'/'+Object.values(example).join('/'))
+  assert.deepEqual(openGift(link.hash),p)
+  assert.deepEqual(normalize(p),p)
+  assert.equal(p.note,example.note)
+  assert.equal(p.signature,example.signature)
+  assert.equal(p.title,example.title)
+  assert.ok(p.patch.some(([k])=>k==='wire_fore'))
+  assert.ok(p.patch.some(([k])=>k===({blue:'o_sapphire',jade:'o_emerald',opal:'o_opal',ruby:'o_ruby'})[stone]))
+  results.add(JSON.stringify(p))
+ }
+ assert.equal(results.size,48)
+ assert.equal(JSON.stringify(studies),before)
+})
+test('raw Chinese, encoded reserved characters and the plain code survive delivery',()=>{
+ const expected=composeGift('sea-snow-opal',...Object.values(example))
+ assert.deepEqual(readDelivery('蝶笺/'+path),expected)
+ assert.deepEqual(readDelivery('[拆开你的蝶笺]('+origin+'/#gift/'+path+')'),expected)
+ assert.deepEqual(readDelivery(origin+'/#gift/'+path),expected)
+ assert.deepEqual(readDelivery(JSON.stringify(expected)),expected)
+ const fields=['冰 / 海 🦋','A+B',"70% #1 / (test)\n给你。"]
+ const p=openGift('#gift/ice/'+fields.map(encodeURIComponent).join('/'))
+ assert.deepEqual([p.title,p.signature,p.note],fields)
+ assert.equal(p.species,'m_frost')
+ assert.deepEqual(openGift(packGift(p)),p)
+})
+test('broken links do not silently load a collection study or retain private metadata',()=>{
+ for(const input of ['#gift/ice','#gift/ice/a/b/','#gift/v1/xxxx','#gift/sea-rose/hi/me/you','#gift/__proto__/A/B/C',
+  '#gift/ice-snow-toString/a/b/c','#gift/ice/a/b/%xx','#gift/ice/a/b/'+('好'.repeat(121)),
+  '#gift/ice/abc/def/x/extra','#gift/v1/'+('A'.repeat(8192))])assert.throws(()=>openGift(input))
+ const raw={...studies.filigree,deleteToken:'private',author:'someone',privateBack:true}
+ const restored=openGift(packGift(raw))
+ assert.deepEqual(restored,studies.filigree)
+ assert.throws(()=>packGift({...raw,patch:Array.from({length:800},()=>['@ice',40,40,4,12])}))
+})
+test('the no-dependency CLI only returns a local fragment and validates pasted recipes',()=>{
+ const p={...studies.filigree,...example}
+ const send=input=>spawnSync(process.execPath,[cli,'link','-'],{input:JSON.stringify(input),encoding:'utf8'})
+ const sent=send(p)
+ assert.equal(sent.status,0,sent.stderr)
+ const link=new URL(sent.stdout.trim())
+ assert.equal(link.origin,origin)
+ assert.equal(link.pathname,'/')
+ assert.equal(link.search,'')
+ assert.deepEqual(openGift(link.hash),p)
+ const bad=send({...p,species:'not-a-wing'})
+ assert.notEqual(bad.status,0)
+ assert.equal(bad.stdout,'')
+ assert.ok(!bad.stderr.includes(p.note))
+})
+test('the single public invitation is readable without JavaScript or a database',async()=>{
+ const get=async path=>handle(new Request(origin+path),null)
+ const page=await get('/gift')
+ assert.equal(page.status,200)
+ assert.match(page.headers.get('content-type'),/^text\/html/)
+ const text=await page.text()
+ assert.match(text,/summary_large_image/)
+ assert.ok(text.includes(origin+'/#gift/蝶形-花色-主石/作品名/落款/背面的信'))
+ assert.ok(!text.includes(example.note))
+ assert.match(text,/href="\/#open"/)
+ assert.ok(invitation(origin).includes(origin+'/gift'))
+ assert.ok(invitation(origin).includes(origin+'/#gift/'))
+ for(const path of ['/llms.txt','/gift.css','/invitation.mjs','/giving.mjs','/art/cover.jpg','/art/hang/26.webp','/art/frames/minuit.webp']){
+  const r=await get(path)
+  assert.equal(r.status,200,path)
+  await r.arrayBuffer()
+ }
+ const studio=readFileSync(new URL('public/studio.mjs',base),'utf8')
+ assert.match(studio,/case 'read':receive/)
+ assert.match(studio,/openGift\(location.hash\)/)
+})
+
+test('the invitation carries offline instructions and stays selectable if clipboard writing is restricted',async()=>{
+ const text=invitation(origin),label={},status={}
+ const copy={querySelector:()=>label}
+ const manual={focus(){},select(){},setSelectionRange(a,b){this.range=[a,b]}}
+ let sent
+ bindCopy({copy,status,manual},text,()=>{throw Error('no clipboard')})
+ await copy.onclick()
+ assert.equal(manual.hidden,false)
+ assert.equal(manual.value,text)
+ assert.deepEqual(manual.range,[0,text.length])
+ bindCopy({copy,status,manual},text,s=>{sent=s})
+ await copy.onclick()
+ assert.ok(sent.includes(origin+'/#gift/'))
+ assert.ok(sent.includes('sea-snow-opal'))
+ assert.equal(manual.hidden,true)
+ assert.match(label.textContent,/已复制/)
+})

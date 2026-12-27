@@ -1,0 +1,115 @@
+/* A second, brighter light for the specimen desk. No cropped print,
+   letterbox or fixed-ratio canvas around the room itself. */
+html:has(#wing) body #wing{min-height:100dvh}
+#wing[data-view=editor] .desk,#wing[data-view=show] .showcase .feature,
+#wing .inspection .take-frame,#wing dialog.loupe{
+ background:#c4b39f url('/art/silk.webp') center / cover no-repeat;
+ color:#2b2019
+}
+#wing[data-view] .desk .mount,#wing[data-view] .showcase .mount,#wing .inspection .in-hand .mount{
+ filter:drop-shadow(2px 4px 2px #29160369) drop-shadow(6px 12px 11px #321e1073)
+}
+#wing[data-view] .view-tools{color:#231d18;gap:12px;margin-top:14px;height:38px}
+#wing[data-view] .view-tools .inscribe,#wing[data-view] .view-tools .square-up{
+ color:inherit;text-shadow:0 0 4px #fff3e5;letter-spacing:.055em
+}
+#wing .view-tools .inscribe:after{background:#38251970}
+#wing[data-view] .view-tools .macro{
+ display:inline-flex;align-items:center;gap:5px;min-height:40px;pointer-events:auto;letter-spacing:.06em;font:15px var(--song);
+ color:inherit;text-shadow:0 0 4px #fff4e6
+}
+#wing[data-view=editor] .deskmeta{background:#251f1a22;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#15130f;border-top:1px solid #fff2d84a}
+#wing[data-view=editor] .deskmeta .button.quiet{color:#211b15;text-shadow:0 1px 5px #fff7ed;gap:6px}
+#wing[data-view=editor] .deskmeta .button.primary{color:#f9f4ee;background:#201f1df2;box-shadow:0 2px 3px #150f0a30}
+#wing[data-view=editor] .deskmeta .button[disabled]{opacity:.46}
+/* The silk is opaque. A second blur of the entire gallery behind it
+   and per-side drop-shadow filters would hold extra surfaces on a flip. */
+#wing .inspection .face :is(.obverse,.reverse){filter:none}
+#wing .inspection .take-frame{padding-inline:3vw;text-shadow:0 1px 7px #fff4e0}
+#wing .inspection .take-nav button{color:#1f1a16}
+#wing .inspection .take-name div{color:#392b20}
+#wing .inspection .in-hand{width:min(94vw,calc(100dvh - 225px),1060px)}
+#wing .inspection .in-hand .view-tools{margin-top:18px}
+#wing[data-view=night] .moon-top,#wing[data-view=night] .night-label{color:#fff7ee;z-index:3}
+#wing[data-view=night] .moon-status{z-index:4}
+#wing dialog.loupe{
+ position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;padding:0;
+ border:0;border-radius:0;margin:0;overflow:hidden;overscroll-behavior:contain;isolation:isolate
+}
+.loupe-field{position:absolute;inset:0;touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.loupe-field:active{cursor:grabbing}
+#wing .loupe-field canvas{display:block;width:min(96vw,82dvh);max-width:none;aspect-ratio:1;pointer-events:none;will-change:transform;box-shadow:5px 11px 18px #2b1c1280}
+#wing .optics-foot,#wing .optics-head{position:absolute;left:0;right:0;pointer-events:none;color:#fff8ed;text-shadow:0 1px 5px #190f05}
+#wing .optics-head{top:0;padding:max(12px,env(safe-area-inset-top)) 4vw 5vh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;letter-spacing:.12em;background:linear-gradient(#201609aa,transparent)}
+#wing .optics-head button:first-child{justify-self:start}
+#wing .optics-head button:last-child{justify-self:end}
+#wing .optics-foot{bottom:0;background:linear-gradient(transparent,#201609ae);padding:5vh 0 max(12px,env(safe-area-inset-bottom));text-align:center}
+#wing .optics-foot span{font:14px var(--song);letter-spacing:.08em}
+#wing .optics-foot div{display:flex;align-items:center;justify-content:center;gap:8px}
+#wing .loupe button{min-width:42px;min-height:46px;color:inherit;text-shadow:inherit;pointer-events:auto;font:16px var(--song)}
+#wing .optics-foot button{font:20px var(--serif)}
+#wing .optics-foot input{width:min(49vw,320px);pointer-events:auto}
+#wing #dialog:has(.prints){width:min(540px,96vw);max-height:94dvh;padding:12px 16px 16px;border-radius:12px}
+#wing #dialog:has(.prints) header{margin-bottom:5px}
+#wing .prints .drying{display:grid;min-height:140px;place-items:center;color:#524636}
+#wing .drying>*{grid-area:1/1}
+#wing .drying .exported{display:block;max-height:calc(91dvh - 218px);width:100%;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
+#wing .prints [hidden]{display:none!important}
+#wing .prints .print-info{font:14px/1.5 var(--song);letter-spacing:.02em;text-align:center;margin:10px 0;color:#514032}
+#wing .print-type{display:flex;gap:18px;justify-content:center;padding-bottom:10px}
+#wing .print-type button{min-height:38px;color:#65564c;font-size:15px}
+#wing .print-type button[aria-pressed=true]{color:#18120d;box-shadow:0 1px 0 #725329}
+@media(min-width:761px){
+ #wing[data-view=editor] .desk .scene{width:min(86%,calc(100dvh - 252px),900px);padding:0 0 49px;min-width:0}
+ #wing[data-view=editor] .deskmeta{padding-inline:5%;gap:clamp(13px,2vw,27px)}
+ #wing[data-view=show] .showcase{max-width:1460px;grid-template-columns:minmax(0,1.65fr) minmax(315px,1fr);gap:5%;padding-block:24px}
+ #wing[data-view=show] .showcase .feature{padding:6% 5% 3%;display:grid;justify-items:center}
+ #wing[data-view=show] .showcase .mount{width:min(100%,calc(100dvh - 250px))}
+}
+@media (max-width:760px){
+ #wing[data-view=editor] .editor{--plate:min(92vw,49dvh,548px)}
+ #wing[data-view=editor] .desk{background-size:100% 100%}
+ #wing[data-view=editor] .desk .scene{width:var(--plate);padding-top:18px}
+ #wing[data-view=editor] .desk .view-tools{height:42px;margin:4px auto}
+ #wing[data-view=editor] .deskmeta{padding:4px 5%;gap:clamp(10px,5vw,28px);height:52px}
+ #wing[data-view=editor] .deskmeta .button{font-size:14px;min-height:40px;letter-spacing:0}
+ #wing[data-view=editor] .deskmeta .button.primary{min-width:75px;padding-inline:10px}
+ #wing[data-view=editor] .panel .tabs{top:calc(var(--plate) + 120px)}
+ #wing[data-view=show] .showcase .feature{padding:22px 0 8px;background-size:100% 100%}
+ #wing[data-view=show] .showcase .mount{width:min(93vw,61dvh)}
+ #wing[data-view] .view-tools{margin-top:7px;gap:10px}
+ #wing[data-view] .view-tools .inscribe{font-size:13px}
+ #wing .inspection .take-frame,#wing dialog.loupe{background-size:100% 100%}
+}
+@media(max-width:370px),(min-width:761px) and (max-width:840px){
+ #wing[data-view=editor] .deskmeta{gap:10px}
+ #wing[data-view=editor] .deskmeta .quiet svg{display:none}
+ #wing[data-view] .view-tools{gap:6px}
+}
+@media(max-width:760px) and (max-height:659px){
+ #wing[data-view=editor] .desk{position:relative;top:0}
+ #wing[data-view=editor] .editor{--plate:min(90vw,64dvh)}
+ #wing[data-view=editor] .panel .tabs{top:0}
+}
+@media(max-height:560px){
+ #wing .inspection .in-hand{width:min(79vw,63dvh)}
+ #wing .inspection .in-hand .view-tools{height:auto;margin:0;gap:6px}
+ #wing .optics-foot span{display:none}
+ #wing .drying .exported{max-height:64dvh}
+}
+#wing[data-view=editor] .study{margin:5px 0 9px;border-block:1px solid var(--line)}
+#wing[data-view=editor] .study .button{color:var(--metal);font-size:15px}
+#wing[data-view=editor] .study .button:last-child{color:var(--soft)}
+#wing .moon-status:not([hidden]){top:auto;bottom:calc(max(3dvh,env(safe-area-inset-bottom)) + 168px);font:14px var(--song);letter-spacing:.04em}
+@media(max-height:710px){#wing .moon-status:not([hidden]){bottom:auto;top:11dvh}}
+@media(max-height:525px){#wing .moon-status:not([hidden]){top:18dvh;font-size:12px}}
+#wing .loupe .reticle{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:1;
+ pointer-events:none;box-shadow:0 0 0 100vmax #1309002b;
+ --bracket:linear-gradient(#fff8e8,#fff8e8);
+ background:var(--bracket) top left,var(--bracket) bottom left,var(--bracket) top right,var(--bracket) bottom right,
+            var(--bracket) top left,var(--bracket) bottom left,var(--bracket) top right,var(--bracket) bottom right;
+ background-repeat:no-repeat;
+ background-size:1.5px 17px,1.5px 17px,1.5px 17px,1.5px 17px,17px 1.5px,17px 1.5px,17px 1.5px,17px 1.5px
+}
+#wing .loupe .optics-head,#wing .loupe .optics-foot{z-index:1}

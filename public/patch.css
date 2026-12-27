@@ -1,0 +1,277 @@
+/* The specimen, tool rail and tray are separate surfaces. */
+body:has(.repair-room[open]) {overflow:hidden;overscroll-behavior:none}
+dialog.repair-room {
+  --edge:rgb(190 210 237 / 17%);
+  --face:#eef4fa;
+  --soft:#b5b8bc;
+  --metal:#c8def7;
+  --pad:clamp(14px,4vw,28px);
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  position:fixed;inset:0;border:none;margin:0;padding:0;
+  max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;
+  border-radius:0;overflow:hidden;overscroll-behavior:none;
+  color-scheme:dark;background:#10161e;color:var(--face);box-shadow:none;
+  font:400 15px/1.35 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;
+}
+dialog.repair-room::backdrop {background:#080f16;backdrop-filter:none}
+dialog.repair-room[open] {
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"head" "stage" "tools" "tray";
+}
+.repair-room [hidden]{display:none!important}
+.repair-room button {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 6px;border:0;gap:7px;min-width:44px;min-height:44px;
+  background:none;white-space:nowrap;flex:none;font:inherit;
+  color:var(--soft);letter-spacing:.02em;border-radius:0;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;
+  transition:color .16s,background-color .16s,opacity .18s,transform .18s;
+}
+.repair-room button svg {flex:none}
+.repair-room button:disabled {opacity:.29}
+.repair-room button:active:not(:disabled) {color:white;transform:scale(.94)}
+.repair-room :is(input,button,.rr-viewport):focus-visible {outline:1px solid var(--metal);outline-offset:-2px}
+.repair-room .rr-header{
+  grid-area:head;position:relative;display:flex;align-items:center;margin:0;gap:3px;
+  min-height:calc(58px + var(--top));
+  padding:calc(4px + var(--top)) max(var(--pad),env(safe-area-inset-right)) 4px max(3px,env(safe-area-inset-left));
+  border-bottom:1px solid var(--edge);background:#0e151d;
+}
+.repair-room .rr-header h2{
+  display:flex;align-items:baseline;gap:10px;
+  font:500 clamp(17px,4.6vw,22px) var(--song);letter-spacing:.08em;
+}
+.repair-room .rr-header h2:focus{outline:0}
+.repair-room .rr-header small{font:14px var(--serif);letter-spacing:.03em;color:var(--metal);margin:0}
+.repair-room .rr-header i{display:none}
+.repair-room [data-op=undo]{margin-left:auto}
+.repair-room .rr-done{
+  color:#201c19;background:linear-gradient(117deg,#f3e9d6,#d6bd98);padding:0 20px;border-radius:24px;
+  min-height:40px;font:600 15px var(--song);letter-spacing:.12em;margin-left:7px;
+  box-shadow:inset 0 1px #fff6,0 2px 7px #02091240;
+}
+/* Do not put filters or large translucent overlays on the moving plane. */
+.rr-stage{
+  grid-area:stage;min-width:0;min-height:0;position:relative;overflow:hidden;
+  isolation:isolate;background:#202c37 url('/art/velvet.webp') center/100% 100% no-repeat;
+}
+.rr-stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 96% at 9% 12%,#f5d2a82d,#d6b7920f 49%,transparent 79%),
+    linear-gradient(112deg,transparent 22%,#f7e3bc08 36%,transparent 53%,#050b1628 96%),
+    radial-gradient(ellipse at 53% 53%,#8899a325,transparent 68%),
+    linear-gradient(#060c1542,transparent 22% 80%,#060c1661);
+}
+.rr-viewport {
+  position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:crosshair;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.rr-world,.rr-world canvas,.rr-ring {position:absolute;inset:0 auto auto 0;pointer-events:none}
+.rr-world {
+  width:960px;height:960px;transform-origin:0 0;will-change:transform;overflow:hidden;
+}
+.rr-world canvas{max-width:none;max-height:none;display:block}
+.rr-world :is(.rr-active,.rr-detail){transform-origin:0 0;will-change:transform}
+.rr-natural {filter:drop-shadow(5px 16px 9px #0009) drop-shadow(1px 1px 2px #0008)}
+.rr-ghost {opacity:.23}
+.rr-bar,.rr-controls{position:relative}
+.rr-bar{z-index:1}
+.rr-ring {
+  box-sizing:border-box;border:1px solid #fff4cc;border-radius:50%;
+  box-shadow:0 0 0 1px #0007,inset 0 0 1px #0005;will-change:transform;
+}
+.rr-grip {
+  position:absolute;width:8px;height:8px;left:50%;top:0;
+  background:#f4d89d;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 3px #0009;
+}
+.rr-ring.moving .rr-grip{
+  width:15px;height:15px;border:2px solid #403326;
+  box-shadow:0 0 0 1px #f3dea9,0 2px 6px #0007;
+}
+.repair-room .rr-corner,.repair-room .rr-zoom{
+  position:absolute;top:12px;display:flex;align-items:center;isolation:isolate;
+  color:var(--face);padding:0 2px;border-radius:30px;
+  background:#0a111bd9;box-shadow:inset 0 0 0 1px #ffeaca25,0 3px 14px #04070a1a;
+}
+.repair-room .rr-corner{left:max(env(safe-area-inset-left),var(--pad))}
+.repair-room .rr-zoom{right:max(env(safe-area-inset-right),var(--pad))}
+.repair-room .rr-corner button,.repair-room .rr-zoom button{
+  font-size:14px;gap:5px;color:#f7f0e6;padding:0 10px;font-weight:400;
+}
+.repair-room .rr-corner svg{width:17px;height:17px}
+.rr-corner button+button::before,.rr-zoom button+button::before{
+  content:"";height:14px;width:1px;position:absolute;left:0;top:15px;background:var(--edge)
+}
+.repair-room :is(.rr-zoom,.rr-corner) button{position:relative}
+.repair-room .rr-corner [aria-pressed=false]{color:#9fa4ad}
+.repair-room .rr-corner [aria-pressed=true]{color:var(--metal)}
+.repair-room .rr-zoom button{font-size:20px;padding:0}
+.repair-room .rr-zoom [data-op=fit]{font:15px var(--serif);min-width:53px;color:var(--metal)}
+.rr-tip{
+  position:absolute;inset:auto auto 14px 50%;transform:translateX(-50%);
+  pointer-events:none;width:max-content;max-width:93%;padding:2px 8px;
+  font:14px/1.55 var(--song);text-align:center;letter-spacing:.07em;
+  color:#fff3dd;text-shadow:0 1px 5px #000,0 0 9px #000;
+}
+.rr-bar {
+  grid-area:tools;background:linear-gradient(180deg,#1a232e,#151e29);
+  border-block:1px solid var(--edge);display:flex;align-items:center;
+  justify-content:space-between;gap:2px;padding:6px max(10px,env(safe-area-inset-left));
+}
+.repair-room .rr-bar button{
+  font-size:14px;min-width:0;border-radius:26px;flex:1 1 auto;color:#c5cbd2;gap:6px;
+}
+.repair-room .rr-bar button[aria-pressed=true]{
+  background:#e1c4971a;color:#f2dcb5;box-shadow:inset 0 0 0 .75px #ebd4b03b;
+}
+.repair-room .rr-bar .rr-icon{min-width:44px;flex:none;padding:0}
+.rr-bar span{height:20px;width:1px;margin:0 4px;background:var(--edge)}
+.repair-room:not(.rr-fold) [data-op=expand],.repair-room.rr-fold [data-op=collapse],
+.repair-room.rr-fold .rr-controls{display:none}
+.repair-room.rr-fold .rr-bar{padding-bottom:calc(6px + var(--bottom))}
+.rr-controls {
+  --tray-h:clamp(133px,17.6dvh,176px);
+  grid-area:tray;display:flex;flex-direction:column;min-height:0;min-width:0;
+  background:linear-gradient(146deg,#151e27,#0d141d 78%);padding:0 var(--pad) var(--bottom);
+}
+.rr-caption{display:none}
+.rr-tabs,.rr-count,.rr-groups,.rr-drawer,.rr-sliders>div,.rr-edit,.rr-foot{
+  display:flex;align-items:center;min-width:0;
+}
+.rr-tabs,.rr-foot{flex:none}
+.rr-tabs{gap:14px;min-height:49px;border-bottom:1px solid var(--edge)}
+.repair-room .rr-tabs>button{
+  font:500 16px var(--song);letter-spacing:.11em;position:relative;padding:0;
+}
+.repair-room .rr-tabs>button[aria-pressed=true]{color:#f4e1c1}
+.rr-tabs>button[aria-pressed=true]::after{
+  content:"";position:absolute;bottom:-3px;width:100%;height:1px;background:var(--metal);
+}
+.rr-count{margin-left:auto;color:var(--soft);gap:2px}
+.rr-count>span{margin-right:5px;font-size:14px}
+.repair-room .rr-count button{font-size:20px;color:var(--metal);padding:0}
+.repair-room input[type=number]{
+  -webkit-appearance:none;appearance:textfield;margin:0;padding:0;min-width:0;flex:none;
+  height:36px;width:56px;font:17px var(--serif);text-align:center;letter-spacing:0;
+  color:var(--face);border:0;border-radius:7px;background:#ffffff09;box-shadow:0 0 0 1px #ffffff12;
+}
+.rr-controls input::-webkit-outer-spin-button,.rr-controls input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.repair-room .rr-count input{width:47px}
+.rr-shelf,.rr-tuning{min-width:0;height:var(--tray-h);flex:none;display:flex;flex-direction:column}
+.rr-tuning{justify-content:space-evenly}
+.rr-groups,.rr-drawer{
+  flex:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:none;
+  padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));scroll-padding-inline:var(--pad);
+}
+.rr-groups::-webkit-scrollbar,.rr-drawer::-webkit-scrollbar {display:none}
+.rr-groups{gap:19px;position:relative}
+.repair-room .rr-groups button{min-width:42px;font:14px var(--song);letter-spacing:.05em;padding:0}
+.repair-room .rr-groups button[aria-pressed=true]{color:var(--metal)}
+.repair-room .rr-groups button[aria-pressed=true]::before{
+  width:5px;height:5px;content:"";transform:rotate(45deg);background:var(--metal);
+}
+.rr-drawer{height:calc(100% - 44px);gap:9px;align-items:stretch;padding-bottom:7px}
+.repair-room .rr-drawer button{
+  flex-direction:column;gap:4px;width:clamp(72px,20vw,98px);min-width:0;
+  color:#d9d9d4;letter-spacing:.04em;position:relative;padding:5px;
+  border-radius:9px;font:14px var(--song);background:linear-gradient(145deg,#e3dcd010,#ffffff03);
+  box-shadow:inset 0 0 0 1px #e5e4d609;
+}
+.repair-room .rr-drawer button[aria-pressed=true]{
+  color:#f5e4ca;box-shadow:inset 0 0 0 1px #d0b89291;
+  background:radial-gradient(ellipse at top,#eee1bf33,#dcc49409);
+}
+.rr-drawer button span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-drawer button canvas{display:block;width:100%;height:0;object-fit:contain;flex:1 1 0;min-height:0;max-height:76px;filter:drop-shadow(0 3px 3px #02050858)}
+.rr-sliders>div{min-height:42px;gap:18px;font:15px var(--song);letter-spacing:.08em;white-space:nowrap;color:#ddd6ca}
+.repair-room .rr-sliders input[type=range]{flex:1;min-width:0;min-height:38px;margin:0;touch-action:pan-y}
+.repair-room .rr-sliders input[type=range]::-webkit-slider-runnable-track{height:2px;background:#95856e}
+.repair-room .rr-sliders input[type=range]::-webkit-slider-thumb{width:16px;height:16px;border:2px solid #141b22;background:var(--metal);box-shadow:0 0 0 1px var(--metal);margin-top:-7px}
+.rr-edit,.rr-foot{justify-content:space-between}
+.repair-room .rr-edit button{padding:0 4px;gap:4px;font-size:14px}
+.repair-room .rr-edit button:not(.rr-icon) svg{width:16px;height:16px}
+.repair-room .rr-edit [data-op=remove]{color:#e0b4a5}
+.rr-foot{min-height:48px;border-top:1px solid var(--edge)}
+.rr-name{font:14px var(--song);letter-spacing:.055em;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repair-room .rr-foot button{color:var(--metal);font-size:14px;padding:0 3px}
+.repair-room .rr-foot svg{width:17px}
+@keyframes rr-appear{from{opacity:0;transform:translate3d(0,7px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .rr-drawer,.rr-tuning,.rr-world canvas.rr-natural{animation:rr-appear .22s ease-out}
+}
+@media (max-width:839px) and (orientation:portrait), (max-width:559px){
+ .repair-room[data-tab=shelf] .rr-tuning,.repair-room[data-tab=adjust] .rr-shelf{display:none}
+}
+@media (max-width:365px){
+ .rr-tabs{gap:8px}.rr-count>span{display:none}
+ .repair-room .rr-bar button{font-size:13px;gap:4px;padding:0 4px}
+ .repair-room .rr-done{padding:0 12px;margin-left:0}
+ .repair-room .rr-header h2{gap:5px}
+ .repair-room .rr-corner button{padding-inline:7px}
+ .repair-room .rr-zoom{right:7px}.repair-room .rr-corner{left:7px}
+ .repair-room .rr-edit button:not(.rr-icon) svg{display:none}
+}
+@media (max-height:720px) and (orientation:portrait){
+ .rr-controls{--tray-h:130px}
+ .rr-tabs,.rr-foot,.repair-room .rr-header{min-height:44px}
+ .rr-bar{padding-block:3px}
+ .rr-tip{bottom:4px}
+ .repair-room .rr-corner,.repair-room .rr-zoom{top:5px}
+}
+@media (min-width:840px), (min-width:560px) and (orientation:landscape){
+ dialog.repair-room[open]{
+  grid-template-columns:minmax(0,1fr) clamp(338px,34vw,495px);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head head" "stage tray" "tools tray";
+ }
+ dialog.repair-room[open].rr-fold{grid-template-columns:minmax(0,1fr) 0}
+ .repair-room .rr-header{padding:calc(10px + var(--top)) max(var(--pad),env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+ .repair-room .rr-header i{display:block;position:absolute;left:50%;transform:translateX(-50%);font:italic 26px var(--serif);color:var(--metal)}
+ .rr-stage{background-size:100% 100%}
+ .rr-controls{--pad:clamp(16px,2.1vw,34px);border-left:1px solid var(--edge);padding-right:max(var(--pad),env(safe-area-inset-right));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .rr-bar{padding-block:11px calc(11px + var(--bottom));gap:9px;justify-content:center}
+ .repair-room .rr-bar button{flex:0 1 98px;font-size:15px}
+ .rr-tabs{min-height:55px}
+ .repair-room .rr-tabs>[data-op=shelf]{font:500 19px var(--song);pointer-events:none;cursor:default;color:var(--face)}
+ .repair-room .rr-tabs>[data-op=adjust],.rr-tabs>button::after{display:none}
+ .rr-shelf{flex:1 0 204px;min-height:0;height:auto}
+ .rr-groups{gap:0 16px;flex-wrap:wrap;padding-block:8px;overflow:visible}
+ .repair-room .rr-groups button{min-height:36px}
+ .rr-drawer{display:grid;align-content:start;grid-template-columns:repeat(4,minmax(0,1fr));overflow:auto;flex:1;height:auto;gap:8px;scrollbar-width:thin;scrollbar-color:#807457 transparent}
+ .repair-room .rr-drawer button{width:100%;height:clamp(80px,10vh,100px)}
+ .rr-tuning{height:165px;border-top:1px solid var(--edge)}
+ .rr-foot{min-height:58px}
+ .rr-tip{bottom:20px}
+ .repair-room .rr-corner,.repair-room .rr-zoom{top:22px}
+}
+@media(min-width:990px) and (min-height:755px){
+ .rr-caption{display:flex;gap:15px;align-items:baseline;padding:28px 0 8px}
+ .rr-caption h3{font:400 22px var(--song);letter-spacing:.08em;margin:0}
+ .rr-caption i{font:italic 21px var(--serif);color:var(--metal)}
+ .rr-caption::after{content:'';flex:1;height:1px;background:var(--edge);align-self:center}
+ .rr-shelf{flex-basis:240px}
+}
+@media(max-height:600px) and (orientation:landscape),(min-width:560px) and (max-width:739px) and (orientation:landscape){
+ .rr-groups{flex-wrap:nowrap;overflow-x:auto;padding-block:0}
+ .rr-controls{--pad:13px}
+ .rr-shelf{flex-basis:145px}
+ .rr-tuning{height:137px}
+ .rr-foot,.rr-tabs{min-height:44px}
+ .rr-tip{bottom:4px;font-size:12px}
+ .repair-room .rr-corner,.repair-room .rr-zoom{top:5px}
+ .repair-room .rr-corner button{padding:0 9px;font-size:0;gap:0}
+ .rr-bar{gap:0;padding-block:3px}
+ .repair-room .rr-bar button{font-size:0;gap:0}
+ .repair-room .rr-header{padding-block:2px;min-height:48px}
+}
+@media(max-width:740px) and (orientation:landscape){
+ dialog.repair-room[open]{grid-template-columns:minmax(0,1fr) 296px}
+ .repair-room .rr-header i,.rr-count>span,.repair-room .rr-zoom [data-op=in],.repair-room .rr-zoom [data-op=out],.repair-room .rr-edit button:not(.rr-icon) svg{display:none}
+}
+@media (hover:hover) and (pointer:fine){
+ .repair-room button:not(:disabled,[aria-pressed=true],.rr-done):hover{color:#fff0cf}
+ .repair-room .rr-drawer button:hover{background-color:#e6ceb412}
+}

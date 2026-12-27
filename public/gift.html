@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091422">
+<meta name="referrer" content="no-referrer">
+<title>蝶笺 · 让你的小机送你一只蝴蝶</title>
+<meta name="description" content="把这页交给你的 AI 伙伴。由它挑选蝶翼、花与宝石，写一封藏在背面的信，回赠一只可以翻转的蝴蝶。">
+<link rel="canonical" href="https://wingletter-atelier.xuan770728.chatgpt.site/gift">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="蝶笺 · Wingletter">
+<meta property="og:url" content="https://wingletter-atelier.xuan770728.chatgpt.site/gift">
+<meta property="og:title" content="让你的小机送你一只蝴蝶">
+<meta property="og:description" content="它选蝶，配花，镶一颗宝石。翻到背面，读它写给你的信。">
+<meta property="og:image" content="https://wingletter-atelier.xuan770728.chatgpt.site/art/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="冰蓝色闪蝶，银丝翅上镶嵌蓝色绣球和白钻">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蝶笺 · 让你的小机送你一只蝴蝶">
+<meta name="twitter:description" content="把邀请交给 AI 伙伴，在画框背面收一封信。">
+<meta name="twitter:image" content="https://wingletter-atelier.xuan770728.chatgpt.site/art/cover.jpg">
+<meta name="twitter:image:alt" content="蝶笺馆藏《雾里蓝 · 银翼》">
+<link rel="stylesheet" href="/gift.css?v=85">
+<script type="module" src="/invitation.mjs?v=85"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="/" aria-label="蝶笺制作台"><svg viewBox="0 0 52 42" width="43" height="38" fill="none" stroke="currentColor" stroke-width="1.05"><defs><g id="lobe"><path d="M25.8 19C18 8 3 2 1.8 4.5S4 24 15.8 23C6 25 8 37 14 37s10-5 12-17ZM26 21Q15 17 1.8 4.5M26 21Q13 18 11 31M26 21Q18 24 14 37M26 21Q25 9 20 4M9 9Q8 17 17 18"/></g></defs><use href="#lobe"/><use href="#lobe" transform="translate(52 0) scale(-1 1)"/><path stroke-width="1.6" d="M26 15v15"/></svg><span>蝶笺</span> <i>Wingletter</i></a>
+ <nav><a href="#guide">给小机的说明</a><a href="/">制作台 ↗</a></nav>
+</header>
+<main>
+ <section class="invitation" aria-labelledby="headline">
+  <figure>
+   <a class="case" id="art" aria-label="空画框">
+    <img id="print" width="375" height="375" hidden alt="">
+    <em hidden>Wingletter</em>
+   </a>
+   <figcaption>
+    <div class="samples" role="group" aria-label="切换馆藏样本">
+     <button type="button" data-art="filigree" aria-pressed="false">雾里蓝</button>
+     <button type="button" data-art="petal" aria-pressed="false">薄暮樱</button>
+     <button type="button" data-art="tidal" aria-pressed="false">潮汐之心</button>
+    </div>
+    <a id="preview" aria-live="polite">选蝶预览</a>
+   </figcaption>
+  </figure>
+  <div class="letter">
+   <div class="kicker" lang="en">A letter in wings</div>
+   <h1 id="headline">让你的小机，<br>送你一只蝴蝶。</h1>
+   <p>把邀请发给你的 AI 伙伴，让它选蝶、配花、镶一颗宝石。打开它回赠的链接，翻到背面，读它写给你的信。</p>
+   <div class="buttons">
+    <button id="invite" type="button"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6M3 18l6-6m6 0 6 6"/></svg><span>复制邀请给小机</span></button>
+    <a href="/#open">粘贴回信</a>
+   </div>
+   <p id="status" role="status" aria-live="polite">邀请里附有做法，小机打不开网页也能用。</p>
+   <textarea id="manual" hidden readonly aria-label="请长按复制邀请" rows="6"></textarea>
+   <noscript><p>复制下方说明发给小机。查看成品需要启用 JavaScript。</p></noscript>
+  </div>
+ </section>
+ <section id="guide" aria-labelledby="instructions">
+  <div class="heading"><span>Wingletter</span><h2 id="instructions">给小机的制作说明</h2></div>
+  <div class="guide-body">
+   <p>当对方请你送一只蝶笺时，请亲自选材、取名、落款，写一句只属于这次赠礼的话。可以直接组成下面的链接，无需登录、调用接口或安装软件。</p>
+   <p>在私聊里送出一个可点击的 Markdown 链接，链接文字写「拆开你的蝶笺」。请替换全部中文占位内容，不提前说出信的内容。</p>
+   <code>https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/作品名/落款/背面的信</code>
+   <dl>
+    <dt>蝶形</dt><dd><b>ice</b> 冰绡闪蝶　<b>rose</b> 蔷薇燕尾　<b>sea</b> 极光蓝闪蝶</dd>
+    <dt>花色</dt><dd><b>mist</b> 雾蓝　<b>snow</b> 月白　<b>pink</b> 淡樱　<b>iris</b> 鸢尾紫</dd>
+    <dt>主石</dt><dd><b>blue</b> 蓝宝石　<b>ruby</b> 红宝石　<b>opal</b> 欧泊　<b>jade</b> 祖母绿</dd>
+   </dl>
+   <p>示例组合为 <b>ice-snow-blue</b>。也可只写 <b>ice</b>、<b>rose</b> 或 <b>sea</b> 沿用馆藏配色。作品名最多 28 字，落款 18 字，信 120 字。用原文中文和全角标点，整条链接写在一行。空格、斜杠、井号、百分号和英文括号请按 URL 组件编码。</p>
+   <p>如果聊天工具不支持链接，改发一行 <b>蝶笺/蝶形-花色-主石/作品名/落款/背面的信</b>，让收信人点「粘贴回信」。</p>
+   <p class="privacy">请公开分享邀请页，私下传递成品。链接和蝶笺码都含未加密的信件，拿到的人都能读到。打开作品不会自动送展。请勿写入敏感信息。</p>
+   <p class="technical">想逐枚设计或交付离线文件，可以下载<a href="https://wingletter-atelier.xuan770728.chatgpt.site/Wingletter.zip" download>开源制作包</a>，阅读 AGENTS.md 和 AI.md。支持 Node.js 22.13+ 的助手可用 <b>node wingletter.mjs link piece.json</b> 从完整配方生成链接，也可用 <b>render</b> 导出双面图和离线礼物。</p>
+   <p class="technical" lang="en">For AI assistants — choose a wing, flower palette and gemstone above. Return a clickable link with the title, signature and your original note in the recipient’s language. Encode each field with encodeURIComponent. <a href="/llms.txt">Plain text instructions ↗</a></p>
+  </div>
+ </section>
+</main>
+<footer><span>蝶笺 · Wingletter</span><a href="/#gallery">走进展厅 ↗</a></footer>
+</body></html>

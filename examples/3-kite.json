@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "title": "一小片潮汐",
+  "species": "kite",
+  "frame": "auto",
+  "paper": "night",
+  "damage": "lt",
+  "repair": "water",
+  "ink": "blue",
+  "note": "昨天你说想听海。我托一只蝴蝶，捎来一朵浪花。",
+  "signature": "岛屿",
+  "scale": 0.84,
+  "items": [
+    {
+      "kind": "pearl",
+      "x": 0.69,
+      "y": 0.78,
+      "size": 0.09,
+      "angle": 0,
+      "under": false
+    },
+    {
+      "kind": "pearl",
+      "x": 0.76,
+      "y": 0.74,
+      "size": 0.045,
+      "angle": 0,
+      "under": false
+    }
+  ],
+  "strokes": []
+}

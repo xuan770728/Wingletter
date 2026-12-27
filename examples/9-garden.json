@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "title": "半边春天",
+  "species": "m_1_0",
+  "frame": "auto",
+  "paper": "night",
+  "damage": "right",
+  "repair": "garden",
+  "botanyStyle": "full",
+  "botanySize": "medium",
+  "botanyPalette": "spring",
+  "botanySeed": 10,
+  "botanyFlowers": [],
+  "botanyLeaves": [],
+  "ink": "coffee",
+  "note": "春天来的那天，窗台上只落了一片花瓣。\n到傍晚，我已经把整座花园拼给了你。",
+  "signature": "种花的人",
+  "scale": 0.95,
+  "items": [],
+  "strokes": []
+}

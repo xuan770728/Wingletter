@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "title": "春日标本",
+  "species": "m_blush",
+  "frame": "noir",
+  "paper": "ivory",
+  "damage": "none",
+  "repair": "none",
+  "ink": "coffee",
+  "note": "那两枝花晒干以后，我把它们收在了一起。",
+  "signature": "花房",
+  "scale": 0.56,
+  "items": [
+    {
+      "kind": "teaRose",
+      "x": 0.34,
+      "y": 0.464,
+      "size": 0.633,
+      "angle": 12,
+      "under": true
+    },
+    {
+      "kind": "teaRose",
+      "x": 0.267,
+      "y": 0.553,
+      "size": 0.5,
+      "angle": -9,
+      "under": true
+    }
+  ],
+  "strokes": []
+}

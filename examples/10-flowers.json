@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "title": "迟来的玫瑰",
+  "species": "m_5_2",
+  "frame": "auto",
+  "paper": "night",
+  "damage": "right",
+  "repair": "flowers",
+  "botanyStyle": "full",
+  "botanySize": "medium",
+  "botanyPalette": "velvet",
+  "botanySeed": 10,
+  "botanyFlowers": [],
+  "botanyLeaves": [],
+  "ink": "coffee",
+  "note": "赶在最后一朵玫瑰合拢前，留住了整个黄昏。",
+  "signature": "暮色",
+  "scale": 0.95,
+  "items": [],
+  "strokes": []
+}

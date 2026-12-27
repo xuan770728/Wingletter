@@ -1,0 +1,85 @@
+// A gift travels entirely in the URL fragment. No recipient identity, gallery
+// credentials, redirects, network lookups or executable markup in this format.
+import {normalize} from './model.mjs'
+import {studies,decode} from './letters.mjs'
+
+const wings={ice:'filigree',rose:'petal',sea:'tidal'}
+const cuts={blue:'o_sapphire',ruby:'o_ruby',opal:'o_opal',jade:'o_emerald'}
+// Each palette has several different exposures of small blossoms and large
+// flower heads. Leave the buds, silver veins and diamond seats in place.
+const palettes={
+ mist:[['p_fleures_1','p_fleures_2','p_fleures_3'],['p_fleures_4','p_fleures_5','p_fleures_6','p_fleures_8']],
+ pink:[['p_florets_5','p_fleures_9'],['p_florets_6','p_florets_5','p_fleures_8']],
+ snow:[['p_fleures_9','p_florets_2'],['p_fleures_5','p_fleures_8','p_florets_2']],
+ iris:[['p_fleures_2','p_florets_11','p_fleures_3'],['p_fleures_6','p_florets_12','p_fleures_8']]
+}
+const limit=8192
+const fail=()=>{throw Error('这封蝶笺的链接不完整或材料代号有误。请复制完整链接，或请小机重新生成。')}
+const field=s=>{
+ try{return decodeURIComponent(s).trim()}catch{fail()}
+}
+export function composeGift(design,title,signature,note){
+ const parts=design.toLowerCase().split('-')
+ const [wing,palette,gem]=parts
+ if(!Object.hasOwn(wings,wing)||!(parts.length===1||
+    (parts.length===3&&Object.hasOwn(palettes,palette)&&Object.hasOwn(cuts,gem))))fail()
+ const sample=studies[wings[wing]]
+ if(!title||!signature||!note)fail()
+ // Vary the petal rotation and the sparkle of each stone deterministically.
+ // Nothing in an incoming link is written to the example or to a draft.
+ let state=17
+ for(const ch of title+signature+note)state=(state*31+ch.codePointAt(0))%2147483647
+ const next=()=>((state=(state*48271)%2147483647)/2147483647)
+ const patch=sample.patch.map(([id,x,y,r,angle,shine])=>{
+  if(id.startsWith('@'))shine=600+Math.floor(399*next())
+  if(gem&&Object.values(cuts).includes(id))id=cuts[gem]
+  if((id.startsWith('p_fleures_')||id.startsWith('p_florets_'))&&id!=='p_fleures_7'){
+   if(palette){
+    const picks=palettes[palette][r>45?1:0]
+    id=picks[Math.floor(next()*picks.length)]
+   }
+   angle+=Math.round(40*next()-20)
+  }
+  return [id,x,y,r,angle,shine]
+ })
+ const p=normalize({...sample,patch,title,signature,note,strokes:[]})
+ if(!p.note||!p.signature)fail()
+ return p
+}
+export function openGift(hash){
+ if(typeof hash!=='string'||hash.length>limit||!hash.startsWith('#gift/'))fail()
+ const parts=hash.slice(6).split('/')
+ if(parts.length===2&&parts[0]==='v1'){
+  try{
+   const data=parts[1]
+   if(!/^[\w-]+$/.test(data))fail()
+   const bytes=Uint8Array.from(atob(data.replaceAll('-','+').replaceAll('_','/')),s=>s.charCodeAt(0))
+   return normalize(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))
+  }catch{fail()}
+ }
+ if(parts.length!==4)fail()
+ return composeGift(...parts.map(field))
+}
+export function readDelivery(input){
+ const raw=String(input).trim()
+ if(raw.length>131072)fail()
+ // Some chat clients copy Markdown rather than just the destination.
+ const markdown=raw.match(/^\[[^\]\n]*\]\((https?:\/\/[^\s]+)\)$/i)
+ const text=markdown?markdown[1]:raw
+ if(text.startsWith('蝶笺/'))return openGift('#gift/'+text.slice(3))
+ if(text.startsWith('#gift/'))return openGift(text)
+ if(/^https?:\/\//i.test(text)){
+  const at=text.indexOf('#gift/')
+  if(at<0)fail()
+  return openGift(text.slice(at))
+ }
+ return decode(text)
+}
+export function packGift(raw){
+ const bytes=new TextEncoder().encode(JSON.stringify(normalize(raw)))
+ if(bytes.length>limit*3/4)throw Error('配方太长，请改用附件。')
+ const token=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const hash='#gift/v1/'+token
+ if(hash.length>limit)throw Error('配方太长，请改用附件。')
+ return hash
+}

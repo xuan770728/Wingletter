@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "title": "落在翅上的雪",
+  "species": "m_1_0",
+  "frame": "auto",
+  "paper": "night",
+  "damage": "right",
+  "repair": "pave",
+  "paveSize": "medium",
+  "paveTone": "ice",
+  "paveStyle": "full",
+  "paveSeed": 27,
+  "ink": "blue",
+  "note": "有一片雪落下来的时候，我正好抬头。\n\n现在，你稍微转一转画框，就能看见那一瞬间。",
+  "signature": "冬日来信",
+  "scale": 0.96,
+  "items": [],
+  "strokes": []
+}

@@ -1,0 +1,17 @@
+**
+!server.mjs
+!server/
+!server/**
+!core/
+!core/**
+!public/
+!public/**
+**/.git
+**/.env*
+**/.dev.vars*
+**/*.pem
+**/data
+**/*.sqlite*
+**/*.db*
+**/node_modules
+**/.DS_Store

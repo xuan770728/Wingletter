@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "title": "雨停在第七页",
+  "species": "monarch",
+  "frame": "auto",
+  "paper": "tea",
+  "damage": "right",
+  "repair": "paper",
+  "ink": "coffee",
+  "note": "把那天下午夹在书里。翻到这一页的时候，雨刚好停。",
+  "signature": "晚春",
+  "scale": 0.83,
+  "items": [
+    {
+      "kind": "fern",
+      "x": 0.26,
+      "y": 0.64,
+      "size": 0.36,
+      "angle": -55,
+      "under": true
+    },
+    {
+      "kind": "blue",
+      "x": 0.76,
+      "y": 0.68,
+      "size": 0.26,
+      "angle": 32,
+      "under": false
+    }
+  ],
+  "strokes": []
+}

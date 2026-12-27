@@ -1,0 +1,16 @@
+{
+  "name": "wingletter",
+  "version": "8.5.0",
+  "private": true,
+  "description": "蝶笺 · Wingletter — a local butterfly specimen and letter renderer",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "catalogue": "node wingletter.mjs list",
+    "render": "node wingletter.mjs render"
+  },
+  "optionalDependencies": { "@napi-rs/canvas": "0.1.100" }
+}

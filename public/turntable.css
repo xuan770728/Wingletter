@@ -1,0 +1,198 @@
+/* Shared by the live turntable and the network-free gift.
+   The mask stays on the case as the suspended specimen moves inside. */
+.wl-turn{
+  --glass-inset:3.666667%;
+  --edge-profile:#1f1a18,#654b37 8%,#938469 12%,#45372c 14%,#352e29 74%,#725646 84%,#272420 91%,#c7b087 94%,#241c13;
+}
+.wl-turn[data-frame^="salon"]{--glass-inset:9%}
+:is(.object,#stage).wl-turn:is([data-frame="minuit"],[data-frame="noir"],[data-frame="alba"]){
+  --glass-inset:10%;
+  --pane-inset:7.7%;
+  --depth:clamp(13px,5.6vw,38px);
+  --depth:clamp(13px,min(5.6vw,4svh),38px);
+  --edge-profile:#48484a 0%,#111216 4%,#05060a 8%,#323334 12%,#1c1c1c 15%,#111217 54%,#0e0f12 89%,#272727 92%,#090909 95%,#292624 100%;
+  --jamb:#070809,#14161a 62%,#23252b 94%,#030405;
+}
+:is(.object,#stage).wl-turn[data-frame="alba"]{
+  --edge-profile:#faf9f7 0%,#b5b2b0 4%,#9d9c9e 7%,#edecec 10%,#d6d4d2 14%,#c2beba 49%,#bcb7b0 88%,#a89f97 93%,#e0dcd1 96%,#8b8176 100%;
+  --jamb:#8b847b,#c6c1bc 29%,#dad9d6 93%,#a7a39c;
+}
+:is(.object,#stage).wl-turn[data-frame="minuit"]{
+  --glass-inset:3.08333%;--pane-inset:2.35%;
+  --jamb:#02060c,#0b1725 67%,#425161 96%,#070e19;
+  --edge-profile:#c9ccd5,#344052 4%,#05101e 8%,#172438 16%,#091321 19%,#101c2e 78%,#344357 88%,#87909b 91%,#0d1621 98%;
+}
+.wl-turn .face{isolation:isolate}
+.wl-turn .face::after,.wl-turn .glint::after{content:none}
+.wl-turn :is(.wl-shade,.wl-aperture,.wl-reflection,.float-window,.wl-carrier,.wl-recess,.wl-wall,.wl-wall-y){
+  position:absolute;
+  pointer-events:none;
+}
+.wl-turn .float-window,.wl-turn .wl-carrier{
+  inset:0;
+}
+.wl-turn .float-window{
+  clip-path:inset(var(--glass-inset));
+  -webkit-clip-path:inset(var(--glass-inset));
+}
+.wl-turn .face.repositioning .float-window{visibility:hidden}
+.wl-turn .wl-carrier{will-change:transform}
+.wl-turn .wl-crown{position:absolute;inset:0;pointer-events:none}
+.wl-turn .wl-crown:has(.petals[width="1"]){transform:none!important}
+.wl-turn .petals[width="1"]{display:none}
+.wl-turn .wl-shade{
+  z-index:2;
+  opacity:0;
+  inset:2%;
+  background:#080914;
+}
+.wl-turn .wl-aperture{
+  opacity:0;
+  inset:0;
+  -webkit-mask-image:linear-gradient(107deg,transparent 40%,#000 50%,transparent 60%);
+  mask-image:linear-gradient(107deg,transparent 40%,#000 50%,transparent 60%);
+  mix-blend-mode:screen;
+}
+.wl-turn .face .wl-aperture .glints{
+  opacity:1;
+  -webkit-mask-image:none;
+  mask-image:none;
+  mix-blend-mode:normal;
+}
+
+/* The top of a real glazed case catches a divided, oblique window. Thin
+   traces of light fall just outside the window where the glass ghosts it.
+   Only the reflection plane moves. No moving blur or gradient stops. */
+.wl-turn .glint{
+  position:absolute;
+  z-index:1;
+  inset:var(--pane-inset,var(--glass-inset));
+  pointer-events:none;
+  overflow:hidden;
+  mix-blend-mode:screen;
+  background:linear-gradient(142deg,#b9d8f60b,transparent 26% 76%,#ffecd207);
+  box-shadow:inset 0 1px 0 #d1e8ff26,inset 1px 0 #dbedff0a;
+}
+.wl-turn .wl-reflection{
+  inset:0;
+  will-change:transform,opacity;
+  opacity:.23;
+}
+.wl-turn .wl-reflection::before,.wl-turn .wl-reflection::after{
+  content:"";
+  position:absolute;
+}
+.wl-turn .wl-reflection::before{
+  top:-33%;
+  left:-21%;
+  width:98%;
+  height:45%;
+  transform:skewX(-32deg) rotate(4deg);
+  background:
+    linear-gradient(90deg,#d3edff42,transparent 60%),
+    linear-gradient(transparent 0%,#bacbde70 58%,#a3b4bf40 88%,#c4e5fd65 90%,#daeaffd6 91%,#b9d6f25c 92%,transparent 94% 95%,#bad9f141 96%,transparent 97%);
+  --panes:linear-gradient(90deg,transparent,#000 14% 32%,#0002 33% 36%,#000 37% 65%,#0002 66% 69%,#000c 70% 78%,transparent 100%);
+  -webkit-mask-image:var(--panes);
+  mask-image:var(--panes);
+}
+.wl-turn .wl-reflection::after{
+  width:38%;
+  height:81%;
+  right:-31%;
+  top:-17%;
+  transform:skewX(-10deg) rotate(-3deg);
+  background:linear-gradient(90deg,transparent 7%,#ecf3ff26 12%,#fffafb55 13%,#f7efdc21 14% 16%,transparent 17% 20%,#f9f1de38 21%,#fff6e352 49%,#fff8e006 50% 57%,#faead63d 58%,transparent 88%);
+  -webkit-mask-image:linear-gradient(#000,transparent);
+  mask-image:linear-gradient(#000,transparent);
+}
+
+.wl-turn .wl-sill{
+  position:absolute;
+  left:24%;top:106%;width:98%;height:33%;
+  transform:skewX(-26deg) rotate(6deg);
+  background:linear-gradient(transparent,#fdf3db35 3%,#fde6bf08 6%,transparent 8%,#efc89733 10%,#d1924f19 35%,transparent);
+  --joinery:linear-gradient(90deg,transparent,#0007 21% 45%,transparent 46% 48%,#000 49% 72%,transparent);
+  -webkit-mask-image:var(--joinery);
+  mask-image:var(--joinery);
+}
+
+/* The return on a deep shadow box becomes visible on the receding side.
+   A pale case and an ebonised case have different grain and edge light. */
+.wl-turn .wl-recess{
+  display:none;
+  inset:var(--glass-inset);
+  overflow:hidden;
+}
+.wl-turn:is([data-frame="minuit"],[data-frame="noir"],[data-frame="alba"]) .wl-recess{display:block}
+.wl-turn .wl-wall{
+  inset:0 auto 0 0;
+  width:25%;
+  transform-origin:left center;
+  transform:scaleX(0);
+  background:linear-gradient(0deg,#37312e0d,transparent 60%,#03061066),linear-gradient(270deg,var(--jamb));
+}
+.wl-turn .wl-wall:nth-child(2){
+  left:auto;right:0;
+  transform-origin:right center;
+  background:linear-gradient(0deg,#090a1566,transparent 88%,#0a0c1844),linear-gradient(90deg,var(--jamb));
+}
+.wl-turn .wl-wall-y{
+  inset:0 0 auto;
+  height:25%;
+  transform-origin:center top;
+  transform:scaleY(0);
+  background:linear-gradient(#0005,#0005),linear-gradient(0deg,var(--jamb));
+}
+.wl-turn .wl-wall-y:last-child{
+  top:auto;bottom:0;
+  transform-origin:center bottom;
+  background:linear-gradient(180deg,var(--jamb));
+}
+.wl-turn:is([data-frame="minuit"],[data-frame="noir"],[data-frame="alba"]) .wl-shade{inset:0}
+.wl-turn:is([data-frame="minuit"],[data-frame="noir"],[data-frame="alba"]) :is(.spine,.edge){
+  --normal:90deg;
+  top:0;
+  height:100%;
+  width:var(--depth);
+  box-shadow:none;
+  -webkit-backface-visibility:hidden;
+  background:
+    linear-gradient(#ecf3ff19,transparent 28% 81%,#07090e26),
+    repeating-linear-gradient(var(--normal),transparent 0 2px,#c9ad8010 2.35px,transparent 3.2px 4.75px,#22150a0b 5px),
+    linear-gradient(var(--normal),var(--edge-profile));
+}
+.wl-turn:is([data-frame="minuit"],[data-frame="noir"],[data-frame="alba"]) :is(.spine.l,.edge.a){--normal:270deg}
+.wl-turn :is(.rotor,#shell)::before,
+.wl-turn :is(.rotor,#shell)::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;
+  top:calc(var(--depth) / -2);
+  height:var(--depth);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  transform:rotateX(90deg);
+  background:linear-gradient(#d7ecff26,transparent),linear-gradient(0deg,var(--edge-profile));
+}
+.wl-turn :is(.rotor,#shell)::after{
+  top:auto;bottom:calc(var(--depth) / -2);
+  transform:rotateX(-90deg);
+  background:linear-gradient(#03050761,#0006),linear-gradient(180deg,var(--edge-profile));
+}
+@media (pointer:coarse), (max-width:760px){
+  /* A stationary contact shadow avoids re-blurring the entire canvas while
+     the 3D projection changes, especially on high pixel-density screens. */
+  .wl-turn .face :is(.obverse,.reverse){filter:none}
+  .wl-turn .rotor .face::before{
+    content:"";
+    position:absolute;
+    inset:3%;
+    box-shadow:-4px 12px 16px 8px #02030499;
+  }
+}
+.wl-turn .face .wl-aperture.live-cut{
+ opacity:1;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none
+}
+.wl-turn .live-cut .glints,#facetLight{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
