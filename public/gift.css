@@ -119,3 +119,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 max(20px,env(safe-area-in
 
 @media(max-width:540px){.brand i{display:none}nav{gap:12px}nav a{white-space:nowrap;font-size:13px}}
 @media(max-width:360px){nav a:first-child{display:none}}
+
+#sample-voice{font:1rem/1.75 var(--song);letter-spacing:.03em;color:#e6cda4;margin:11px auto 0;text-align:center;text-wrap:balance}
+#sample-voice:empty{display:none}
+#guide .floriography{font:1rem/1.9 var(--song);color:#eed9b8;border-left:1px solid #e6c2837d;padding:0 0 0 18px;margin:22px 0}
+#guide .floriography a{color:#f2dfc0;text-underline-offset:4px;text-decoration:underline}

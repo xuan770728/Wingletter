@@ -1,3 +1,4 @@
+import {matchesReading,reading,designTips,readings} from '../public/meanings.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -46,7 +47,7 @@ function desk(saved){
  bindPlate=draw=options=()=>{}
  ;({handle,route,piece:()=>piece,section:()=>section})
  `,{document,window:{scrollTo(){},addEventListener(){}},location,history,localStorage,
-     cancelAnimationFrame(){},openBench(){},...model,studies,examples,openViewer,viewerHash,readDelivery,...works,
+     cancelAnimationFrame(){},openBench(){},...model,matchesReading,reading,studies,examples,openViewer,viewerHash,readDelivery,...works,
      crypto,fetch,setTimeout(){},clearTimeout(){},IntersectionObserver:class {observe(){} disconnect(){}},freshPiece,savedDraft})
  return {...ui,content,tiles,dialog,location,state,cards,uploads,nodes}
 }
@@ -129,12 +130,13 @@ test('invitation starts with no thumbnail request or preview target, then reveal
  assert.match(html,/<img id="print"[^>]* hidden/)
  assert.doesNotMatch(html,/<img id="print"[^>]* src=|id="(?:art|preview)"[^>]*href=|aria-pressed="true"/)
  const buttons=['filigree','petal','tidal'].map(art=>({dataset:{art},setAttribute(k,v){this[k]=v}}))
- const nodes={art:{setAttribute(){},querySelector:k=>k==='em'?{}:null},invite:{},print:{hidden:true},preview:{}}
+ const nodes={'sample-voice':{},art:{setAttribute(){},querySelector:k=>k==='em'?{}:null},invite:{},print:{hidden:true},preview:{}}
  const document={getElementById:k=>nodes[k],querySelectorAll:()=>buttons}
- runInNewContext(read('invitation.mjs').replace(/^export /gm,''),{document,location:{origin:'https://example.org'}})
+ runInNewContext(read('invitation.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,''),{document,designTips,readings,reading,location:{origin:'https://example.org'}})
  assert.equal(nodes.print.src,undefined)
  assert.equal(nodes.art.href,undefined)
  await buttons[2].onclick()
+ assert.match(nodes['sample-voice'].textContent,/极光蓝闪蝶.*勇气/)
  assert.equal(nodes.print.hidden,false)
  assert.equal(nodes.print.src,'/art/hang/28.webp')
  assert.equal(nodes.preview.href,'/#tidal')
@@ -220,4 +222,34 @@ test('bad links, gallery samples and the bare studio never enter My Works automa
  ui.location.hash='#mine';await ui.route()
  assert.equal(ui.cards.length,0)
  assert.match(ui.nodes['#grid'].html,/还没有作品/)
+})
+
+test('reading, searching and filtering meanings keep the case empty and leave drafts alone',async()=>{
+ const ui=desk()
+ await ui.route()
+ await ui.handle('poetry')
+ assert.match(ui.tiles.innerHTML,/我把最柔软的自己交给了你/)
+ await ui.handle('feeling:重逢')
+ assert.match(ui.tiles.innerHTML,/voice-list/)
+ assert.equal(ui.nodes['#lookup'].value,'重逢')
+ ui.nodes['#lookup'].value='重逢 霜紫'
+ ui.nodes['#lookup'].oninput({target:ui.nodes['#lookup']})
+ assert.match(ui.tiles.innerHTML,/set:species:m_6_1/)
+ assert.doesNotMatch(ui.tiles.innerHTML,/set:species:m_frost/)
+ assert.equal(ui.piece(),null)
+ assert.equal(ui.state.size,0)
+ await ui.handle('random')
+ assert.equal(ui.piece().species,'m_6_1')
+ assert.equal(ui.piece().note,'')
+})
+
+test('the illustrated meanings link opens the whole catalogue without making a gift',async()=>{
+ const ui=desk()
+ ui.location.hash='#meanings'
+ await ui.route()
+ assert.match(ui.tiles.innerHTML,/300 款蝶形/)
+ assert.match(ui.tiles.innerHTML,/我把最柔软的自己交给了你/)
+ assert.equal(ui.piece(),null)
+ assert.equal(ui.state.size,0)
+ assert.deepEqual(ui.uploads,[])
 })

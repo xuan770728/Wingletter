@@ -1,3 +1,4 @@
+import {reading,matchesReading} from './meanings.mjs'
 import {loupe} from './loupe.mjs'
 import {photograph} from './photograph.mjs'
 import {night,nocturneHTML} from './nocturne.mjs?v=86'
@@ -12,7 +13,7 @@ import {facetLamp} from './facets.mjs'
 import {releaseArtwork,trimSheets,prepareSpecimen,plantCount,wingKey,gemCount,facetField,iridescence,isReady,preparePiece,preload,render,thumbnail,tone} from './paint.mjs'
 import {studies,jewelStudy,prismStudy,examples} from './letters.mjs'
 import {freshPiece,savedDraft} from './starting.mjs'
-import {openViewer,viewerHash,readDelivery} from './giving.mjs?v=86'
+import {openViewer,viewerHash,readDelivery} from './giving.mjs?v=87'
 import {readWorks,receiveGift,createWork,originOf,shelves,backupWorks,restoreWorks,combineWorks} from './my-works.mjs'
 const root=document.querySelector('#wing')
 const $=(sel,scope=document)=>scope.querySelector(sel)
@@ -119,12 +120,12 @@ function tools(){
 }
 // The frame is deliberately unoccupied. Don't render a default butterfly,
 // read the user's private back into the DOM, or preselect an atlas tile.
-function home(workbench=false){
+function home(workbench=false,poetry=false){
  finishAdjustment(false)
  piece=null;section=0;selected=-1;editId=null;hist=[];current=null
- Object.assign(drawers.wing,{group:'微距',term:'',page:0,offset:0})
+ Object.assign(drawers.wing,{group:poetry?'全部':'微距',term:'',page:0,offset:0,poetry})
  const resume=draft()?btn('resume','继续草稿','primary','pen'):''
- const title=workbench?'选一只蝶来补翅':'选择你的蝴蝶'
+ const title=workbench?'选一只蝶来补翅':poetry?'按心意选蝶':'选择你的蝴蝶'
  const hint=workbench?'选好后进入手工补翅台':'选好一只蝶，它就会出现在这里'
  navigate('editor','<section class="editor choosing" data-bench="'+workbench+'">'+
    '<div class="desk"><div class="scene"><div class="vacant" role="img" aria-label="尚未选蝶的空画框"></div>'+
@@ -357,18 +358,47 @@ function reveal(k){
 function shelf(group){
  const wing=group==='wing',d=drawers[group],dict=wing?speciesInfo:stickerInfo
  const types=upFirst(Object.keys(dict).map(groupOf),wing?['微距','全部','艺术蝶']:['全部','银丝花翼','花冠','单叶','花卉','金工','枝叶','宝石'])
- return '<div class="findrow"><div class="finder">'+icon('search')+'<input id="lookup" maxlength="48" type="search" autocomplete="off" placeholder="'+(wing?'搜名称、颜色、地区或学名':'搜名称或材质')+'" aria-label="搜索全部藏品" value="'+html(d.term)+'"></div>'+btn('random',wing?(piece?'换一只':'随机选蝶'):'随机加一件','quiet','shuffle')+'</div><div class="filters">'+types.map(k=>btn('filter:'+k,k,'quiet'+(k===d.group?' active':''))).join('')+'</div><div id="drawer" aria-live="polite"></div>'
+ return '<div class="findrow"><div class="finder">'+icon('search')+'<input id="lookup" maxlength="48" type="search" autocomplete="off" placeholder="'+(wing?'搜蝶语、名称、颜色、地区或学名':'搜寓意、名称或材质')+'" aria-label="搜索全部藏品" value="'+html(d.term)+'"></div>'+btn('random',wing?(piece?'换一只':'随机选蝶'):'随机加一件','quiet','shuffle')+'</div><div class="filters">'+types.map(k=>btn('filter:'+k,k,'quiet'+(k===d.group?' active':''))).join('')+'</div><div id="drawer" aria-live="polite"></div>'
+}
+function drawerMatches(group){
+ const wing=group==='wing',d=drawers[group],dict=wing?speciesInfo:stickerInfo
+ const terms=d.term.normalize('NFKC').trim().toLowerCase().split(/\s+/)
+ return (wing?wingKeys:trinkets).filter(k=>(d.group==='全部'||groupOf(k)===d.group)&&
+   (!d.term||matchesReading(wing?'species':'stickers',k,dict[k],terms)))
+}
+function voiceLine(kind,id){
+ const text=reading(kind,id)
+ return text?'<p class="voice-line">'+html(text)+'</p>':''
+}
+function wingStory(p){
+ return [reading('damage',p.damage),p.damage!=='none'&&reading('materials',p.repair)].filter(Boolean).join(' · ')
+}
+function letterPrompts(p){
+ const parts=new Set(p.items.map(o=>o.kind))
+ if(p.repair==='manual')for(const [k] of p.patch)if(Object.hasOwn(stickers,k))parts.add(k)
+ for(const n of p.botanyFlowers||[])if(p.repair!=='leaves')parts.add('p_florets_'+n)
+ for(const n of p.botanyLeaves||[])if(p.repair!=='flowers')parts.add('p_foliage_'+n)
+ const pairs=[[speciesInfo[p.species][0],reading('species',p.species)],['翅面',wingStory(p)],
+   ...Array.from(parts,k=>[stickers[k],reading('stickers',k)]),[paper[p.paper],reading('paper',p.paper)]]
+ return '<details class="letter-prompts"><summary>回看选材的寓意</summary><dl>'+pairs.map(([k,v])=>'<dt>'+html(k)+'</dt><dd>'+html(v)+'</dd>').join('')+'</dl><p>蝶笺原创，供你落笔时参考。只把亲手写下的话留在背面。</p></details>'
 }
 function listTiles(group,scroll=false){
  const wing=group==='wing',d=drawers[group],dict=wing?speciesInfo:stickerInfo
- const terms=d.term.trim().toLowerCase().split(/\s+/)
- const ids=(wing?wingKeys:trinkets).filter(k=>(d.group==='全部'||groupOf(k)===d.group)&&terms.every(t=>(dict[k].join(' ')+' '+k).toLowerCase().includes(t)))
+ const ids=drawerMatches(group)
  const total=ids.length,end=Math.max(1,Math.ceil(total/12))
  d.page=cut(d.page,0,end-1)
  const picks=ids.slice(d.page*12,d.page*12+12)
  const arrow=(side,iconId,disabled)=>'<button class="turn-page" aria-label="'+(side>0?'下一页':'上一页')+'" data-action="page:'+side+'" '+(disabled?'disabled':'')+'>'+icon(iconId)+'</button>'
- const count='<div class="row pagecount"><span>'+total+' '+(wing?'款蝶形':'件饰物')+'</span><div>'+arrow(-1,'prev',!d.page)+'<span>'+(d.page+1)+' / '+end+'</span>'+arrow(1,'next',d.page>=end-1)+'</div></div>'
- $('#drawer').innerHTML=count+(picks.length?'<div class="picks '+group+'">'+picks.map(k=>'<button data-action="'+(wing?'set:species:':'add:')+k+'" class="pick swatch" title="'+html(dict[k][0])+'" aria-label="'+(wing?'选择':'添加')+html(dict[k][0])+'" aria-pressed="'+(wing&&piece?.species===k)+'">'+thumb(group,k)+'<span>'+html(dict[k][0])+'</span></button>').join('')+'</div>':'<div class="empty">没找到，换个词试试。</div>')
+ const count='<div class="row pagecount"><span>'+total+' '+(wing?'款蝶形':'件饰物')+'</span><button type="button" class="voice-toggle" aria-pressed="'+!!d.poetry+'" data-action="poetry">'+(d.poetry?'看图鉴':wing?'读蝶语':'看寓意')+'</button><div>'+arrow(-1,'prev',!d.page)+'<span>'+(d.page+1)+' / '+end+'</span>'+arrow(1,'next',d.page>=end-1)+'</div></div>'
+ const words=wing?['告白','重逢','温柔','陪伴','想念','守护','自由','相遇','心动','勇气','新生','纪念','约定','祝福','修复','珍惜','分享']:['约定','陪伴','想念','守护','心动','祝福','勇气','重逢']
+ const strip=d.poetry?'<div class="voice-words" aria-label="按心意查找">'+words.map(w=>'<button type="button" data-action="feeling:'+w+'" aria-pressed="'+(w===d.term)+'">'+w+'</button>').join('')+'</div>':''
+ const cards=picks.map(k=>{
+   const name=html(dict[k][0]),meaning=html(reading(wing?'species':'stickers',k))
+   const hint=d.poetry?meaning:wing?meaning.split(' · ')[0]:''
+   return '<button data-action="'+(wing?'set:species:':'add:')+k+'" class="pick swatch" title="'+name+' · '+meaning+'" aria-label="'+(wing?'选择':'添加')+name+'，'+meaning+'" aria-pressed="'+(wing&&piece?.species===k)+'">'+thumb(group,k)+'<span class="voice-caption">'+name+(hint?'<small>'+hint+'</small>':'')+'</span></button>'
+ }).join('')
+ $('#drawer').innerHTML=count+strip+(cards?'<div class="picks '+group+(d.poetry?' voice-list':'')+'">'+cards+'</div>':'<div class="empty">没找到，换个词试试。</div>')+
+   (d.poetry?'<p class="voice-credit">蝶笺原创寓意 · 你也可以赋予它自己的故事。</p>':'')
  decorate($('#drawer'))
  if(scroll)$('#options').scrollTop=0
 }
@@ -481,7 +511,7 @@ function repairPanel(){
  const current=piece.repair,manual=current==='manual',auto=current==='pave'||current==='crystal'||isBotanical(current)
  const intro=manual?piece.patch.length+' 枚拼片':current==='none'?'从一枚开始':materials[current]
  const singles='<div class="picks material">'+Object.entries(takeOne).map(([id,label])=>'<button type="button" class="pick swatch" data-action="place:'+id+'">'+thumb('material',id)+'<span>'+label+'</span></button>').join('')+'</div>'
- return '<div class="breaks"><div class="row plate-caption"><h2>选择翅面</h2><i>Restoration</i></div>'+wingChoices()+'</div>'+
+ return '<div class="breaks"><div class="row plate-caption"><h2>选择翅面</h2><i>Restoration</i></div>'+wingChoices()+'</div><p class="voice-line">'+html(wingStory(piece))+'</p>'+
    '<div class="hand-row">'+btn('place','手工补翅','primary','pen')+'<span>'+intro+'</span></div>'+
    line(manual&&piece.patch.some(([k])=>k.startsWith('wire_'))?'点「手工补翅」逐枚移动花叶和钻石。切换缺口会替换拼片，可撤销。':manual?'点「手工补翅」继续调整。更换缺口或重新铺底会替换当前拼片，可撤销。':'在翅面上轻点放一枚，或用画笔铺一串。')+
    (auto?((current==='pave'||current==='crystal')?stonePanel():gardenPanel()):'')+
@@ -507,18 +537,18 @@ function options(){
  $('.object').classList.toggle('arranging',!flipped&&section===2)
  if(section===0){
  const n=speciesInfo[piece.species]
- el.innerHTML='<div class="row plate-caption"><div><h2>'+html(n[0])+'</h2><i>'+html(n[3]|| (piece.species.startsWith('m_')?'Macro study':n[1]))+'</i></div><button type="button" class="edition-link" data-action="new">＋ 新作</button></div>'+silverTray()+(piece.repair==='manual'?'<div class="row study">'+btn('place','调整 '+piece.patch.length+' 枚拼片','quiet','pen')+btn('set:damage:none','还原完整蝶','quiet','undo')+'</div>':'')+slider('scale','大小',piece.scale,.52,1.12,.01)+shelf('wing')
+ el.innerHTML='<div class="row plate-caption"><div><h2>'+html(n[0])+'</h2><i>'+html(n[3]|| (piece.species.startsWith('m_')?'Macro study':n[1]))+'</i></div><button type="button" class="edition-link" data-action="new">＋ 新作</button></div>'+voiceLine('species',piece.species)+silverTray()+(piece.repair==='manual'?'<div class="row study">'+btn('place','调整 '+piece.patch.length+' 枚拼片','quiet','pen')+btn('set:damage:none','还原完整蝶','quiet','undo')+'</div>':'')+slider('scale','大小',piece.scale,.52,1.12,.01)+shelf('wing')
  }else if(section===1){
  el.innerHTML=repairPanel()
  }else if(section===2){
  const a=piece.items[selected]
  el.innerHTML='<div class="row plate-caption"><h2>饰物</h2><span>'+trinkets.length+' 件 · 已放 '+piece.items.length+' / 16</span></div>'+
  (piece.items.length?'<div class="layers">'+piece.items.map((e,i)=>'<button class="pick" aria-pressed="'+(i===selected)+'" data-action="layer:'+i+'">'+(i+1)+' '+stickers[e.kind]+'</button>').join('')+'</div>':'')+
- (a?'<div class="adjust"><div class="row">'+btn('under',a.under?'移到蝶上':'垫在蝶下','quiet')+btn('duplicate','复制','quiet','copy')+btn('remove','移除','quiet','trash')+'</div>'+slider('size','大小',a.size,.04,.72,.01)+slider('angle','转角',a.angle,-360,360,1)+slider('x','横向',a.x,0,1,.01)+slider('y','纵向',a.y,0,1,.01)+'</div>':'')+shelf('sticker')
+ (a?voiceLine('stickers',a.kind)+'<div class="adjust"><div class="row">'+btn('under',a.under?'移到蝶上':'垫在蝶下','quiet')+btn('duplicate','复制','quiet','copy')+btn('remove','移除','quiet','trash')+'</div>'+slider('size','大小',a.size,.04,.72,.01)+slider('angle','转角',a.angle,-360,360,1)+slider('x','横向',a.x,0,1,.01)+slider('y','纵向',a.y,0,1,.01)+'</div>':'')+shelf('sticker')
  }else if(section===3){
- el.innerHTML='<h2>装裱与题名</h2><label>作品名'+input('title','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label><h3>正面题签</h3>'+choices('caption',captions)+'<h3>衬底</h3>'+choices('paper',piece.frame==='minuit'?{...paper,night:'夜蓝丝绒'}:paper,'paper')+'<h3>相框</h3>'+choices('frame',frames,'frame')+line(piece.frame==='minuit'?'选「夜蓝丝绒」可使用月影银框的绒面衬底。':piece.frame==='auto'?'按蝶色和修补材料选了「'+frames[selectFrame(piece)]+'」。':'完成时保留这只相框。')
+ el.innerHTML='<h2>装裱与题名</h2><label>作品名'+input('title','给蝴蝶起个名字',28,piece.title==='无题'?'':piece.title)+'</label><h3>正面题签</h3>'+choices('caption',captions)+'<h3>衬底</h3>'+choices('paper',piece.frame==='minuit'?{...paper,night:'夜蓝丝绒'}:paper,'paper')+voiceLine('paper',piece.paper)+'<h3>相框</h3>'+choices('frame',frames,'frame')+voiceLine('frames',selectFrame(piece))+line(piece.frame==='minuit'?'选「夜蓝丝绒」可使用月影银框的绒面衬底。':piece.frame==='auto'?'按蝶色和修补材料选了「'+frames[selectFrame(piece)]+'」。':'完成时保留这只相框。')
  }else{
- el.innerHTML='<h2>背面的信</h2>'+line('背面会随你落笔更新。点「翻回」看正面。')+'<label>想写的话'+area('note','留一句只有收信人懂的话…',120,piece.note)+'</label><label>落款'+input('signature','你的名字或小机的名字',18,piece.signature)+'</label>'+choices('ink',ink)+'<div class="row"><h3>亲笔签绘</h3>'+btn('erase','清空笔迹','quiet')+'</div><canvas id="pen" width="860" height="232" aria-label="在这里手写签名或画画"></canvas>'+line('在上方空白处手写或涂鸦，参展时背面默认私藏。')
+ el.innerHTML='<h2>背面的信</h2>'+line('背面会随你落笔更新。点「翻回」看正面。')+letterPrompts(piece)+'<label>想写的话'+area('note','留一句只有收信人懂的话…',120,piece.note)+'</label><label>落款'+input('signature','你的名字或小机的名字',18,piece.signature)+'</label>'+choices('ink',ink)+'<div class="row"><h3>亲笔签绘</h3>'+btn('erase','清空笔迹','quiet')+'</div><canvas id="pen" width="860" height="232" aria-label="在这里手写签名或画画"></canvas>'+line('在上方空白处手写或涂鸦，参展时背面默认私藏。')
  handwriting()
  }
  decorate(el)
@@ -917,6 +947,20 @@ async function handle(key){
  }
  case 'tab':setTab(Number(k));break
  case 'page':{const group=section===0?'wing':'sticker';drawers[group].page+=+k;listTiles(group,true);break}
+ case 'poetry':{
+   const group=section===0?'wing':'sticker',d=drawers[group]
+   d.poetry=!d.poetry;listTiles(group)
+   $('#drawer .voice-toggle')?.focus({preventScroll:true})
+   break
+ }
+ case 'feeling':{
+   const input=$('#lookup')
+   input.value=input.value===k?'':k
+   input.oninput({target:input})
+   const chosen=$('#drawer .voice-words [aria-pressed=true]')
+   if(chosen)chosen.parentElement.scrollLeft=chosen.offsetLeft-16
+   break
+ }
  case 'filter':{const group=section===0?'wing':'sticker',d=drawers[group];d.page=0;d.group=k;d.term='';$('#lookup').value='';for(const t of $$('.filters button'))t.classList.toggle('active',t.dataset.action==='filter:'+k);listTiles(group);break}
  case 'surprise':surprise();break
  case 'place':await place(k);break
@@ -939,9 +983,10 @@ async function handle(key){
  case 'resetplant':updateArt(k,[]);break
  case 'scatter':updateArt('paveSeed',((piece.paveSeed||0)+1+Math.floor(Math.random()*999999))%1000000);break
  case 'undo':if(hist.length){piece=hist.pop();selected=-1;reveal(piece.species);options();changed()}break
- case 'random':{const group=section===0?'wing':'sticker',d=drawers[group]
- const keys=(section===0?wingKeys:trinkets).filter(k=>(d.group==='全部'||groupOf(k)===d.group)&&(!d.term||JSON.stringify(speciesInfo[k]||stickerInfo[k]).includes(d.term)))
- const k=chooseNew(keys.length?keys:(section===0?wingKeys:trinkets))
+ case 'random':{const group=section===0?'wing':'sticker'
+ const keys=drawerMatches(group)
+ if(!keys.length)return toast('换个词，再试试。')
+ const k=chooseNew(keys)
  if(!piece)await begin(k)
  else if(section===0){reveal(k);updateArt('species',k)}else addItem(k);break}
  case 'set':if(k==='species'&&!piece)await begin(v);else updateArt(k,v);break
@@ -1015,6 +1060,7 @@ async function route(){
  }
  if(sample==='gallery')return gallery()
  if(sample==='wall')return gallery('all',true)
+ if(sample==='meanings')return home(false,true)
  if(sample==='workbench'){
    history.replaceState(history.state,'',location.pathname+location.search)
    return home(true)

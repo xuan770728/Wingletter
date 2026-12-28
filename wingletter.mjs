@@ -20,6 +20,7 @@ const help = `蝶笺 · Wingletter
   node wingletter.mjs link <配方.json|->
   node wingletter.mjs render <配方.json|-> <新目录> [--size 2400] [--font 中文字体文件]
 
+用 node wingletter.mjs list 重逢 --kind species 按蝶语选蝶。inspire 有配套 meanings，list 的每项可含 meaning。
 list 的 --kind 也可用 paper、frames、captions、damage、materials、ink、paveSize、paveTone、paveStyle、botanySize、botanyPalette、botanyStyle。
 默认用 link 输出原站观赏台网址，直接作为可点击的 Markdown 链接私下送出。可通过标准输入 - 传入配方。
 render 可另写离线附件和配方。生成 work-link.txt 时，先把其中网址作为可点击链接发给用户。
@@ -53,7 +54,7 @@ function parse(args, allowed) {
   return { rest, flags };
 }
 
-function list(model, args) {
+function list(model, args, language) {
   const { rest, flags } = parse(args, ["kind", "limit", "offset", "query"]);
   if (rest.length > 1 || (rest.length && flags.has("query"))) fail("请只给一个查询词，可用空格分隔关键词。");
   const kind = flags.get("kind") || "all";
@@ -70,8 +71,9 @@ function list(model, args) {
       const info = type === "species" ? model.speciesInfo?.[id] :
         type === "stickers" ? model.stickerInfo?.[id] : null;
       const row = { kind: type, id, info: info ?? item };
-      const haystack = (id + " " + JSON.stringify(row.info)).normalize("NFKC").toLowerCase();
-      if (query.every((term) => haystack.includes(term))) rows.push(row);
+      const meaning = language.reading(type,id);
+      if (meaning) row.meaning = meaning;
+      if (language.matchesReading(type,id,row.info,query)) rows.push(row);
     }
   }
   const matches = rows.slice(offset, offset + limit);
@@ -249,7 +251,9 @@ async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command || command === "--help" || command === "-h" || command === "help") return console.log(help);
   const model = await import(new URL("./public/model.mjs",project));
+  const meanings = () => import(new URL("./public/meanings.mjs",project));
   if (command === "inspire") {
+    const {reading} = await meanings();
     const sample=(table,n,pred=()=>true)=>{
       const pool=Object.entries(table).filter(([id])=>pred(id))
       const out={}
@@ -265,9 +269,15 @@ async function main() {
       paper:model.paper,damage:model.damage,repair:model.materials,ink:model.ink,paveSize:model.paveSize,paveTone:model.paveTone,paveStyle:model.paveStyle,
       botanySize:model.botanySize,botanyPalette:model.botanyPalette,botanyStyle:model.botanyStyle
     }
+    tray.meanings = {};
+    for (const [kind,collection] of Object.entries(tray)) {
+      const type = ({frame:"frames",repair:"materials"})[kind] || kind;
+      const entries = Object.keys(collection).map(id => [id,reading(type,id)]).filter(([,text])=>text);
+      if(entries.length)tray.meanings[kind]=Object.fromEntries(entries);
+    }
     return console.log(JSON.stringify(tray))
   }
-  if (command === "list") return list(model, args);
+  if (command === "list") return list(model, args, await meanings());
   if (command === "link") {
     if(args.length!==1)fail("请提供一个配方文件或标准输入。");
     const piece=await readPiece(args[0],model);

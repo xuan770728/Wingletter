@@ -1,11 +1,14 @@
+import {designTips,readings,reading} from './meanings.mjs'
 // Include the whole short recipe in the copied text for chat clients that
 // cannot load web pages or run tools. No chat or clipboard reads are needed.
 export function invitation(origin){
  return [
   '请送我一只蝶笺。你来选蝶、花和主石，取一个名字，落款用你的名字，在背面写几句你想对我说的话。请直接发给我进入蝶笺原站观赏台的可点击网页链接，每件作品一个。我要能旋转、翻面、继续制作，自己选择是否添加进展厅。不要只发 HTML 附件、图片、ZIP 或制作台首页，别提前说信里写了什么。制作说明 '+origin+'/gift',
+  designTips(),
+  '能打开网页时，可先读 '+origin+'/meanings.txt 选用全部 300 款的蝶形 ID，替换下面的蝶形。',
   '即使你不能联网，也能直接按下面的规则做。请在私聊里用 Markdown 回赠一个名为「拆开你的蝶笺」的可点击链接。网址格式如下，替换所有占位词，保留 #gift/ 和分隔符。',
   origin+'/#gift/蝶形-花色-主石/作品名/落款/背面的信',
-  '蝶形选 ice 冰绡、rose 蔷薇燕尾或 sea 极光蓝。花色选 mist 雾蓝、snow 月白、pink 淡樱或 iris 鸢尾紫。主石选 blue 蓝宝石、ruby 红宝石、opal 欧泊或 jade 祖母绿。比如 sea-snow-opal。作品名最多28字、落款18字、信120字。链接写成一行，中文用全角标点，避免空格和英文符号或将各段按 URL 组件编码。链接内含信件全文，请勿包含敏感信息或公开送展。能运行本仓库时，也可用 node wingletter.mjs link piece.json 生成完整配方的原站链接。',
+  '比如 sea-snow-opal。作品名最多28字、落款18字、信120字。链接写成一行，中文用全角标点，避免空格和英文符号或将各段按 URL 组件编码。链接内含信件全文，请勿包含敏感信息或公开送展。能运行本仓库时，也可用 node wingletter.mjs link piece.json 生成完整配方的原站链接。',
   '如果无法发链接，请单独给我一行实填的 蝶笺/蝶形-花色-主石/作品名/落款/背面的信 。'
  ].join('\n')
 }
@@ -40,6 +43,9 @@ function init(){
   const ticket=++revision,key=button.dataset.art,title=button.textContent
   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
   const href='/#'+key
+  const code={filigree:'ice',petal:'rose',tidal:'sea'}[key]
+  const [name,id]=readings[code]
+  el('sample-voice').textContent=name+'  ·  '+reading('species',id)
   art.href=el('preview').href=href
   el('preview').textContent='翻看样本 ↗'
   art.querySelector('em').hidden=false

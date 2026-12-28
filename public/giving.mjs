@@ -1,10 +1,11 @@
 // A gift travels entirely in the URL fragment. No recipient identity, gallery
 // credentials, redirects, network lookups or executable markup in this format.
-import {normalize} from './model.mjs'
+import {normalize,speciesInfo} from './model.mjs'
+import {colors,jewels,finishes,readings} from './meanings.mjs'
 import {studies,decode} from './letters.mjs'
 
 const wings={ice:'filigree',rose:'petal',sea:'tidal'}
-const cuts={blue:'o_sapphire',ruby:'o_ruby',opal:'o_opal',jade:'o_emerald'}
+const cuts=Object.fromEntries(Object.entries(jewels).map(([key,entry])=>[key,entry[2]]))
 // Each palette has several different exposures of small blossoms and large
 // flower heads. Leave the buds, silver veins and diamond seats in place.
 const palettes={
@@ -19,12 +20,36 @@ const field=s=>{
  try{return decodeURIComponent(s).trim()}catch{fail()}
 }
 export function composeGift(design,title,signature,note){
- const parts=design.toLowerCase().split('-')
- const [wing,palette,gem]=parts
- if(!Object.hasOwn(wings,wing)||!(parts.length===1||
-    (parts.length===3&&Object.hasOwn(palettes,palette)&&Object.hasOwn(cuts,gem))))fail()
+ // Decode from the right. A scientific ID can itself contain a hyphen.
+ const key=design.toLowerCase()
+ let wing=key,palette,gem,finish
+ if(!Object.hasOwn(wings,key)){
+  const parts=key.split('-')
+  if(Object.hasOwn(finishes,parts.at(-1)))finish=parts.pop()
+  gem=parts.pop()
+  palette=parts.pop()
+  wing=parts.join('-')
+  if(!Object.hasOwn(palettes,palette)||!Object.hasOwn(cuts,gem))fail()
+ }
+ const species=Object.hasOwn(readings,wing)?readings[wing][1]:wing
+ if(!Object.hasOwn(speciesInfo,species)||!title||!signature||!note)fail()
+ // The three original silhouettes keep their fitted wirework exactly as sent.
+ // For other wings use the actual silhouette and a small flower-and-gem spray.
+ if(finish||!Object.hasOwn(wings,wing)){
+  const [, ,flower,botanyPalette]=colors[palette]
+  const repair=finish==='garden'?'garden':finish==='gold'?'gold':'none'
+  const damage=finish==='garden'?'right':finish==='gold'||finish==='space'?'rb':'none'
+  return normalize({species,title,signature,note,repair,damage,frame:'minuit',paper:'night',ink:'blue',scale:.91,
+    botanyPalette,botanyFlowers:[flower],botanyLeaves:[9,11],botanySize:'medium',botanyStyle:'full',
+    items:[
+     {kind:'p_foliage_11',x:.806,y:.696,size:.17,angle:28,under:true},
+     {kind:'p_foliage_9',x:.701,y:.794,size:.15,angle:-112,under:true},
+     {kind:'p_florets_'+flower,x:.762,y:.758,size:.122,angle:-19},
+     {kind:'p_florets_'+flower,x:.813,y:.721,size:.071,angle:25},
+     {kind:cuts[gem],x:.729,y:.788,size:.065,angle:17}
+    ]})
+ }
  const sample=studies[wings[wing]]
- if(!title||!signature||!note)fail()
  // Vary the petal rotation and the sparkle of each stone deterministically.
  // Nothing in an incoming link is written to the example or to a draft.
  let state=17

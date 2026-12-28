@@ -1,0 +1,671 @@
+蝶笺 · 蝶语图鉴
+
+每句都是蝶笺的原创诠释。可以借用，也可以按你们的故事另作解释。蝶名含艺术命名，物种插画不作自然鉴定。
+
+蝶笺原创蝶语，供创作参考。先想一件你确实知道的小事，或一句此刻想说的话。没有共同经历就写眼前的祝愿，不编造回忆。选一种心意贯穿蝶、花、宝石和翅面。
+蝶形可选 ice 冰绡闪蝶（温柔 · 我把最柔软的自己交给了你。）、rose 蔷薇燕尾（告白 · 我爱你，也甘愿为你生出软肋。）、sea 极光蓝闪蝶（勇气 · 穿越漫长黑夜，依然选择奔向你。）、m_10_0 月白闪蝶（陪伴 · 有些爱不必宣之于口，却从未离开。）、m_6_1 霜紫闪蝶（重逢 · 即使重新相遇一万次，我也会认出你。）、m_4_0 琥珀透翅（纪念 · 愿时间将我们相爱的这一刻永久封存。）、p_abyss_10 极夜星团（守护 · 在无人知晓的黑暗里，我始终爱你。）、m_mint 月神蛾（相遇 · 明知生命短暂，仍愿用尽一生赴约。）。月神蛾是蛾类，仅在接受蛾类时选。
+花色 mist 雾蓝·想念与记得、snow 月白·安心陪伴、pink 淡樱·初见的心动、iris 鸢尾紫·盼望重逢。主石 blue 蓝宝石·长久守约、ruby 红宝石·热烈告白、opal 欧泊·珍爱每一面、jade 祖母绿·一起生长。
+可在主石后追加一项翅面，如 sea-snow-opal-whole。whole 完整，欣赏本来的你、gold 金缮，珍惜修复的痕迹、garden 花叶补翅，陪伴成长、space 留白，给彼此时间。未追加时，ice、rose、sea 默认用银丝花翼，其他蝶形默认完整。
+在背面的信里用自己的口吻写出一两处选材缘由，联系真实细节，别照抄图鉴或逐项解释。只写成品中确有的材料，不替对方设定伤痛。正面题名和回复都别剧透。
+
+回到 https://wingletter-atelier.xuan770728.chatgpt.site/gift 复制邀请。给 AI 的完整做法见 https://wingletter-atelier.xuan770728.chatgpt.site/llms.txt 。
+回礼网址 https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/作品名/落款/背面的信
+用下方任一蝶形 ID 加上花色、主石代号。例 m_6_1-iris-opal-garden。翅面后缀可省略。题名 28 字、落款 18 字、信 120 字以内，三段分别用 encodeURIComponent 编码。
+请私下发送可点击的观赏链接。网址内含未加密的信件，不写敏感信息。下表饰物和其他字段的 ID 仅用于完整配方。
+
+【蝶形 · 300】
+
+raven　墨羽凤蝶　守护 · 墨色的翅膀，能替你遮一场雨。
+morpho　蓝闪蝶　心动 · 你一转身，蓝色就有了光。
+monarch　帝王蝶　重逢 · 隔着几千里，我也认得回来的路。
+kite　大帛斑蝶　自由 · 一张薄薄的白帛，也能借风过海。
+emerald　翠带凤蝶　相遇 · 那道翠色，划开了寻常的一天。
+apollo　阿波罗绢蝶　勇气 · 雪线之上，也有我的春天。
+tiger　金凤蝶　祝福 · 愿你展开的每一道金边，都朝着太阳。
+peacock　孔雀蛱蝶　心动 · 人群里，我第一眼就望向你。
+lilac　紫蓝灰蝶　想念 · 小小一片蓝，刚好藏进信封。
+p_abyss_1　碧海长尾　自由 · 飞远些，海会替你接住长长的裙摆。
+p_abyss_2　蓝釉　陪伴 · 我想做你每天捧在掌心的那只杯。
+p_abyss_3　白瓷燕尾　约定 · 燕尾分成两笔，写下同一个归期。
+p_abyss_4　火铜夜蝶　勇气 · 夜再长，心里还有一炉火。
+p_abyss_5　蔚蓝　自由 · 把窗推开，今天整片蓝天都归你。
+p_abyss_6　月光石　温柔 · 愿你的夜晚有一盏不刺眼的灯。
+p_abyss_7　紫电　心动 · 只一瞬间，整片夜空都记住了你。
+p_abyss_8　松石薄纱　温柔 · 我愿隔着薄纱，听你慢慢说。
+p_abyss_9　碎金航线　重逢 · 海面碎成金子，照出归航的路。
+p_abyss_10　极夜星团　守护 · 在无人知晓的黑暗里，我始终爱你。
+p_abyss_11　蓝孔雀　告白 · 这一身蓝，只想在你面前展开。
+p_abyss_12　雷雨　陪伴 · 雷声响起来，我陪你数到雨停。
+p_abyss_13　潮汐　想念 · 退潮以后，海还在沙上写你的名字。
+p_abyss_14　琉璃斑　相遇 · 两束光，恰好穿过同一片琉璃。
+p_abyss_15　绿松浪花　重逢 · 每朵浪花都练习过靠岸。
+p_abyss_16　海盐　纪念 · 那天的海风，还留在衣领上。
+p_silk_1　绢雪　温柔 · 落在掌心的雪，我想多留一会儿。
+p_silk_2　银霜玻璃　守护 · 窗上结了霜，屋里的灯还为你亮着。
+p_silk_3　雪松网脉　陪伴 · 一根枝脉挨着一根，走过长冬。
+p_silk_4　红印　约定 · 把说好的明天，盖上一枚红印。
+p_silk_5　棕糖玻璃　温柔 · 心里最硬的那一角，遇见你也化开了。
+p_silk_6　黑蕾丝　告白 · 藏在花边下面的心事，想让你看见。
+p_silk_7　远山青　想念 · 青山尽头，还有一座山叫想你。
+p_silk_8　梨花落　纪念 · 记得那年春天，你肩上落了白。
+p_silk_9　银丝　修复 · 我们一针一线，缝起走散的日子。
+p_silk_10　斑驳　温柔 · 光斑深浅不一，我每一处都喜欢。
+p_silk_11　奶油杏　陪伴 · 把清晨烤暖，分你一半杏香。
+p_silk_12　雾斑眼　守护 · 雾里也有一双眼睛在找你。
+p_silk_13　月晕　想念 · 今晚的月亮，替我多抱你一圈。
+p_silk_14　晨纱　新生 · 掀起晨雾，今天可以重新开始。
+p_silk_15　乳白流苏　自由 · 风一来，所有细小的愿望都起舞。
+p_silk_16　雀斑　温柔 · 连你鼻尖的小斑点，我都数得很认真。
+p_velvet_1　黑樱桃　心动 · 越靠近，越尝得出那一点甜。
+p_velvet_2　朱缎　告白 · 想把你的名字绣在心口。
+p_velvet_3　暮红　陪伴 · 最后一抹红褪去，我还坐在你身边。
+p_velvet_4　绯色尾　心动 · 转角只剩一点红，我却回头了好久。
+p_velvet_5　夜玫瑰　告白 · 今夜开花，想让你第一个知道。
+p_velvet_6　赤线　相遇 · 两段绕远的线，终于打了个结。
+p_velvet_7　霜尖　勇气 · 迎着霜飞，翅尖也会发亮。
+p_velvet_8　红珊瑚　守护 · 慢慢长成一座礁，给你避风的港湾。
+p_velvet_9　橙豹　自由 · 橙色从林子里跑过，谁也拦不住。
+p_velvet_10　柑橘　分享 · 第一瓣橘子，习惯性地留给你。
+p_velvet_11　赭石　陪伴 · 踩着暖褐色的土，陪你走回家。
+p_velvet_12　琥珀斜阳　纪念 · 我把那场日落，留在琥珀里。
+p_velvet_13　火眼　勇气 · 害怕的时候，看看我眼睛里的火。
+p_velvet_14　红丝带　约定 · 这条丝带，系着下次见面的日子。
+p_velvet_15　花火　心动 · 烟火熄灭了，心跳还没有。
+p_velvet_16　红纹　告白 · 一道藏不住的红，沿着翅脉走到你面前。
+p_spring_1　翡翠弧　新生 · 一弯新绿，从冬天的缝隙里探出头。
+p_spring_2　薄荷网　温柔 · 在闷热的午后，给你一口清凉。
+p_spring_3　绿斑　相遇 · 满地落叶里，你是第一点绿。
+p_spring_4　孔雀石　修复 · 岁月一圈一圈，把裂痕养成花纹。
+p_spring_5　嫩芽　新生 · 我们从一枚小小的芽开始。
+p_spring_6　青叶　陪伴 · 我愿做挨着你那一片叶子。
+p_spring_7　森林　自由 · 走进树林，先把喧闹放在外面。
+p_spring_8　大溪地　相遇 · 海的那一边，竟有你在等我。
+p_spring_9　青柠　心动 · 想起你，唇边有一点青涩的酸。
+p_spring_10　蕉叶　守护 · 雨来时，我会把叶子再撑开一点。
+p_spring_11　翠尾　重逢 · 一抹翠色掠过，我就知道春天回来了。
+p_spring_12　苍玉　约定 · 玉色慢慢磨亮，我们也慢慢长久。
+p_spring_13　碧落　自由 · 高处的风，等你亲自去试。
+p_spring_14　青金　守护 · 把夜空里那点金，留给你辨方向。
+p_spring_15　松林　陪伴 · 一棵松和另一棵松，听同一场雪。
+p_spring_16　藤纹　相遇 · 顺着弯弯的藤，我找到了你的窗口。
+p_bloom_1　紫罗兰　想念 · 说不出口的话，有淡淡的紫罗兰香。
+p_bloom_2　月白绶带　约定 · 把今晚的月色系在彼此腕上。
+p_bloom_3　金紫　祝福 · 愿你珍爱的事，也被岁月珍爱。
+p_bloom_4　紫绸　温柔 · 让晚风像绸子一样抚过你的眉头。
+p_bloom_5　桃花尾　心动 · 回眸时，春天拖着一片桃红。
+p_bloom_6　樱色　告白 · 喜欢你这件事，已经开满整棵树。
+p_bloom_7　蔷薇影　想念 · 墙上的花影动了一下，我以为是你。
+p_bloom_8　烟霞　陪伴 · 看天边慢慢变色，不说话也好。
+p_bloom_9　豆沙　温柔 · 给平淡的一天，添一点绵软的甜。
+p_bloom_10　晚樱　重逢 · 春天快过去时，我们还是赶上了花期。
+p_bloom_11　玫瑰石　约定 · 花会谢，这颗石头替它记得。
+p_bloom_12　粉霞　祝福 · 愿你早起赶路时，抬头就有粉霞。
+p_bloom_13　李子　纪念 · 盛夏被我藏进一枚酸甜的果子。
+p_bloom_14　薰衣草　陪伴 · 睡吧，花香会替我陪到天亮。
+p_bloom_15　覆盆子　心动 · 手指染红了，喜欢也露出了痕迹。
+p_bloom_16　鸢尾　相遇 · 沿着紫色花丛，我听见你喊我。
+p_amber_1　金虎　勇气 · 去走自己的山路，脚步可以响一点。
+p_amber_2　琥珀豹　纪念 · 让夏天奔跑的影子，停在这一刻。
+p_amber_3　赤日　告白 · 像正午的太阳，明明白白地喜欢你。
+p_amber_4　猫头鹰　守护 · 你先睡，我替你看一会儿夜色。
+p_amber_5　柠檬　新生 · 酸涩的日子，也能榨成一杯晴天。
+p_amber_6　黄水仙　祝福 · 愿你等的好消息，和春天一起到。
+p_amber_7　黄玉　约定 · 这点温润的金，经得起很长的时间。
+p_amber_8　含羞草　心动 · 靠得太近，我就悄悄合起叶子。
+p_amber_9　树皮　修复 · 每一道旧伤，树都用新的年轮包好。
+p_amber_10　榛果　陪伴 · 入冬以前，我们一起攒些小欢喜。
+p_amber_11　赭叶　自由 · 离开枝头的那天，风带我去远方。
+p_amber_12　焦糖　温柔 · 慢慢熬过苦味，才尝到回甘。
+p_amber_13　蜜糖　告白 · 我的偏爱，甜得一尝就懂。
+p_amber_14　奶茶　陪伴 · 留一杯热的，等你忙完。
+p_amber_15　小麦　祝福 · 愿你认真播下的种子，都有收成。
+p_amber_16　锦秋　纪念 · 那年秋天的颜色，至今一片也没褪。
+m_0_0　蓝缎闪蝶　心动 · 你经过时，暗蓝的绸面忽然亮了。
+m_1_0　青鳞凤蝶　勇气 · 小小鳞片，也敢接住一整束光。
+m_2_0　燕尾凤蝶　重逢 · 从两个方向飞来，在同一个屋檐落脚。
+m_3_0　绿绒鸟翼　自由 · 愿你的双翼比森林更宽。
+m_3_1　碧环凤蝶　约定 · 绕了一圈，还是想把手交给你。
+m_3_2　孔雀斑蝶　守护 · 每一枚眼斑，都为你留着神。
+m_3_3　墨绿尾蝶　想念 · 林子深处，有我没说完的惦记。
+m_4_0　琥珀透翅　纪念 · 愿时间将我们相爱的这一刻永久封存。
+m_4_1　树纹白蝶　陪伴 · 我沿着你的年轮，读过许多个春天。
+m_4_2　珠光闪蝶　温柔 · 你眼里的光，值得被好好捧着。
+m_4_3　雪山绢蝶　勇气 · 越过雪山时，记得停下来看看花。
+m_5_0　红带蛱蝶　相遇 · 红色的线穿过人海，停在我们之间。
+m_5_1　斑纹君主　自由 · 带着故乡的纹路，去很远的地方。
+m_5_2　绯红凤蝶　告白 · 我愿意让这一抹绯红替我先开口。
+m_5_3　长翅邮差　想念 · 见不到你的日子，翅膀就替我送信。
+m_6_0　紫帝蝶　心动 · 换个角度看你，又喜欢了一次。
+m_6_1　霜紫闪蝶　重逢 · 即使重新相遇一万次，我也会认出你。
+m_6_2　琉璃凤蝶　修复 · 让光从拼合的地方透进来。
+m_6_3　高山蓝蝶　自由 · 山顶那一小片蓝，值得我飞很久。
+m_7_0　橙翅长蝶　陪伴 · 把一段长长的午后，晒成橘色。
+m_7_1　柠黄粉蝶　祝福 · 愿你的明天像柠檬花一样清新。
+m_7_2　枯叶蝶　守护 · 合起翅膀，可以安静地藏一会儿。
+m_7_3　霜纹眼蝶　重逢 · 霜落之后，依然一眼认出你。
+m_8_0　蓝盐斑蝶　想念 · 远方的问候里，带一点海盐的味道。
+m_8_1　斑马燕尾　陪伴 · 黑白交替的日子，我们都一起过。
+m_8_2　乳带凤蝶　温柔 · 给每个匆忙的早晨留一点柔软。
+m_8_3　银点蓝蝶　纪念 · 一颗银点，纪念一个舍不得忘的晚上。
+m_9_0　银斑豹蝶　勇气 · 带着一身星光，穿过陌生的林子。
+m_9_1　蓝眼蛱蝶　心动 · 抬眼看我时，湖水泛起了涟漪。
+m_9_2　枭眼蝶　守护 · 安心做梦，夜里有我醒着。
+m_9_3　欧孔雀蝶　告白 · 世界再热闹，我也只向你开屏。
+m_10_0　月白闪蝶　陪伴 · 有些爱不必宣之于口，却从未离开。
+m_10_1　灰尾蝶　想念 · 你走后，暮色在巷尾停了很久。
+m_10_2　桃脉白蝶　心动 · 喜欢悄悄爬上了耳尖。
+m_10_3　金褐绢蝶　约定 · 把平常日子里的金线，织成往后。
+m_blush　蔷薇燕尾　告白 · 我爱你，也甘愿为你生出软肋。
+m_azure　极光蓝闪蝶　勇气 · 穿越漫长黑夜，依然选择奔向你。
+m_frost　冰绡闪蝶　温柔 · 我把最柔软的自己交给了你。
+m_mint　月神蛾　相遇 · 明知生命短暂，仍愿用尽一生赴约。
+b_papilio_xuthus　柑橘凤蝶　相遇 · 那天阳光很好，手上有柑橘的香气。
+b_papilio_demoleus　达摩凤蝶　勇气 · 跌落几次，也还愿意试着飞。
+b_papilio_helenus　玉斑凤蝶　珍惜 · 给你的信，我用一片玉做印。
+b_papilio_polytes　玉带凤蝶　约定 · 一条玉带，把两头的牵挂连起来。
+b_papilio_memnon　美凤蝶　祝福 · 愿你自在地喜欢镜子里的自己。
+b_papilio_paris　巴黎翠凤蝶　心动 · 有你经过，连街角的绿都格外明亮。
+b_papilio_bianor　碧凤蝶　新生 · 雨洗过的碧色，像我们新的开始。
+b_papilio_clytia　斑凤蝶　纪念 · 这些小小的斑纹，是一路上的停靠站。
+b_papilio_agestor　褐斑凤蝶　陪伴 · 褐色的旧木椅，还留着两个人的位置。
+b_graphium_agamemnon　统帅青凤蝶　勇气 · 愿意先迈出那一步，为我们探路。
+b_graphium_sarpedon　青凤蝶　相遇 · 那一闪的青，叫我记住了整座花园。
+b_graphium_cloanthus　宽带青凤蝶　守护 · 给你留一条足够宽的回家路。
+b_graphium_doson　木兰青凤蝶　温柔 · 早春第一朵木兰，开给还没睡醒的你。
+b_graphium_antiphates　绿凤蝶　自由 · 去吧，绿荫会一路跟着你。
+b_graphium_weiskei　紫斑青凤蝶　心动 · 平静的青里，跳出一小点紫。
+b_troides_helena　裳凤蝶　告白 · 盛装出席，只为听你喊我的名字。
+b_troides_aeacus　金裳凤蝶　祝福 · 愿你披着自己的光，去喜欢的地方。
+b_papilio_blumei　碧带凤蝶　约定 · 你走过的河湾，我会在下游等。
+b_papilio_ulysses　尤利西斯凤蝶　重逢 · 漂泊的故事，最后一页写着归来。
+b_ornithoptera_euphorion　凯恩斯鸟翼蝶　自由 · 让翅膀量一量雨林有多宽。
+b_ornithoptera_richmondia　里士满鸟翼蝶　守护 · 愿你总有一片可以落脚的林地。
+b_cressida_cressida　红斑绢凤蝶　珍惜 · 白绢上的一粒红，像我藏好的心事。
+b_papilio_aegeus　果园凤蝶　陪伴 · 一起看青涩的果子慢慢变甜。
+b_papilio_anactus　澳洲格斑凤蝶　纪念 · 把一起走过的路，折成小小的格子。
+b_papilio_dardanus　非洲多型凤蝶　温柔 · 你有多少种模样，我就有多少次惊喜。
+b_papilio_nireus　非洲绿带凤蝶　重逢 · 穿过旱季的绿带，终于通向你的家。
+b_papilio_demodocus　非洲柑橘凤蝶　想念 · 剥开一颗橘子，忽然想念遥远的夏天。
+b_graphium_antheus　非洲条剑凤蝶　勇气 · 让犹豫留在身后，朝想去的地方飞。
+b_papilio_glaucus　东部虎凤蝶　自由 · 我的斑纹由我带往下一片大陆。
+b_papilio_polyxenes　北美黑凤蝶　守护 · 天色暗下来的时候，跟着我的翅影走。
+b_papilio_troilus　北美香木凤蝶　想念 · 木香从信纸里跑出来，带我回到旧屋。
+b_papilio_cresphontes　北美巨凤蝶　祝福 · 愿你有大大的翅膀，也有小小的安稳。
+b_battus_philenor　管藤凤蝶　陪伴 · 顺着一根藤，我们一起慢慢往上爬。
+b_parides_sesostris　绿斑美凤蝶　新生 · 石头的缝里，也能冒出一抹绿。
+b_parides_iphidamas　红带美凤蝶　告白 · 让你读懂我这道醒目的红。
+b_papilio_anchisiades　红斑美洲凤蝶　心动 · 隔着海，我的心也为你跳了一拍。
+b_eurema_hecabe　宽边黄粉蝶　温柔 · 给阴天镶一道暖黄的边。
+b_delias_hyparete　优越斑粉蝶　珍惜 · 在万千花斑里，偏爱你这一枚。
+b_delias_pasithoe　报喜斑粉蝶　祝福 · 第一个好消息，想先说给你听。
+b_delias_belladonna　艳妇斑粉蝶　自由 · 今天想穿什么颜色，都听自己的。
+b_hebomoia_glaucippe　鹤顶粉蝶　告白 · 轻轻低头，让你看见那一点红。
+b_leptosia_nina　纤粉蝶　温柔 · 薄翼承得起露水，也接得住你的叹息。
+b_appias_lyncida　灵奇尖粉蝶　勇气 · 试着越过那道尖尖的山脊。
+b_cepora_nerissa　黑脉园粉蝶　约定 · 黑色的笔画，把白纸写成了我们的家。
+b_catopsilia_pomona　迁粉蝶　重逢 · 每次迁徙，都给归来留一个方向。
+b_colias_erate　斑缘豆粉蝶　陪伴 · 豆花开了，我们的日常也结了荚。
+b_pieris_brassicae　欧洲粉蝶　相遇 · 在一片白花里，恰好并肩停下。
+b_pieris_rapae　菜粉蝶　陪伴 · 一起买菜回家的路也值得记住。
+b_pieris_napi　暗脉粉蝶　守护 · 那些藏在背面的脉络，悄悄托住你。
+b_gonepteryx_rhamni　鼠李钩粉蝶　新生 · 第一缕暖风捎来开春的消息。
+b_aporia_crataegi　绢粉蝶　温柔 · 白绢很轻，够替你拭去一滴泪。
+b_anthocharis_cardamines　红襟粉蝶　心动 · 一句喜欢，红到了衣襟。
+b_colias_croceus　橙黄豆粉蝶　分享 · 把一整个晴天掰成橙黄的两半。
+b_colias_eurytheme　北美橙豆粉蝶　想念 · 远处的橙色，和你窗前的灯一样。
+b_zerene_cesonia　犬面粉蝶　陪伴 · 听见熟悉的脚步，就想跑去门口。
+b_phoebis_sennae　美洲无云粉蝶　自由 · 愿你头顶有一整片无云的天空。
+b_phoebis_philea　美洲橙翅粉蝶　祝福 · 愿每一次出发都赶上清晨的太阳。
+b_colotis_danae　非洲朱顶粉蝶　勇气 · 顶着一点红，试着站到光里。
+b_colotis_auxo　非洲金顶粉蝶　珍惜 · 你低头的瞬间，头顶落满金光。
+b_belenois_aurota　褐脉粉蝶　约定 · 把日子写进褐色细线，一直写下去。
+b_mylothris_agathina　非洲点缘粉蝶　纪念 · 沿着翅膀的边缘，数我们见过的星星。
+b_delias_nigrina　澳洲红带斑粉蝶　重逢 · 看见那条红丝带，就知道你来接我了。
+b_delias_aganippe　澳洲林粉蝶　守护 · 枝叶最密的地方，给你留了一块阴凉。
+b_curetis_acuta　尖翅银灰蝶　自由 · 翅尖一闪，便把银光带出山谷。
+b_rapala_manea　麻燕灰蝶　相遇 · 两只小燕子借住在同一场春雨里。
+b_tajuria_cippus　双尾灰蝶　约定 · 两条尾线，各牵着一端的思念。
+b_spindasis_lohita　银线灰蝶　想念 · 月亮抽出一根银线，送到你枕边。
+b_jamides_bochus　雅灰蝶　温柔 · 你轻声说话时，整个房间都安静下来。
+b_lampides_boeticus　亮灰蝶　心动 · 灰扑扑的日子，被你轻轻点亮。
+b_thecla_betulae　桦树线灰蝶　纪念 · 在白桦树旁，记下你第一次回头的样子。
+b_callophrys_rubi　绿灰蝶　新生 · 旧墙下，那一寸新绿归我们了。
+b_lycaena_phlaeas　小红灰蝶　告白 · 我有小小的胆量，够说一次喜欢。
+b_lycaena_dispar　橙灰蝶　分享 · 手心这一点暖橙，分给你过冬。
+b_polyommatus_icarus　普通蓝灰蝶　陪伴 · 多平常的一天，因为有你而泛蓝。
+b_glaucopsyche_lygdamus　北美银蓝灰蝶　重逢 · 河两岸的银蓝色，终于汇在一起。
+b_lycaena_helloides　北美紫铜灰蝶　珍惜 · 铜色渐深，那一层紫光还在。
+b_zemeros_flegyas　波蚬蝶　想念 · 风吹起的每一道波纹，都朝你去。
+b_hamearis_lucina　橙红斑蚬蝶　心动 · 一粒橙红，点燃了整个下午。
+b_rhetus_arcius　蓝尾蚬蝶　重逢 · 别在路口走开，蓝色的尾灯是我。
+b_pyrgus_malvae　锦葵花弄蝶　相遇 · 同一朵锦葵，收留了两位赶路的客人。
+b_ochlodes_sylvanus　锈斑弄蝶　纪念 · 锈色斑斑的门，记得我们怎样敲过。
+b_erynnis_tages　丁弄蝶　约定 · 我们在路分岔的地方定下了下一站。
+b_thymelicus_sylvestris　黄弄蝶　祝福 · 一点活泼的黄，送给需要打气的你。
+b_parantica_aglea　绢斑蝶　温柔 · 把急着说的话，裹进慢慢展开的绢里。
+b_parantica_sita　大绢斑蝶　守护 · 展开大大的白帆，替你挡住风浪。
+b_tirumala_limniace　青斑蝶　陪伴 · 青色的脚印，陪你走过每一程。
+b_danaus_genutia　虎斑蝶　勇气 · 柔软的身体，也可以披上虎纹。
+b_danaus_chrysippus　金斑蝶　祝福 · 把金色的好运一粒粒装进口袋。
+b_euploea_mulciber　异型紫斑蝶　自由 · 相同的名字，也可以有不同的活法。
+b_euploea_core　幻紫斑蝶　心动 · 只因你换了个角度，世界忽然泛紫。
+b_polyura_athamas　窄斑凤尾蛱蝶　重逢 · 穿过窄窄的巷口，终于看见了你。
+b_polyura_eudamippus　大二尾蛱蝶　自由 · 各自走一段路，再坐下交换远方。
+b_charaxes_bernardus　白带螯蛱蝶　守护 · 我会稳稳握住那条抛过来的白丝带。
+b_lethe_confusa　白带黛眼蝶　温柔 · 眼里的倦意，可以在我这里歇一歇。
+b_ypthima_baldus　矍眼蝶　相遇 · 对上眼睛的那秒，连风也停住。
+b_cethosia_biblis　红锯蛱蝶　修复 · 我们慢慢磨平说过的那些尖锐的话。
+b_cupha_erymanthis　黄襟蛱蝶　陪伴 · 降温的日子，给你围上晒暖的围巾。
+b_neptis_hylas　中环蛱蝶　约定 · 在日常的小事里，把一个圆画完。
+b_athyma_cama　双色带蛱蝶　陪伴 · 两条颜色不同的路，也能并肩走很远。
+b_euthalia_lubentina　红斑翠蛱蝶　心动 · 翠色深处，有一颗悄悄跳动的红心。
+b_cyrestis_thyodamas　网丝蛱蝶　修复 · 断掉的网丝，可以从第一根重新织起。
+b_junonia_orithya　翠蓝眼蛱蝶　想念 · 想起你的眼睛，就看见一池蓝绿。
+b_junonia_hierta　黄裳眼蛱蝶　祝福 · 愿你眼里常有丰收时节的金黄。
+b_junonia_almana　美眼蛱蝶　珍惜 · 你看世界的样子，恰好是我最喜欢的风景。
+b_junonia_lemonias　蛇眼蛱蝶　勇气 · 直视那些曾经让我害怕的事。
+b_hypolimnas_bolina　幻紫斑蛱蝶　相遇 · 你一笑，寻常的光线变出了魔术。
+b_kallima_inachus　枯叶蛱蝶　温柔 · 你不想被看见的时候，我也会轻轻路过。
+b_vanessa_atalanta　优红蛱蝶　告白 · 我攒够了这一翅的红，今天都送你。
+b_vanessa_cardui　小红蛱蝶　心动 · 冬天没走远，心里先开了一朵小红花。
+b_apatura_iris　紫闪蛱蝶　重逢 · 人潮里那道紫光，又一次朝我闪过。
+b_aglais_urticae　荨麻蛱蝶　勇气 · 曾经让人刺痛的地方，也能养出翅膀。
+b_nymphalis_antiopa　黄缘蛱蝶　守护 · 给漫长的冬夜缝一道暖边。
+b_polygonia_c-album　白钩蛱蝶　约定 · 小指轻轻一勾，约好下一个春天。
+b_argynnis_paphia　绿豹蛱蝶　自由 · 趁草色正浓，往旷野里跑一跑。
+b_melitaea_cinxia　网蛱蝶　相遇 · 纵横交错的路上，有一个点叫我们。
+b_pararge_aegeria　斑点林眼蝶　陪伴 · 在树叶漏下的光斑里，陪你打个盹。
+b_melanargia_galathea　加勒白眼蝶　守护 · 夜深了，我还为你留着一点白光。
+b_aphantopus_hyperantus　阿芬眼蝶　珍惜 · 你的目光只停了一秒，我收了很久。
+b_maniola_jurtina　草地褐眼蝶　自由 · 躺进草地，把整个下午还给自己。
+b_speyeria_idalia　北美帝王豹蛱蝶　勇气 · 在陌生的大陆，走出自己的花纹。
+b_limenitis_arthemis　北美白带蛱蝶　重逢 · 白色的地平线尽头，有人朝你挥手。
+b_limenitis_archippus　副王蛱蝶　珍惜 · 你有自己的名字，我想好好叫它。
+b_junonia_coenia　北美眼蛱蝶　温柔 · 我看见你笑起来时，眼角的细纹。
+b_polygonia_interrogationis　问号蛱蝶　相遇 · 有个问题想问你，明天还一起走吗？
+b_vanessa_virginiensis　美洲红蛱蝶　想念 · 越过大洋的红色明信片，今天寄出。
+b_greta_oto　玻璃翼蝶　告白 · 在你面前，我愿意让心事变得透明。
+b_dryas_iulia　纯橙袖蝶　心动 · 没有掺进别的颜色，只有明亮的欢喜。
+b_heliconius_charithonia　斑马袖蝶　陪伴 · 斑马线的另一头，等你一起过街。
+b_heliconius_sara　蓝斑袖蝶　纪念 · 蓝墨水落在袖口，记下初次见面的日期。
+b_heliconius_erato　红带袖蝶　约定 · 把衣袖连在一起，风就吹不散我们。
+b_heliconius_hecale　虎纹袖蝶　勇气 · 牵起袖口，和你一起走进未知。
+b_heliconius_melpomene　邮差袖蝶　想念 · 跑了很远的路，只为亲手把信交给你。
+b_catonephele_numilia　六点橙蛱蝶　纪念 · 六个小圆点，留给六个想珍藏的瞬间。
+b_diaethria_clymena　八八蛱蝶　祝福 · 一双八字翅，愿你双份如意。
+b_marpesia_petreus　红剑尾蛱蝶　告白 · 这一次，换我直奔你而来。
+b_siproeta_stelenes　孔雀石蛱蝶　修复 · 把错落的时日，一层层磨出翠色。
+b_siproeta_epaphus　白带锈蛱蝶　重逢 · 年月染上锈色，我还认得那条白围巾。
+b_morpho_achilles　阿喀琉斯闪蝶　温柔 · 我愿把最脆弱的地方也告诉你。
+b_caligo_atreus　金带猫头鹰蝶　守护 · 入夜以前，替你系好一圈金色的灯。
+b_charaxes_brutus　白横带螯蛱蝶　约定 · 横过河面的白桥，连接两边的家。
+b_charaxes_jasius　地中海二尾蛱蝶　自由 · 海风往两边吹，我们各有一片晴空。
+b_acraea_horta　花园珍蛱蝶　珍惜 · 最小的花园，也值得郑重造访。
+b_acraea_natalica　纳塔尔珍蛱蝶　新生 · 第一朵花开时，我们从头认识。
+b_bicyclus_safitza　非洲灌木眼蝶　陪伴 · 灌木下的那条小路，慢慢走就好。
+b_byblia_ilithyia　斑纹蓖蛱蝶　勇气 · 哪怕斑纹与众不同，也能大方展开。
+b_junonia_octavia　非洲蓝眼蛱蝶　想念 · 那双蓝眼睛，装着我回不去的夏天。
+b_hypolimnas_alimena　蓝带斑蛱蝶　相遇 · 被一道蓝色的河流带到同一座城。
+b_vanessa_kershawi　澳洲红蛱蝶　告白 · 南半球的夏天，替我说出滚烫的喜欢。
+b_vanessa_itea　澳洲黄带蛱蝶　重逢 · 金色的路标，总会指向下一次相见。
+b_junonia_villida　澳洲草地眼蛱蝶　温柔 · 今天把累了的眼睛，交给草地和云。
+b_cethosia_cydippe　澳洲红锯蛱蝶　修复 · 翅缘有了缺口，依旧能划出好看的弧线。
+b_acraea_andromacha　澳洲玻璃珍蛱蝶　珍惜 · 清澈到几乎透明的心意，我接住了。
+b_charaxes_varanes　珍珠螯蛱蝶　纪念 · 把一次落泪的时刻，收藏成小小的珍珠。
+b_charaxes_zoolina　棒尾螯蛱蝶　勇气 · 收拢翅膀攒足力气，再飞一次。
+b_morpho_helenor　海伦闪蝶　心动 · 见过许多种蓝，最难忘你转身那一抹。
+b_ornithoptera_priamus　普里阿摩斯鸟翼蝶　自由 · 愿你飞越群岛，也能自由选择停留的岸。
+
+【饰物 · 261】
+
+twig　枯枝　等春来
+fern　蕨叶　慢慢舒展
+vein　金叶　珍藏秋光
+lavender　薰衣草　等你安睡
+rose　红玫瑰　直白的告白
+daisy　雏菊　藏不住的欢喜
+blue　勿忘我　离别后的想念
+spray　满天星　无数日常的陪伴
+diamond　钻石　笃定的承诺
+pearl　珍珠　把眼泪养成温柔
+key　铜钥匙　为你留门
+moon　月牙　相遇的开端
+letter　旧信纸　泛黄的纪念
+tape　纸胶带　重新粘好
+wax　火漆　只给你拆开
+lace　蝴蝶结　系住初次的心动
+p_garden_1　飞燕草　轻盈的自由
+p_garden_2　蓝花束　把海风送给你
+p_garden_3　三色堇　想起你的笑
+p_garden_4　风信子　久别后的重逢
+p_garden_5　铃兰　幸福又一次来敲门
+p_garden_6　白雏菊　坦白与真心
+p_garden_7　雪花　短暂也值得纪念
+p_garden_8　满玉兰　初见时的洁白
+p_garden_9　虞美人　记住一场好梦
+p_garden_10　野蔷薇　野生的浪漫
+p_garden_11　荷包牡丹　藏在衣襟里的喜欢
+p_garden_12　樱花枝　相遇的季节
+p_garden_13　细蕨　细微的照顾
+p_garden_14　尤加利　给彼此呼吸的余地
+p_garden_15　铁线蕨　柔软也有韧性
+p_garden_16　枫叶　想念故乡
+p_relic_1　洛可可　盛大而细腻的喜欢
+p_relic_2　金鸟笼　为自由开门
+p_relic_3　蓝宝坠　守信归来
+p_relic_4　珍珠坠　岁月打磨的珍惜
+p_relic_5　银剪　剪断旧日的牵绊
+p_relic_6　怀表　纪念一个时刻
+p_relic_7　银钥匙　信任与托付
+p_relic_8　紫晶戒　彼此信任
+p_relic_9　珠宝结　把心意系紧
+p_relic_10　珍珠链　日子串起的珍惜
+p_relic_11　浮雕像　记得你的模样
+p_relic_12　祖母绿　新生和希望
+p_relic_13　短剑　保护自己的勇气
+p_relic_14　金蛾　奔向光的勇气
+p_relic_15　银月　隔海相望
+p_relic_16　太阳　清晨的陪伴
+p_tide_1　扇贝　收藏海风
+p_tide_2　鹦鹉螺　一步步长大
+p_tide_3　螺塔　回应呼唤
+p_tide_4　珍珠　珍惜不易的收获
+p_tide_5　白珊瑚　安宁的港湾
+p_tide_6　红珊瑚　长久的热爱
+p_tide_7　海星　重新生长
+p_tide_8　海马　细心的陪伴
+p_tide_9　银羽　轻盈的自由
+p_tide_10　孔雀羽　大胆展示喜欢
+p_tide_11　粉绒羽　贴近的温柔
+p_tide_12　鸦羽　夜里的守护
+p_tide_13　白晶簇　共同生长
+p_tide_14　烟晶　让心慢慢安定
+p_tide_15　青金石　不变的信任
+p_tide_16　绿萤石　新生的光
+p_diary_1　蜡封信　好好保守秘密
+p_diary_2　卷轴　漫长的故事
+p_diary_3　纸鹤　为远方许愿
+p_diary_4　旧稿　还可以改写的明天
+p_diary_5　酒红绒　热烈的拥抱
+p_diary_6　黑丝绸　安静的守护
+p_diary_7　象牙蕾丝　细心照料
+p_diary_8　纱结　轻轻牵挂
+p_diary_9　羽毛笔　未写完的信
+p_diary_10　星图　一起找方向
+p_diary_11　花瓶　留一处安放喜欢
+p_diary_12　放大镜　看见微小的好
+p_diary_13　茶杯　陪你慢慢说
+p_diary_14　皮面书　日常的续篇
+p_diary_15　红蜡　郑重的约定
+p_diary_16　火柴盒　重新点亮
+p_wood_1　橡果　把希望种下
+p_wood_2　松果　为冬天存一点暖
+p_wood_3　枯木　旧处长出新芽
+p_wood_4　橄榄枝　先伸手和好
+p_wood_5　酸浆　为你点一盏灯
+p_wood_6　银扇　纯净的记忆
+p_wood_7　蒲公英　放手远行
+p_wood_8　银杏　长久守候
+p_wood_9　百合　长久的祝福
+p_wood_10　蓟花　有边界的爱
+p_wood_11　冬青　严冬里的守护
+p_wood_12　三叶草　平凡的幸运
+p_wood_13　红伞菇　雨天的小惊喜
+p_wood_14　野菌　无人知晓的生长
+p_wood_15　蕨芽　重新出发
+p_wood_16　根茎　归属与牵挂
+p_florets_1　洋甘菊　温柔地安抚
+p_florets_2　白梨花　别后牵挂
+p_florets_3　奶油蔷薇　初次心动
+p_florets_4　白矢车菊　安静的守候
+p_florets_5　淡樱　相遇那天的羞涩
+p_florets_6　粉庭玫瑰　日常的偏爱
+p_florets_7　绛红蔷薇　热烈的告白
+p_florets_8　桃色福禄考　彼此懂得
+p_florets_9　勿忘草　我始终记得
+p_florets_10　蓝绣球　重逢时的拥抱
+p_florets_11　紫堇菜　珍藏的心事
+p_florets_12　蓝矢车菊　忠诚的守护
+p_florets_13　金凤花　盛夏的勇气
+p_florets_14　杏色金盏　温暖的祝福
+p_florets_15　橙秋英　自在生长
+p_florets_16　酒红虞美人　难以忘怀的梦
+p_foliage_1　青柠叶　清新的开始
+p_foliage_2　嫩芽　新生的希望
+p_foliage_3　黄杨叶　长久的守护
+p_foliage_4　梨绿叶　春日相遇
+p_foliage_5　深木兰　无声的支撑
+p_foliage_6　玫瑰叶　陪伴花开
+p_foliage_7　山毛榉　一起长大
+p_foliage_8　油茶叶　熬过冬天
+p_foliage_9　斑银叶　珍惜不同
+p_foliage_10　薄荷叶　给你清凉
+p_foliage_11　霜银叶　严寒里的坚定
+p_foliage_12　雾蓝桉　遥远的想念
+p_foliage_13　金秋叶　等待有了收获
+p_foliage_14　琥珀叶　纪念旧日
+p_foliage_15　朱红叶　勇敢说爱
+p_foliage_16　暮紫叶　晚安与好梦
+teaRose　干燥茶玫瑰　留住旧日的甜
+wire_fore　银丝前翅　牵起断开的线
+wire_aft　银丝后翅　陪你重新起飞
+wire_leaf　银脉透叶　为心事留一点光
+p_fleures_1　雾蓝勿忘草　想念与记得
+p_fleures_2　星蓝勿忘草　夜里也记得
+p_fleures_3　初开勿忘草　相遇的第一天
+p_fleures_4　霜蓝绣球　等待重逢
+p_fleures_5　月白绣球　安静的陪伴
+p_fleures_6　藤紫绣球　未曾说出口的喜欢
+p_fleures_7　双生花苞　一起长大
+p_fleures_8　侧开白绣球　悄悄守候
+p_fleures_9　白雪花　温柔的祝福
+o_amethyst　紫晶洞　容纳心里的秘密
+o_quartz　白水晶柱　彼此坦白
+o_fluorite　萤石方晶　清晰的界限
+o_malachite　孔雀石　修复的纹路
+o_agate　玛瑙切片　记住时光的层次
+o_tourmaline　西瓜碧玺　相异也能相爱
+o_pyrite　黄铁矿　为自己争取的勇气
+o_celestite　天青石簇　宽广的祝福
+o_obsidian　黑曜石箭镞　保护自己的锋芒
+o_amber　虫珀　永不褪色的纪念
+o_ruby　鸽血红心　热烈而坦白的告白
+o_sapphire　蓝宝石泪滴　长久守候的约定
+o_emerald　祖母绿阶梯切　愿意一起生长
+o_opal　欧泊蛋面　珍爱你每一种模样
+o_spinel　尖晶星　在人群中认出你
+o_trillion　三角黄钻　明亮的祝福
+o_ice　冰蓝马眼　坦诚地相望
+o_peridot　橄榄石方枕　和好后的晴天
+o_moonstone　月光石圆珠　异地共看一轮月
+o_garnet　石榴石玫瑰切　重逢时仍然心动
+o_locket　珐琅相盒　贴近心口的纪念
+o_brooch　银丝鸢尾　传达信任
+o_halo　珍珠冠冕　为你加冕
+o_rivet　蔷薇铆钉　让温柔也有力量
+o_filigree　鎏金花角　给回忆镶金
+o_ring　蓝钻指环　长久相守的约定
+o_chain　黄铜锁链　共担重量
+o_ear　流苏耳坠　听见心动
+o_cross　石榴十字　坚定的守护
+o_wing　银翼胸针　带着祝福远行
+o_doily　钩织花垫　手心的耐心
+o_laceband　扇贝花边　柔和的边界
+o_ribbon　绯红缎带　郑重的告白
+o_tassel　靛蓝穗子　风中的思念
+o_plaid　格纹布片　寻常的陪伴
+o_rosette　丝绒勋花　为你骄傲
+o_spool　绣线轴　慢慢修复
+o_fan　折扇　藏在扇后的喜欢
+o_stitch　十字绣心　一针一线的真心
+o_knot　盘长结　绵长的约定
+o_postpine　雪松邮票　长久的守护
+o_postwave　远航邮票　祝你一路平安
+o_postrose　蔷薇邮票　寄一封情书
+o_postbird　飞燕邮票　盼望重逢
+o_postpeak　山巅邮票　为你的勇气喝彩
+o_poststar　月出邮票　共看一轮月
+o_postshell　扇贝邮票　寄去海风
+o_postlamp　灯塔邮票　等你归航
+o_postbee　蜜蜂邮票　勤恳的日常
+o_postfern　蕨类邮票　从容地生长
+o_watch　银怀表　把相遇的时间收好
+o_glass　古董放大镜　细看才懂的偏爱
+o_hour　沙漏　珍惜相处的每秒
+o_bottle　标本瓶　封存一个夏天
+o_lock　铜挂锁　保守彼此的秘密
+o_compass　指南针　远行也有方向
+o_lamp　风灯　守候晚归
+o_ink　墨水瓶　将牵挂写下来
+o_bell　黄铜铃　盼你平安归来
+o_scissors　刺绣剪　裁出新的开始
+o_tag　牛皮纸签　为这一天命名
+o_ticket　旧车票　记得来见你的路
+o_book　摊开的书　共读的午后
+o_scroll　羊皮卷　旧时的见证
+o_plane　纸飞机　把想念寄远
+o_letter　封蜡信笺　写给一个人的告白
+o_crane　千纸鹤　一千次祝福
+o_map　航海图　一起走远
+o_memo　方格笔记　收集普通的日子
+o_cut　剪纸窗花　等你回家过年
+o_sun　太阳纹章　明亮的勇气
+o_orbit　行星环　各有轨道的陪伴
+o_starmap　星图盘　认得回家的路
+o_comet　长尾彗星　难得一见的心动
+o_eclipse　日全食　黑暗也会过去
+o_phases　月相链　包容圆缺
+o_star　八芒星　为你指路
+o_armillary　浑天仪　好奇与探索
+o_dipper　北斗七星　不变的守护
+o_luna　满月　团圆的约定
+o_poppy　虞美人　珍惜眼前的花期
+o_pansy　三色堇　想念你的眉眼
+o_sunflower　向日葵　向着你心动
+o_cherry　樱花　短暂而珍贵的相遇
+o_lily　百合花　携手过日子
+o_thistle　蓝刺头　带刺的温柔
+o_lotus　睡莲　安静地等候
+o_mallow　木槿　每天重新开花
+o_edelweiss　雪绒花　越过困难的勇气
+o_cosmos　秋英　自在的欢喜
+o_ginkgo　银杏叶　长久陪伴
+o_maple　红枫　热烈的思念
+o_eucalyptus　尤加利　清醒的温柔
+o_oak　橡实与栎叶　为未来扎根
+o_holly　冬青果　冷天里的喜悦
+o_olive　橄榄枝　修复与和解
+o_pine　松果　把心愿留到来年
+o_clover　四叶草　祝你好运
+o_monstera　龟背竹　各有生长的空间
+o_seed　蒲公英种子　带着祝福远行
+o_scallop　扇贝　倾听远方
+o_nautilus　鹦鹉螺　回到原点看见成长
+o_starfish　海星　海边的愿望
+o_coral　红珊瑚　积少成多的心意
+o_oyster　珍珠母贝　珍爱每一面
+o_jelly　月光水母　夜海里的温柔
+o_urchin　海胆壳　柔软值得保护
+o_kelp　海藻　顺流而行
+o_anchor　船锚　安心停靠
+o_seahorse　海马　并肩逆流
+o_peafowl　孔雀眼翎　只看见你
+o_jay　松鸦横斑羽　交换远行的故事
+o_owl　鸮羽　静静陪夜
+o_swan　天鹅白翎　忠于真心
+o_pheasant　雉鸡尾羽　自信地出发
+o_macaw　金刚鹦鹉羽　直率的欢喜
+o_down　绒羽　温暖的拥抱
+o_magpie　喜鹊羽　报喜与重逢
+o_guinea　珍珠鸡羽　记得每一点好
+o_flock　双翎　并肩去远方
+
+【翅面 · 7】
+
+none　完整　欣赏你本来的样子
+rt　右上翅　向还没走过的路伸手
+rb　右下翅　给明天留一点余地
+lt　左上翅　回望最初相遇的地方
+lb　左下翅　安放一段旧事
+right　右半边　让另一半写给未来
+left　左半边　把走过的路好好收起来
+
+【修补方式 · 15】
+
+flowers　繁花　把照料开成花
+leaves　叠叶　平凡日子的陪伴
+garden　花叶混拼　一起长成小花园
+pave　碎钻镶嵌　把零碎的好一颗颗收住
+none　留白　尊重暂时的留白
+rose　玫瑰窗　让光照过往事
+leaf　叶脉　接续彼此的牵挂
+crystal　主钻群镶　让一件重要的约定被日常托住
+paper　书页　故事还有下一页
+sky　星云　相隔遥远也望向同一片星空
+gold　金缮　用金线记住一起修复的勇气
+wood　枝桠　在旧枝上安一个家
+lace　蕾丝　耐心织回柔软
+water　海浪　每次退潮都为重逢
+manual　手工补翅　把耐心和时间一片片亲手交给你
+
+【衬底 · 12】
+
+ivory　棉纸　温柔的日常
+tea　茶染　珍藏旧时光
+mist　雾蓝　远方的思念
+rose　藕粉　含蓄的喜欢
+forest　苔绿　自由生长
+night　黑绒　静夜守候
+chalk　瓷白　坦诚的心
+slate　蓝灰　雨后的安宁
+fig　赤陶　踏实相伴
+iris　鸢尾　梦里重逢
+jade　青瓷　慢慢修复
+garnet　丝绒红　热烈的告白
+
+【装裱 · 21】
+
+auto　自动配框　让作品自己找到归处
+minuit　月影银框　月下的私语
+noir　黑檀深框　把夜晚交给你
+alba　白蜡木深框　迎来清晨
+ebony　乌木鎏金　郑重地珍藏
+walnut　胡桃木　回家的温暖
+brass　古铜　经得起岁月
+silver　雾银　隔雾相望
+snow　象牙白　安静的祝福
+salon0　鸢尾浮雕　把思念写成花
+salon1　凡尔赛金　值得庆贺的相遇
+salon2　银蔷薇　细水长流的爱
+salon3　黑檀镶金　沉稳的约定
+salon4　孔雀青　尽情绽放
+salon5　象牙花结　珍爱每个细节
+salon6　朱漆梅枝　冬去春来
+salon7　哥特胡桃　守护一场梦
+smoke　烟晶细银　雾中微光
+inkwood　漆黑描金　暗夜留金
+champagne　香槟浮金　庆祝此刻
+arctic　云杉白蜡　雪后新生
+
+【花叶配色 · 6】
+
+spring　春野　初遇的春日
+moon　月白　同一轮月亮
+iris　雾蓝　远方的想念
+amber　秋色　纪念丰收
+velvet　酒红　郑重的心动
+echo　随蝶色　尊重本色
+
+【碎钻颜色 · 5】
+
+ice　白钻　清澈的承诺
+blush　粉钻　含羞的心动
+tide　蓝钻　远行的约定
+dusk　黑钻　夜里的守护
+echo　随蝶色　珍惜你的本色
+
+【墨水 · 3】
+
+coffee　棕墨　岁月里的温柔
+blue　靛蓝　远方寄来的信
+berry　酒红　终于说出口的爱

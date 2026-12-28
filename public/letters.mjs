@@ -1,3 +1,4 @@
+import {reading} from './meanings.mjs'
 import {normalize,species,frames,damage,materials,stickers,paper,ink} from './model.mjs'
 const entries=o=>Object.entries(o).map(([k,v])=>k+'='+v).join('、')
 const template={v:1,title:'作品名',species:'lilac',damage:'lt',repair:'leaf',paper:'mist',frame:'auto',scale:0.9,items:[{kind:'fern',x:0.22,y:0.68,size:0.32,angle:-30,under:true}],note:'想写给我的话',signature:'你的署名',ink:'coffee'}
@@ -5,15 +6,16 @@ export function invite(wish=''){
  return [
  '给我做一件只属于我的蝴蝶标本吧。你是这件礼物的设计者，请以你平时和我说话的口吻来写。想想我们共享的一件很小的事，决定为什么挑这只、要不要补翅、放什么在旁边。没有共同记忆就用意象，不要编造经历。请不要带入敏感隐私。'+(wish?'我的心愿是「'+wish.slice(0,220)+'」。':''),
  '这份作品会在蝶笺 Wingletter 上被实际绘制。请只回复一份合法的 JSON 对象，所有键和值用英文双引号、数字或布尔值，别加注释或另外解释。请自由选择，别照抄示例。可以朴素到只装裱一只完整或残缺的蝶。',
+ '按蝶笺原创寓意选材，参考你真正知道的小事或写现在的祝福。没有共同经历就不编造。只在背面的 note 里，用自己的语气写一两处选材的缘由。',
  '格式示例 '+JSON.stringify(template),
- 'species 蝶种 '+entries(Object.fromEntries(Object.entries(species).map(([k,v])=>[k,v[0]]))),
+ 'species 蝶种 '+entries(Object.fromEntries(Object.entries(species).map(([k,v])=>[k,v[0]+'（'+reading('species',k).split(' · ')[0]+'）']))),
  'damage 残缺部位 '+entries(damage)+'。repair 填补 '+entries(materials)+'。完整时 repair 填 none。',
  '用许多小花或单叶拼出翅膀，repair 选 flowers 繁花、leaves 叠叶或 garden 花叶混拼。botanyStyle 为 full 满铺或 veins 沿脉。botanySize 取 fine、medium 或 bold。botanyPalette 取 spring 春野、moon 月白、iris 雾蓝、amber 秋色、velvet 酒红、echo 随原蝶色。botanySeed 为 0 到 999999 的整数。也可按下方 p_florets_ 和 p_foliage_ 的尾号自选花叶，例如 botanyFlowers 写 [5,9]、botanyLeaves 写 [6]，每项为不重复的 1 至 16 整数。空数组跟随配色。自动拼翅不占饰物名额。',
  '逐件摆放用 repair="manual"，patch 为从下至上的拼片数组。每件是 [材料ID,x,y,半径,角度,光泽码]，如 ["p_florets_5",635,310,34,15,510]。坐标相对蝶身整张正方形底稿 0..960，蝶心约 480,450。半径 2..640，角度 -360..360，光泽码 0..999 整数。可选任意 kind、@ice 等钻色或 ~paper 等切片。必须有缺口。手工拼片独立于 items。',
  '银丝花翼可用 frame="minuit"、paper="night"。冰绡闪蝶 m_frost 配右半边缺口 right 时，手工拼片可从 ["wire_fore",716,290,223,0] 和 ["wire_aft",699,671,210,0] 起笔，再铺 wire_leaf 透叶、p_fleures_1 至 p_fleures_9 花材和少量 @ice 白钻。',
  '碎钻补翅用 repair="pave"，有主钻和细镶爪的群镶用 repair="crystal"。paveStyle 为 full 满镶或 veins 镂空翅脉。paveTone 可选 ice 白、blush 粉、tide 蓝、dusk 黑、echo 随原翅取色。paveSize 为 fine 细碎、medium 适中或 bold 大颗。paveSeed 为 0 到 999999 的整数。碎钻不占饰物名额。',
  'frame 可交给系统自动配框，'+entries(frames)+'。paper 底纸 '+entries(paper)+'。scale 蝴蝶缩放 0.52 到 1.12，通常 0.90。',
- 'items 拼贴数组，可为空，最多16件。kind '+entries(stickers)+'。x,y 是饰物中心相对整幅画的坐标，左上 0,0 右下 1,1，蝶心 0.50,0.46，边框占各边 0.065，底部 0.87 是题名。size 宽度 0.04 到 0.72，angle 顺时针度数 -180 到 180，under=true 置于蝶下方，否则在上面。',
+ 'items 拼贴数组，可为空，最多16件。kind '+entries(Object.fromEntries(Object.entries(stickers).map(([k,v])=>[k,v+'（'+reading('stickers',k)+'）'])))+'。x,y 是饰物中心相对整幅画的坐标，左上 0,0 右下 1,1，蝶心 0.50,0.46，边框占各边 0.065，底部 0.87 是题名。size 宽度 0.04 到 0.72，angle 顺时针度数 -180 到 180，under=true 置于蝶下方，否则在上面。',
  'title 不超过28个字。note 是背面真正想写给我的一句或几句私语，可藏进选材缘由，限120字。signature 你的署名限18字。ink 墨色 '+entries(ink)+'。'
  ].join('\n')
 }

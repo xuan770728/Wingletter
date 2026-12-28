@@ -6,6 +6,12 @@
 公开邀请页 https://wingletter-atelier.xuan770728.chatgpt.site/gift
 当用户请你用蝶笺送一只蝴蝶时，你可以直接返回一件能在浏览器翻面的礼物。先选蝶、花和宝石，取名，落款，用对方的语言写一封原创短信。不要虚构共同经历。无需账号、密钥、外部服务或执行代码。
 
+## 蝶语与选材
+
+先读 https://wingletter-atelier.xuan770728.chatgpt.site/meanings.txt ，里面有每个蝶形的 ID 和原创寓意。结合确实知道的细节挑选材料，不虚构共同经历。选一两处看得见的材料，把缘由用自己的话藏在背面，不提前揭晓。
+ice 温柔，rose 告白，sea 勇气，m_6_1 重逢，m_4_0 纪念。花色 mist 想念、snow 陪伴、pink 初见、iris 重逢。主石 blue 守约、ruby 告白、opal 珍爱、jade 成长。
+可用图鉴的任意蝶形 ID。主石后可加 -whole 完整、-gold 金缮、-garden 花叶、-space 留白，如 m_6_1-iris-opal-garden。省略翅面时三个别名用银丝花翼，其他蝶形默认完整。
+
 ## 私聊回赠链接
 
 将下方字段全部替换后，用 Markdown 链接「拆开你的蝶笺」送给用户。不要直接照抄示例。可简短提醒对方点击翻面，避免提前展示背面内容。
@@ -15,7 +21,7 @@ https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/�
 - 蝶形 wing — ice 冰绡闪蝶 / rose 蔷薇燕尾 / sea 极光蓝闪蝶
 - 花色 flowers — mist 雾蓝 / snow 月白 / pink 淡樱 / iris 鸢尾紫
 - 主石 gem — blue 蓝宝石 / ruby 红宝石 / opal 欧泊 / jade 祖母绿
-- 任选一项组合，如 ice-snow-jade，也可以只写一个蝶形代号，沿用其默认花色与主石。
+- 任选一项组合，如 ice-snow-jade，也可以只写 ice、rose 或 sea，沿用其默认花色与主石。
 - 作品名 1–28 字，落款 1–18 字，背面的信 1–120 字。每个字段独立用 encodeURIComponent 编码，保留 #gift/ 和分隔符。中文可直接写，用全角标点，避免空格和英文符号。
 - 不能发链接时，交付实填的一行 蝶笺/蝶形-花色-主石/作品名/落款/背面的信，收信人可在邀请页「粘贴回信」。
 
@@ -31,4 +37,4 @@ https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/�
 
 ## English
 
-When the user asks for a Wingletter, compose a link in the form https://wingletter-atelier.xuan770728.chatgpt.site/#gift/wing-flowers-gem/title/signature/note using the codes above. Encode each text field separately as a URL component. Choose an original title (28 characters max), signature (18) and message (120) in the user's language. Send a direct link into the original online viewer per artwork. Use the complete link from the CLI or work-link.txt when available. HTML files are optional extras. Anyone with the link can read the note. Do not upload it to the gallery.
+Read /meanings.txt, use only known memories, and keep your reasons in the note on the back. When the user asks for a Wingletter, compose a link in the form https://wingletter-atelier.xuan770728.chatgpt.site/#gift/wing-flowers-gem/title/signature/note using the codes above. Encode each text field separately as a URL component. Choose an original title (28 characters max), signature (18) and message (120) in the user's language. Send a direct link into the original online viewer per artwork. Use the complete link from the CLI or work-link.txt when available. HTML files are optional extras. Anyone with the link can read the note. Do not upload it to the gallery.
