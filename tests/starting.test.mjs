@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import * as model from '../public/model.mjs'
 import {studies,examples} from '../public/letters.mjs'
-import {openViewer,viewerHash,readDelivery} from '../public/giving.mjs'
+import {openViewer,viewerHash,giftCode,readDelivery} from '../public/giving.mjs'
 import * as works from '../public/my-works.mjs'
 import {freshPiece,savedDraft} from '../public/starting.mjs'
 
@@ -17,7 +17,7 @@ function desk(saved){
  const state=new Map(saved?[['wl.draft',JSON.stringify(saved)]]:[])
  const content={querySelectorAll:()=>[]},tiles={querySelectorAll:()=>[]},dialog={showModal(){this.open=true},close(){this.open=false}}
  const nodes={'#content':content,'#drawer':tiles,'#wing':{dataset:{}},'#dialog':dialog,'.filters':{querySelector:()=>null},'#lookup':{}}
- const cards=[],uploads=[]
+ const cards=[],uploads=[],copies=[]
  nodes['#grid']={append:b=>cards.push(b),set innerHTML(v){this.html=v;cards.length=0}}
  nodes['#toast']={classList:{add(){},remove(){}}}
  nodes['#author']={value:'Sender'}
@@ -47,9 +47,9 @@ function desk(saved){
  bindPlate=draw=options=()=>{}
  ;({handle,route,piece:()=>piece,section:()=>section})
  `,{document,window:{scrollTo(){},addEventListener(){}},location,history,localStorage,
-     cancelAnimationFrame(){},openBench(){},...model,matchesReading,reading,studies,examples,openViewer,viewerHash,readDelivery,...works,
-     crypto,fetch,setTimeout(){},clearTimeout(){},IntersectionObserver:class {observe(){} disconnect(){}},freshPiece,savedDraft})
- return {...ui,content,tiles,dialog,location,state,cards,uploads,nodes}
+     cancelAnimationFrame(){},openBench(){},...model,matchesReading,reading,studies,examples,openViewer,viewerHash,giftCode,readDelivery,...works,
+     crypto,fetch,navigator:{clipboard:{writeText:v=>copies.push(v)}},setTimeout(){},clearTimeout(){},IntersectionObserver:class {observe(){} disconnect(){}},freshPiece,savedDraft})
+ return {...ui,content,tiles,dialog,location,state,cards,uploads,copies,nodes}
 }
 
 test('every species starts intact without borrowed decorations, handwriting or a note',()=>{
@@ -130,9 +130,20 @@ test('invitation starts with no thumbnail request or preview target, then reveal
  assert.match(html,/<img id="print"[^>]* hidden/)
  assert.doesNotMatch(html,/<img id="print"[^>]* src=|id="(?:art|preview)"[^>]*href=|aria-pressed="true"/)
  const buttons=['filigree','petal','tidal'].map(art=>({dataset:{art},setAttribute(k,v){this[k]=v}}))
- const nodes={'sample-voice':{},art:{setAttribute(){},querySelector:k=>k==='em'?{}:null},invite:{},print:{hidden:true},preview:{}}
+ const nodes={'sample-voice':{},art:{setAttribute(){},querySelector:k=>k==='em'?{}:null},invite:{querySelector:()=>({})},'use-link':{},status:{},manual:{},print:{hidden:true},preview:{}}
  const document={getElementById:k=>nodes[k],querySelectorAll:()=>buttons}
- runInNewContext(read('invitation.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,''),{document,designTips,readings,reading,location:{origin:'https://example.org'}})
+ const sent=[]
+ runInNewContext(read('invitation.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,''),{document,designTips,readings,reading,navigator:{clipboard:{writeText:s=>sent.push(s)}},location:{origin:'https://example.org'}})
+ await nodes.invite.onclick()
+ assert.match(sent[0],/蝶笺\//)
+ assert.doesNotMatch(sent[0],/https?:|#gift|xuan770728/)
+ nodes['use-link'].checked=true;nodes['use-link'].onchange()
+ assert.match(nodes.status.textContent,/账号名/)
+ await nodes.invite.onclick()
+ assert.ok(sent[1].includes('https://example.org/#gift/'))
+ nodes['use-link'].checked=false;nodes['use-link'].onchange()
+ await nodes.invite.onclick()
+ assert.equal(sent[0],sent[2])
  assert.equal(nodes.print.src,undefined)
  assert.equal(nodes.art.href,undefined)
  await buttons[2].onclick()
@@ -165,6 +176,12 @@ test('finishing a butterfly and opening a gift go to the same private viewer and
  const rows=JSON.parse(ui.state.get('wl.vault'))
  assert.deepEqual(rows.map(e=>e.origin),['gift','made'])
  await ui.handle('worklink')
+ const [code]=ui.dialog.innerHTML.match(/蝶笺\/z1\/[\w-]+/)
+ assert.ok(ui.dialog.innerHTML.indexOf(code)<ui.dialog.innerHTML.indexOf('<details'))
+ ui.nodes['#work-code']={value:code}
+ await ui.handle('copycode')
+ assert.deepEqual(ui.copies,[code])
+ assert.deepEqual(await readDelivery(code,openViewer),studies.filigree)
  const [hash]=ui.dialog.innerHTML.match(/#gift\/z1\/[\w-]+/)
  assert.deepEqual(await openViewer(hash),studies.filigree)
  await ui.handle('vault')
@@ -252,4 +269,24 @@ test('the illustrated meanings link opens the whole catalogue without making a g
  assert.equal(ui.piece(),null)
  assert.equal(ui.state.size,0)
  assert.deepEqual(ui.uploads,[])
+})
+
+test('a recovered search page and the same code open one private work without contacting the gallery',async()=>{
+ const ui=desk()
+ const data='ice-snow-opal/试作/旅人/测试信'
+ const page=new URL('https://www.google.com/search')
+ page.searchParams.set('q','https://example.org/#gift/'+data)
+ for(const value of [page.href,'```\n蝶笺/'+data+'\n```']){
+  ui.location.hash='#open'
+  await ui.route()
+  assert.match(ui.dialog.innerHTML,/Google/)
+  ui.nodes['#reply']={value}
+  await ui.handle('read')
+  assert.equal(ui.piece().note,'测试信')
+  assert.match(ui.location.hash,/^#mine\//)
+  assert.doesNotMatch(ui.content.innerHTML,/测试信|google\.com/)
+ }
+ assert.deepEqual(ui.uploads,[])
+ assert.equal(JSON.parse(ui.state.get('wl.vault')).length,1)
+ assert.doesNotMatch(ui.state.get('wl.vault'),/google\.com/)
 })

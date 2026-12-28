@@ -17,13 +17,14 @@ const help = `蝶笺 · Wingletter
   node wingletter.mjs inspire
   node wingletter.mjs list [关键词] [--kind species|stickers|all] [--limit 20] [--offset 0]
   node wingletter.mjs check <配方.json|->
+  node wingletter.mjs code <配方.json|->
   node wingletter.mjs link <配方.json|->
   node wingletter.mjs render <配方.json|-> <新目录> [--size 2400] [--font 中文字体文件]
 
 用 node wingletter.mjs list 重逢 --kind species 按蝶语选蝶。inspire 有配套 meanings，list 的每项可含 meaning。
 list 的 --kind 也可用 paper、frames、captions、damage、materials、ink、paveSize、paveTone、paveStyle、botanySize、botanyPalette、botanyStyle。
-默认用 link 输出原站观赏台网址，直接作为可点击的 Markdown 链接私下送出。可通过标准输入 - 传入配方。
-render 可另写离线附件和配方。生成 work-link.txt 时，先把其中网址作为可点击链接发给用户。
+默认用 code 生成无网址蝶笺码，在私聊代码块中交付。仅在用户明确需要网址时用 link，网址含站点账号名。可通过标准输入 - 传入配方。
+render 可另写离线附件和配方。只需蝶笺码时直接运行 code，不必生成离线文件。
 图像依赖仅在首次渲染前安装一次。具体操作见 AI.md。`;
 
 class FriendlyError extends Error {}
@@ -227,7 +228,7 @@ async function draw(piece, directory, options) {
   const plate = canvas.createCanvas(1440, 1440), relief = canvas.createCanvas(1440, 1440);
   const petals = painter.silverBase(piece) ? canvas.createCanvas(1440, 1440) : null;
   painter.render(plate, piece, false, -1, relief, petals);
-  const {viewerHash,publicStudio}=await import(new URL("./public/giving.mjs",project));
+  const {viewerHash,giftCode,publicStudio}=await import(new URL("./public/giving.mjs",project));
   let hash="";
   try { hash=await viewerHash(piece); } catch { /* Keep large artworks available offline. */ }
   const letter = await giftPage(giftImage(canvas, plate), embedded[1], sheen, null, selectFrame(piece), giftImage(canvas, relief), cuts, petals && giftImage(canvas, petals),hash);
@@ -236,15 +237,15 @@ async function draw(piece, directory, options) {
   const files = ["front.png", "back.png", "piece.json", "gift.html"];
   const values = [...images, JSON.stringify(piece, null, piece.repair === "manual" ? 0 : 2) + "\n", letter];
   if (hash) {
-    files.push("work-link.txt");
-    values.push(publicStudio+hash+"\n");
+    files.push("work-code.txt", "work-link.txt");
+    values.push(giftCode(hash)+"\n", publicStudio+hash+"\n");
   }
   for (let i = 0; i < files.length; i++) {
     await writeFile(resolve(directory, files[i]), values[i], { mode: 0o600, flag: "wx" });
   }
   console.log(JSON.stringify({ files,size,delivery: hash?
-    "默认交付 work-link.txt 中的完整网址。把网址作为可点击的 Markdown 链接私下发给收件人，每件作品一个链接。仅按需附离线文件。":
-    "配方较大。请附 piece.json 并给出 https://wingletter-atelier.xuan770728.chatgpt.site/#open 供收件人导入。"}));
+    "默认只把 work-code.txt 中的一行蝶笺码放在代码块私发。仅在明确需要链接时发 work-link.txt 里的网址。":
+    "配方较大。请私发 piece.json 供收件人在「打开回信」导入。"}));
 }
 
 async function main() {
@@ -278,16 +279,16 @@ async function main() {
     return console.log(JSON.stringify(tray))
   }
   if (command === "list") return list(model, args, await meanings());
-  if (command === "link") {
+  if (command === "link" || command === "code") {
     if(args.length!==1)fail("请提供一个配方文件或标准输入。");
     const piece=await readPiece(args[0],model);
-    const {viewerHash,publicStudio}=await import(new URL("./public/giving.mjs",project));
+    const {viewerHash,giftCode,publicStudio}=await import(new URL("./public/giving.mjs",project));
     let hash;
-    try { hash=await viewerHash(piece); } catch { fail("配方超出链接长度限制。请附配方 JSON 与 "+publicStudio+"#open 供收件人导入。"); }
-    console.log(publicStudio+hash);
+    try { hash=await viewerHash(piece); } catch { fail("配方过大，请私发配方 JSON，收件人可在蝶笺的「打开回信」中导入。"); }
+    console.log(command==="code"?giftCode(hash):publicStudio+hash);
     return;
   }
-  if (command !== "check" && command !== "render") fail("请使用 inspire、list、check、link、render 或 --help。");
+  if (command !== "check" && command !== "render") fail("请使用 inspire、list、check、code、link、render 或 --help。");
   const { rest, flags } = parse(args, command === "check" ? [] : ["font", "size"]);
   if (rest.length !== (command === "check" ? 1 : 2)) fail("输入或输出参数不完整，请查阅 --help。");
   const piece = await readPiece(rest[0], model);

@@ -1,4 +1,4 @@
-// A gift travels entirely in the URL fragment. No recipient identity, gallery
+// A gift travels in a host-free code or URL fragment. No recipient identity, gallery
 // credentials, redirects, network lookups or executable markup in this format.
 import {normalize,speciesInfo} from './model.mjs'
 import {colors,jewels,finishes,readings} from './meanings.mjs'
@@ -15,7 +15,7 @@ const palettes={
  iris:[['p_fleures_2','p_florets_11','p_fleures_3'],['p_fleures_6','p_florets_12','p_fleures_8']]
 }
 const limit=8192
-const fail=()=>{throw Error('这封蝶笺的链接不完整或材料代号有误。请复制完整链接，或请小机重新生成。')}
+const fail=()=>{throw Error('这封蝶笺不完整或材料代号有误。请一次只粘贴一份完整的蝶笺码或作品链接。')}
 const field=s=>{
  try{return decodeURIComponent(s).trim()}catch{fail()}
 }
@@ -85,12 +85,48 @@ export function openGift(hash){
  if(parts.length!==4)fail()
  return composeGift(...parts.map(field))
 }
+export function giftCode(hash){
+ if(!hash.startsWith('#gift/'))fail()
+ return '蝶笺/'+hash.slice(6)
+}
+
+// Unwrap copied search results locally. Never follow the destination or pass
+// the entire query to the viewer. Leave encoded field delimiters intact.
+function unwrapSearch(text){
+ let url
+ try{url=new URL(text)}catch{fail()}
+ if(!/^(?:www\.)?google\.(?:com|com\.hk|co\.uk|com\.tw|co\.jp|ca|de|fr|com\.au|com\.sg)$/i.test(url.hostname)||
+    !/^\/(?:search|url)\/?$/.test(url.pathname))return text
+ const retry=()=>{throw Error('搜索页里没有完整的蝶笺。请回到原对话，让小机用代码块重发一行蝶笺码。')}
+ const q=url.searchParams
+ if(q.getAll('q').length>1||q.getAll('url').length>1)retry()
+ let value=(url.pathname.startsWith('/url')&&q.get('url')||q.get('q')||'').trim()
+ if(url.hash.startsWith('#gift/')&&!value.includes('#gift/'))value+=url.hash
+ // One browser may have escaped the whole URL a second time.
+ if(!value.includes('#gift/')&&/%23gift(?:%2f|\/)/i.test(value)){
+  try{value=decodeURIComponent(value)}catch{retry()}
+ }
+ if(/^".*"$/.test(value))value=value.slice(1,-1)
+ if(!/^(?:(?:https?:\/\/[^\s#]+)?#gift|蝶笺)\//i.test(value)||/(?:…|\.{3}|%E2%80%A6)$/i.test(value)||value.includes('\uFFFD'))retry()
+ return value
+}
 export function readDelivery(input,open=openGift){
  const raw=String(input).trim()
  if(raw.length>131072)fail()
- // Some chat clients copy Markdown rather than just the destination.
- const markdown=raw.match(/^\[[^\]\n]*\]\((https?:\/\/[^\s]+)\)$/i)
- const text=markdown?markdown[1]:raw
+ if(raw.startsWith('{'))return decode(raw)
+ // Accept the copy button's text or the whole reply with a fenced code block.
+ const lines=raw.split(/\r?\n/).map(line=>line.trim().replace(/^`(蝶笺\/[^`]+)`$/,'$1'))
+ const codes=lines.filter(line=>line.startsWith('蝶笺/'))
+ if(codes.length>1)fail()
+ if(codes.length){
+  const i=lines.indexOf(codes[0])
+  // Never silently cut off the second half of a wrapped note.
+  if(i===0&&lines.length>1)fail()
+  if(/^```/.test(lines[i-1]||'')&&lines[i+1]!=='```')fail()
+ }
+ const markdown=raw.match(/^\[[^\]\n]*\]\(<?(https?:\/\/[^\s>]+)>?\)$/i)
+ let text=codes[0]||markdown?.[1]||raw
+ if(/^https?:\/\//i.test(text))text=unwrapSearch(text)
  if(text.startsWith('蝶笺/'))return open('#gift/'+text.slice(3))
  if(text.startsWith('#gift/'))return open(text)
  if(/^https?:\/\//i.test(text)){

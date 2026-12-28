@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url'
 import {handle} from '../server/node.mjs'
 import {normalize} from '../core/model.mjs'
 import {studies} from '../public/letters.mjs'
-import {composeGift,openGift,openViewer,readDelivery,packGift,viewerHash} from '../public/giving.mjs'
-import {invitation,bindCopy} from '../public/invitation.mjs'
+import {composeGift,openGift,openViewer,readDelivery,giftCode,packGift,viewerHash} from '../public/giving.mjs'
+import {invitation,codeInvitation,bindCopy} from '../public/invitation.mjs'
 
 const origin='https://wingletter-atelier.xuan770728.chatgpt.site'
 const base=new URL('../',import.meta.url)
@@ -134,4 +134,53 @@ test('an offline attachment has an explicit trusted route back to the same onlin
  assert.deepEqual(await openViewer(new URL(target).hash),studies.petal)
  const bad=await giftPage(bytes,bytes,null,null,'minuit',null,[],null,'#gift/v1/x" onmouseover="bad')
  assert.doesNotMatch(bad,/onmouseover|class="viewer"/)
+})
+
+test('the default invitation, simple codes and lossless codes work without a host',async()=>{
+ const prompt=codeInvitation()
+ assert.doesNotMatch(prompt,/https?:|chatgpt\.site|github\.com|xuan770728|#gift/i)
+ assert.match(prompt,/代码块/)
+ assert.match(prompt,/蝶笺\/蝶形-花色-主石\/作品名\/落款\/背面的信/)
+ const code='蝶笺/ice-snow-opal/初雪/旅人/愿你也听见雪落。'
+ const expected=openGift('#gift/'+code.slice(3))
+ for(const message of [code,'`'+code+'`','给你\n```text\r\n '+code+'\r\n```\n收好呀。']){
+  assert.deepEqual(readDelivery(message),expected)
+ }
+ assert.throws(()=>readDelivery(code+'\n'+code))
+ assert.throws(()=>readDelivery('```text\n'+code+'\n后半段\n```'))
+ const catalogue=readFileSync(new URL('../public/meanings.txt',import.meta.url),'utf8')
+ assert.doesNotMatch(catalogue,/https?:|chatgpt\.site|github\.com|xuan770728|#gift/i)
+ assert.match(catalogue,/【蝶形 · 300】/)
+ for(const hash of [packGift(expected),await viewerHash(studies.filigree)]){
+  const token=giftCode(hash)
+  assert.match(token,/^蝶笺\/[vz]1\/[\w-]+$/)
+  assert.deepEqual(await readDelivery(token,openViewer),await openViewer(hash))
+ }
+ const sent=spawnSync(process.execPath,[cli,'code','-'],{input:JSON.stringify(studies.petal),encoding:'utf8'})
+ assert.equal(sent.status,0,sent.stderr)
+ assert.match(sent.stdout.trim(),/^蝶笺\/[vz]1\/[\w-]+$/)
+ assert.deepEqual(await readDelivery(sent.stdout,openViewer),studies.petal)
+})
+
+test('copying a Google result recovers the gift locally without decoding fields twice',async()=>{
+ const fields=['雪 / 光','A+B','50% #2 / %2F 🦋']
+ const hash='#gift/ice-snow-opal/'+fields.map(encodeURIComponent).join('/')
+ const link='https://example.org/'+hash
+ const wrap=(q,path='search',key='q')=>{
+  const url=new URL('https://www.google.com/'+path)
+  url.searchParams.set(key,q)
+  url.searchParams.set('hl','zh-CN')
+  return url.href
+ }
+ for(const text of [wrap(link),wrap('"'+link+'"'),wrap(encodeURIComponent(link)),wrap(link,'url','url'),
+   wrap(link,'url'),wrap('https://example.org/')+hash,'[打开]('+wrap(link)+')']){
+  const p=readDelivery(text)
+  assert.deepEqual([p.title,p.signature,p.note],fields)
+ }
+ const full=await viewerHash(studies.tidal)
+ assert.deepEqual(await readDelivery(wrap('https://example.org/'+full),openViewer),studies.tidal)
+ for(const text of [wrap(''),wrap('https://example.org/'),wrap(link+'…'),wrap(link+'...'),wrap(link)+'&q=second',
+   wrap('javascript:alert(1)#gift/ice/a/b/c'),wrap('#gift/ice/x/y/%E5'),wrap('X'.repeat(131073))]){
+  assert.throws(()=>readDelivery(text),err=>!err.message.includes('example.org')&&!err.message.includes('A+B'))
+ }
 })

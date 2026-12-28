@@ -64,6 +64,10 @@ p{margin:0;line-height:1.95;color:var(--soft);font-size:1rem;letter-spacing:.033
 #invite:active{background:#b3cae0}
 .buttons a{color:#d7e6f6;padding:0 5px;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#c7ddf242}
 #status{font-size:14px;line-height:1.7;color:var(--muted);margin-top:15px}
+.direct,.guide-body summary{cursor:pointer;display:flex;gap:9px;align-items:center;min-height:44px;color:var(--soft);font-size:14px}
+.direct input{width:16px;height:16px;accent-color:#b5d4f3;margin:0}
+.guide-body summary{display:list-item;line-height:44px}
+@media(max-width:680px){.direct{justify-content:center}.buttons{flex-wrap:wrap}}
 #manual{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;color:#f7faff;background:#0c1925;width:100%;font:16px/1.55 var(--sans);resize:vertical}
 #guide{border-top:1px solid var(--line);padding:68px 0;display:grid;grid-template-columns:1fr 2fr;gap:7%}
 .heading span{font:italic 21px var(--roman);text-transform:none;letter-spacing:.06em}

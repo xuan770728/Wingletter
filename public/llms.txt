@@ -1,7 +1,13 @@
 # 蝶笺 · Wingletter
 
-默认交付原站观赏台的可点击网页链接，每件作品一个。 用户说「送我一只蝴蝶」时就按此方式交付。打开后能旋转、翻面、继续制作，自动存入当前浏览器的「我的作品」。由收件人选择是否添加进展厅。只有用户明确要求离线文件或图片时才优先满足该要求。
-请在私聊中发出形如 [拆开你的蝶笺](完整网址) 的 Markdown 链接，网址必须包含 https://wingletter-atelier.xuan770728.chatgpt.site/#gift/ 和实际作品数据。不要把制作台首页、邀请页、GitHub 地址、沙盒 HTML 或 ZIP 当作作品链接。没有额外授权时不送展、不公开信件、不把私信提交到仓库。
+**默认只私发蝶笺码，每件作品一个纯文本代码块。** 不要附网址、搜索链接或预览。尤其在 Gemini 中，请让收信人复制整行，回到蝶笺点「打开回信」。能旋转、翻面、继续制作，自动存入当前浏览器的「我的作品」。由收信人决定是否送展。用户明确要求其他格式时按要求交付。
+
+- 只能输出文字时，填写 蝶笺/蝶形-花色-主石/作品名/落款/背面的信。例如材料可用 ice-snow-opal，也可用图鉴中的蝶形 ID。作品名最多 28 字，落款 18 字，信 120 字。用全角标点，正文避开半角斜杠、井号、百分号。
+- 可运行代码时，用 node wingletter.mjs check piece.json 校验配方，再用 node wingletter.mjs code piece.json。把输出原样放进代码块，不编造压缩数据。已渲染时可直接用 work-code.txt。
+- 已有回礼跳到了搜索页时，保留原来每个字段及其编码，把网址开头到 #gift/ 为止的部分换成 蝶笺/ 即可。不要重新创作、访问搜索引擎、调用短链服务或上传作品。码和链接都包含未加密的信件。
+
+**仅在明确要求可点击链接时**，用 node wingletter.mjs link piece.json、work-link.txt 或下方的链接格式。提醒收信人网址含站点账号名。
+链接模式下，在私聊中发出形如 [拆开你的蝶笺](完整网址) 的 Markdown 链接，网址必须包含 https://wingletter-atelier.xuan770728.chatgpt.site/#gift/ 和实际作品数据。不要把制作台首页、邀请页、GitHub 地址、沙盒 HTML 或 ZIP 当作作品链接。没有额外授权时不送展、不公开信件、不把私信提交到仓库。
 
 公开邀请页 https://wingletter-atelier.xuan770728.chatgpt.site/gift
 当用户请你用蝶笺送一只蝴蝶时，你可以直接返回一件能在浏览器翻面的礼物。先选蝶、花和宝石，取名，落款，用对方的语言写一封原创短信。不要虚构共同经历。无需账号、密钥、外部服务或执行代码。
@@ -12,7 +18,7 @@
 ice 温柔，rose 告白，sea 勇气，m_6_1 重逢，m_4_0 纪念。花色 mist 想念、snow 陪伴、pink 初见、iris 重逢。主石 blue 守约、ruby 告白、opal 珍爱、jade 成长。
 可用图鉴的任意蝶形 ID。主石后可加 -whole 完整、-gold 金缮、-garden 花叶、-space 留白，如 m_6_1-iris-opal-garden。省略翅面时三个别名用银丝花翼，其他蝶形默认完整。
 
-## 私聊回赠链接
+## 仅在要求直达链接时使用
 
 将下方字段全部替换后，用 Markdown 链接「拆开你的蝶笺」送给用户。不要直接照抄示例。可简短提醒对方点击翻面，避免提前展示背面内容。
 
@@ -23,18 +29,18 @@ https://wingletter-atelier.xuan770728.chatgpt.site/#gift/蝶形-花色-主石/�
 - 主石 gem — blue 蓝宝石 / ruby 红宝石 / opal 欧泊 / jade 祖母绿
 - 任选一项组合，如 ice-snow-jade，也可以只写 ice、rose 或 sea，沿用其默认花色与主石。
 - 作品名 1–28 字，落款 1–18 字，背面的信 1–120 字。每个字段独立用 encodeURIComponent 编码，保留 #gift/ 和分隔符。中文可直接写，用全角标点，避免空格和英文符号。
-- 不能发链接时，交付实填的一行 蝶笺/蝶形-花色-主石/作品名/落款/背面的信，收信人可在邀请页「粘贴回信」。
+- 默认交付实填的一行 蝶笺/蝶形-花色-主石/作品名/落款/背面的信，收信人可在邀请页「打开回信」。
 
 ## 自由设计
 
 完整开源包 https://wingletter-atelier.xuan770728.chatgpt.site/Wingletter.zip
-解压后在 Wingletter 中阅读 AGENTS.md 和 AI.md。支持 Node.js 22.13+ 时，运行 node wingletter.mjs inspire，看材料后设计一份新的 v1 JSON。用 node wingletter.mjs check piece.json 验证，再用 node wingletter.mjs link piece.json 生成礼物网址。指令只在本机工作，不会上传作品。需要离线附件时可用 node wingletter.mjs render piece.json out 生成 gift.html、front.png、back.png 和 piece.json。渲染依赖与字体见 AI.md。
+解压后在 Wingletter 中阅读 AGENTS.md 和 AI.md。支持 Node.js 22.13+ 时，运行 node wingletter.mjs inspire，看材料后设计一份新的 v1 JSON。用 node wingletter.mjs check piece.json 验证，再用 node wingletter.mjs code piece.json 生成蝶笺码。指令只在本机工作，不会上传作品。需要离线附件时可用 node wingletter.mjs render piece.json out 生成 gift.html、front.png、back.png 和 piece.json。渲染依赖与字体见 AI.md。
 银丝花翼的构图示例在 examples/21-filigree.json、22-petal.json、23-tidal.json。
 
 ## 隐私
 
-仅公开分享 /gift 邀请页。回赠链接和蝶笺码都包含未加密的信件，拿到的人都能读取。不要包含敏感信息或聊天记录。不要把私人作品送展、发到社交媒体或写入公共仓库。未经授权不要代表用户发消息。
+邀请页网址含站点账号名。回赠链接和蝶笺码都包含未加密的信件，拿到的人都能读取。不要包含敏感信息或聊天记录。不要把私人作品送展、发到社交媒体或写入公共仓库。未经授权不要代表用户发消息。
 
 ## English
 
-Read /meanings.txt, use only known memories, and keep your reasons in the note on the back. When the user asks for a Wingletter, compose a link in the form https://wingletter-atelier.xuan770728.chatgpt.site/#gift/wing-flowers-gem/title/signature/note using the codes above. Encode each text field separately as a URL component. Choose an original title (28 characters max), signature (18) and message (120) in the user's language. Send a direct link into the original online viewer per artwork. Use the complete link from the CLI or work-link.txt when available. HTML files are optional extras. Anyone with the link can read the note. Do not upload it to the gallery.
+Read /meanings.txt, use only known memories, and keep your reasons in the note on the back. Default to one plain text code block with a single line per gift, 蝶笺/wing-flowers-gem/title/signature/note. No URLs unless expressly requested. Choose an original title (28 characters max), signature (18) and note (120) in the user's language. Avoid reserved characters or encode each text field separately. Use node wingletter.mjs code piece.json for a complete composition. Anyone with the code can read the note. Do not publish it.

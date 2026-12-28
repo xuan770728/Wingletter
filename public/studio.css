@@ -484,6 +484,9 @@ html:has(#wing){background:#0d141c}
 #wing #toast{background:#f1e7d7;color:#161d24;border-radius:16px}
 #wing #dialog{--line:#76674840;--muted:#62605d;--gold:#80674a;--paper:#f4f2ed;
  color:#202629;border-radius:15px}
+#wing #dialog .direct-link{margin-top:18px;border-top:1px solid var(--line)}
+#wing #dialog .direct-link summary{cursor:pointer;line-height:46px;font-size:15px}
+#wing #dialog #work-code,#wing #dialog #work-url{overflow-wrap:anywhere;font:16px/1.5 monospace}
 #wing #dialog .button.quiet{color:#494539}
 #wing #dialog .button.primary{color:#f1e9da;background:#16202b}
 #wing #dialog .button:not(.primary,.quiet){border-color:#79674455}

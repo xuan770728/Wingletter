@@ -13,7 +13,7 @@ import {facetLamp} from './facets.mjs'
 import {releaseArtwork,trimSheets,prepareSpecimen,plantCount,wingKey,gemCount,facetField,iridescence,isReady,preparePiece,preload,render,thumbnail,tone} from './paint.mjs'
 import {studies,jewelStudy,prismStudy,examples} from './letters.mjs'
 import {freshPiece,savedDraft} from './starting.mjs'
-import {openViewer,viewerHash,readDelivery} from './giving.mjs?v=87'
+import {openViewer,viewerHash,giftCode,readDelivery} from './giving.mjs?v=88'
 import {readWorks,receiveGift,createWork,originOf,shelves,backupWorks,restoreWorks,combineWorks} from './my-works.mjs'
 const root=document.querySelector('#wing')
 const $=(sel,scope=document)=>scope.querySelector(sel)
@@ -634,8 +634,11 @@ async function shareWork(){
   return
  }
  if(rev!==revision||target!==piece)return
- popup('分享作品链接',line('链接包含未加密的背面文字、落款和笔迹。拿到链接的人都能阅读，打开后会存入对方浏览器的「我的作品」。请只在私聊里发送。')+
-  '<textarea readonly rows="3" id="work-url" aria-label="作品网址">'+html(location.origin+'/'+hash)+'</textarea><div class="feedback" role="status"></div>'+btn('copywork','复制作品链接','primary','copy'))
+ popup('分享作品',line('蝶笺码不含网址。把整行私发给对方，在蝶笺点「打开回信」即可观赏。码里含未加密的背面文字、落款和笔迹。')+
+  '<textarea readonly rows="3" spellcheck="false" id="work-code" aria-label="蝶笺码">'+html(giftCode(hash))+'</textarea>'+
+  btn('copycode','复制蝶笺码','primary','copy')+
+  '<details class="direct-link"><summary>改用直达链接</summary>'+line('链接含站点账号名和完整作品。聊天工具有可能把整条链接当作搜索词。')+
+  '<textarea readonly rows="3" spellcheck="false" id="work-url" aria-label="作品网址">'+html(location.origin+'/'+hash)+'</textarea>'+btn('copywork','复制作品链接','','copy')+'</details><div class="feedback" role="status"></div>')
 }
 function privateActions(entry){
  const saved=entry.source==='mine'
@@ -663,7 +666,7 @@ function show(entry){
   (piece.repair==='manual'?line('手工补翅 · '+piece.patch.length+' 枚拼片'):'')+
   (piece.privateBack?line('上传者把背面的信留给了自己。'):'')+
   '<div class="stack">'+(!publicWork&&piece.damage!=='none'?btn('trial','逐枚调整','primary','pen'):'')+
-  (publicWork?btn('permalink','复制展签链接','primary','share'):btn('keep','存入我的作品',piece.damage==='none'?'primary':'','save'))+
+  (publicWork?btn('permalink','分享展签','primary','share'):btn('keep','存入我的作品',piece.damage==='none'?'primary':'','save'))+
   (!publicWork?btn('edit','前往制作台','','pen'):'')+btn('export','保存图片','','download')+
   (publicWork?(owner?btn('withdraw','撤下展品','quiet'):btn('report','举报作品','quiet')):btn('json','导出含背面的配方','quiet','copy'))+
   '</div>'+btn(publicWork?'gallery':entry.source==='sample'?'samples':'vault','返回'+(publicWork?'展厅':entry.source==='sample'?'馆藏示例':'我的作品'),'quiet'))+'</div></section>')
@@ -690,11 +693,12 @@ async function post(){
   const {entry,token}=await api('POST','',{piece:p,showBack,author})
   save('author',author);save('keys',{...store('keys',{}),[entry.id]:token});receipt={id:entry.id,token}
   show({...entry,source:'gallery'})
-  popup('已挂进展厅','<p>《'+html(p.title)+'》 · '+html(author)+'</p>'+line(showBack?'正面和背面均已展出。':'仅展出正面，背面的信留在本机。')+line('请把撤展凭证保存在自己手里。更换设备后可以在展厅输入它撤展。')+'<div class="feedback"></div><div class="pair">'+btn('permalink','复制展签链接','primary','share')+btn('backup','备份撤展凭证')+'</div>'+btn('gallery','去看展墙','quiet','art'))
+  popup('已挂进展厅','<p>《'+html(p.title)+'》 · '+html(author)+'</p>'+line(showBack?'正面和背面均已展出。':'仅展出正面，背面的信留在本机。')+line('请把撤展凭证保存在自己手里。更换设备后可以在展厅输入它撤展。展签链接会显示站点账号名。')+'<div class="feedback"></div><div class="pair">'+btn('copyexhibit','复制展签链接','primary','share')+btn('backup','备份撤展凭证')+'</div>'+btn('gallery','去看展墙','quiet','art'))
  }finally{button.disabled=false}
 }
 function share(){
- copy(location.origin+'/#exhibit/'+current.id,'已复制这件展品的链接。')
+ popup('分享展签',line('展签链接会显示站点账号名。只想分享公开的正面时，也可以保存正面图片。')+
+  '<div class="feedback" role="status"></div>'+btn('copyexhibit','复制展签链接','primary','copy'))
 }
 function confirmWithdraw(withKey){
  popup('撤下展品',(withKey?area('token','粘贴撤展凭证',280,'',3):line('确认从公共展厅移除《'+html(piece.title)+'》吗？「我的作品」里的原件会保留。'))+'<div class="feedback"></div>'+btn('takeDown','确认撤展','primary'))
@@ -932,7 +936,11 @@ async function handle(key){
  case 'flip':turn?.flip();break
  case 'straighten':turn?.straighten();break
  case 'close':close();break
- case 'file':popup('导入作品',area('reply','粘贴作品链接、蝶笺码或 piece.json 的内容…',131072,'',5)+'<div class="feedback" role="alert" id="invalid"></div><div class="pair">'+btn('read','打开作品','primary','mail')+btn('pickfile','选 JSON 或 ZIP')+'</div>'+line('可直接选含配方的赠礼 ZIP，只读取其中的 JSON。打开后自动存入本浏览器的「我的作品」，不会上传。'));break
+ case 'file':popup('打开回信',
+  '<textarea rows="4" id="reply" aria-label="蝶笺码、作品链接或配方" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="粘贴蝶笺码、作品链接或配方…"></textarea>'+
+  '<div class="feedback" role="alert" id="invalid"></div><div class="pair">'+btn('read','打开作品','primary','mail')+btn('pickfile','选 JSON 或 ZIP')+'</div>'+
+  line('点开后跳到了 Google 搜索？把搜索结果页的完整网址粘贴到这里试试。只在本机提取作品，不会重新搜索。')+
+  line('打开后存入本浏览器的「我的作品」，不会自动送展。ZIP 只读取其中的配方。'));break
  case 'read':await receive($('#reply').value);break
  case 'pickfile':readFile();break
  case 'test':show({piece:examples[1],source:'sample'});break
@@ -1003,6 +1011,7 @@ async function handle(key){
  case 'export':await exportView();break
  case 'json':download(new Blob([JSON.stringify(normalize(piece),null,0)],{type:'application/json'}),'Wingletter.json');break
  case 'worklink':await shareWork();break
+ case 'copycode':await copy($('#work-code').value,'已复制蝶笺码，请在私聊中发送。');break
  case 'copywork':await copy($('#work-url').value,'已复制，请在私聊中发送。');break
  case 'delete':popup('移除作品',line('仅从这个浏览器移除《'+html(piece.title)+'》。已发布的展品需要另行撤展。')+btn('destroy','确认删除','primary'));break
  case 'destroy':if(save('vault',storage().filter(x=>x.id!==current.id)))vault();break
@@ -1023,6 +1032,7 @@ async function handle(key){
  case 'send':send();break
  case 'post':await post();break
  case 'permalink':share();break
+ case 'copyexhibit':await copy(location.origin+'/#exhibit/'+current.id,'已复制这件展品的链接。');break
  case 'backup':copy(JSON.stringify(receipt),'凭证已复制，切勿公开分享。');break
  case 'withdraw':confirmWithdraw(false);break
  case 'restore':confirmWithdraw(true);break

@@ -1,6 +1,16 @@
 import {designTips,readings,reading} from './meanings.mjs'
 // Include the whole short recipe in the copied text for chat clients that
 // cannot load web pages or run tools. No chat or clipboard reads are needed.
+export function codeInvitation(){
+ return [
+  '请用蝶笺送我一只蝴蝶。你来选蝶、花和主石，取一个名字，用你的名字落款，给我写一封藏在背面的短信。无需联网。',
+  designTips(),
+  '请只回复一个纯文本代码块，里面仅放一行实填的蝶笺码。用下方格式，保留开头的“蝶笺/”和分隔符，替换所有占位词。不要生成网址、搜索链接、附件或预览。',
+  '蝶笺/蝶形-花色-主石/作品名/落款/背面的信',
+  '例如材料可写 ice-snow-opal。作品名最多28字，落款18字，信120字。直接写中文，使用全角标点，正文避开半角斜杠、井号和百分号。码含未加密的信，不写敏感信息，不公开送展。'
+ ].join('\n')
+}
+
 export function invitation(origin){
  return [
   '请送我一只蝶笺。你来选蝶、花和主石，取一个名字，落款用你的名字，在背面写几句你想对我说的话。请直接发给我进入蝶笺原站观赏台的可点击网页链接，每件作品一个。我要能旋转、翻面、继续制作，自己选择是否添加进展厅。不要只发 HTML 附件、图片、ZIP 或制作台首页，别提前说信里写了什么。制作说明 '+origin+'/gift',
@@ -18,7 +28,7 @@ export function bindCopy({copy,status,manual},text,write){
   try{
    await write(text)
    copy.querySelector('span').textContent='已复制邀请'
-   status.textContent='去私聊里粘贴给小机，等它回赠蝶笺。'
+   status.textContent='去私聊里粘贴邀请。收到蝶笺码后，回来点「打开回信」。'
    manual.hidden=true
   }catch{
    manual.value=text;manual.hidden=false
@@ -30,9 +40,18 @@ export function bindCopy({copy,status,manual},text,write){
 
 function init(){
  const el=id=>document.getElementById(id)
- const text=invitation(location.origin)
+ const link=el('use-link')
  const copy=el('invite'),status=el('status'),manual=el('manual')
- bindCopy({copy,status,manual},text,t=>navigator.clipboard.writeText(t))
+ function setMode(){
+  const direct=link.checked
+  manual.hidden=true;manual.value=''
+  copy.querySelector('span').textContent=direct?'复制链接邀请':'复制无网址邀请'
+  status.textContent=direct?'直达链接会显示站点账号名。部分聊天工具可能把整封信当作搜索词。':'邀请和蝶笺码都不带网址。收到后，复制整行到「打开回信」。'
+  bindCopy({copy,status,manual},direct?invitation(location.origin):codeInvitation(),t=>navigator.clipboard.writeText(t))
+ }
+ link.checked=false
+ link.onchange=setMode
+ setMode()
 
  // After selection, show the thumbnail first. Replace it with the studio's
  // full-resolution canvas only after all material sheets have arrived.
